@@ -84,3 +84,32 @@ def test_fit_requires_an_explicit_epoch_budget(tmp_path):
     with pytest.raises(ValueError, match="positive integer epoch budget"):
         fit(model, None, None, make_optimizer(model), select_device("cpu"), epochs=None,
             checkpoint_path=tmp_path / "best.pt")
+
+
+def test_nonfinite_training_loss_stops_before_update_or_checkpoint(tmp_path):
+    model = nn.Linear(2, 2)
+    loader = make_loader(TensorDataset(torch.full((4, 2), float("nan")),
+                                     torch.zeros(4, dtype=torch.long)), batch_size=2)
+    before = {name: value.clone() for name, value in model.state_dict().items()}
+    optimizer = make_optimizer(model)
+    path = tmp_path / "invalid.pt"
+    with pytest.raises(FloatingPointError, match="Non-finite training loss"):
+        fit(model, loader, loader, optimizer, torch.device("cpu"), epochs=1,
+            checkpoint_path=path, history_path=tmp_path / "history.json")
+    assert not path.exists()
+    assert not (tmp_path / "history.json").exists()
+    assert not optimizer.state
+    assert all(torch.equal(value, before[name]) for name, value in model.state_dict().items())
+
+
+def test_nonfinite_validation_loss_prevents_checkpoint(tmp_path):
+    model = nn.Linear(2, 2)
+    labels = torch.zeros(4, dtype=torch.long)
+    train = make_loader(TensorDataset(torch.ones(4, 2), labels), batch_size=2)
+    validation = make_loader(TensorDataset(torch.full((4, 2), float("nan")), labels), batch_size=2)
+    path = tmp_path / "invalid.pt"
+    with pytest.raises(FloatingPointError, match="Non-finite classification loss"):
+        fit(model, train, validation, make_optimizer(model), torch.device("cpu"),
+            epochs=1, checkpoint_path=path, history_path=tmp_path / "history.json")
+    assert not path.exists()
+    assert not (tmp_path / "history.json").exists()
