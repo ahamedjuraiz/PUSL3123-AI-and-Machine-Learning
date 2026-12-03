@@ -1,0 +1,181 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "train": {
+        "loss": 1.656189250310262,
+        "accuracy": 0.41326666666666667,
+        "samples": 45000
+      },
+      "validation": {
+        "loss": 1.5212746669769288,
+        "accuracy": 0.4672,
+        "samples": 5000
+      }
+    },
+    {
+      "epoch": 2,
+      "train": {
+        "loss": 1.4453035428153145,
+        "accuracy": 0.4904222222222222,
+        "samples": 45000
+      },
+      "validation": {
+        "loss": 1.4848804710388184,
+        "accuracy": 0.4894,
+        "samples": 5000
+      }
+    },
+    {
+      "epoch": 3,
+      "train": {
+        "loss": 1.3325735113355848,
+        "accuracy": 0.5293777777777777,
+        "samples": 45000
+      },
+      "validation": {
+        "loss": 1.3864504314422608,
+        "accuracy": 0.5142,
+        "samples": 5000
+      }
+    },
+    {
+      "epoch": 4,
+      "train": {
+        "loss": 1.2394773339589438,
+        "accuracy": 0.5649777777777778,
+        "samples": 45000
+      },
+      "validation": {
+        "loss": 1.4349195301055908,
+        "accuracy": 0.4894,
+        "samples": 5000
+      }
+    },
+    {
+      "epoch": 5,
+      "train": {
+        "loss": 1.1603970657136706,
+        "accuracy": 0.5894,
+        "samples": 45000
+      },
+      "validation": {
+        "loss": 1.4122494758605957,
+        "accuracy": 0.5134,
+        "samples": 5000
+      }
+    },
+    {
+      "epoch": 6,
+      "train": {
+        "loss": 1.0808574511210123,
+        "accuracy": 0.6187111111111111,
+        "samples": 45000
+      },
+      "validation": {
+        "loss": 1.4583550617218017,
+        "accuracy": 0.5098,
+        "samples": 5000
+      }
+    },
+    {
+      "epoch": 7,
+      "train": {
+        "loss": 1.003435191324022,
+        "accuracy": 0.6437555555555555,
+        "samples": 45000
+      },
+      "validation": {
+        "loss": 1.454583808517456,
+        "accuracy": 0.5302,
+        "samples": 5000
+      }
+    },
+    {
+      "epoch": 8,
+      "train": {
+        "loss": 0.9407192596223619,
+        "accuracy": 0.6659333333333334,
+        "samples": 45000
+      },
+      "validation": {
+        "loss": 1.468107264137268,
+        "accuracy": 0.5258,
+        "samples": 5000
+      }
+    },
+    {
+      "epoch": 9,
+      "train": {
+        "loss": 0.8693946637471517,
+        "accuracy": 0.6923111111111111,
+        "samples": 45000
+      },
+      "validation": {
+        "loss": 1.520782772064209,
+        "accuracy": 0.526,
+        "samples": 5000
+      }
+    },
+    {
+      "epoch": 10,
+      "train": {
+        "loss": 0.7941819349182977,
+        "accuracy": 0.7183777777777778,
+        "samples": 45000
+      },
+      "validation": {
+        "loss": 1.5559148296356202,
+        "accuracy": 0.5336,
+        "samples": 5000
+      }
+    }
+  ],
+  "selected_epoch": 10,
+  "trainable_parameters": 1707274,
+  "training_seconds": 115.90390477100027,
+  "metadata": {
+    "purpose": "development pilot, not final coursework results",
+    "source_commit": "923a41322392a3c91a9c8fbd42e4518ea56d6fa9",
+    "seed": 42,
+    "split_id": "6fd889f2901d0ca1d45469f1aab24ea01030a95213bbf77fcffde299f9573f2f",
+    "mean": [
+      0.49165572255588375,
+      0.4823340590957845,
+      0.4466792409572851
+    ],
+    "std": [
+      0.2470811602785194,
+      0.24350869632987013,
+      0.26158066485723697
+    ],
+    "config": {
+      "dataset": {
+        "train_size": 45000,
+        "validation_size": 5000,
+        "split_seed": 42,
+        "augmentation": false
+      },
+      "loader": {
+        "batch_size": 128,
+        "num_workers": 0
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 10,
+        "device": "auto",
+        "deterministic": true,
+        "optimizer": {
+          "name": "Adam",
+          "learning_rate": 0.001,
+          "weight_decay": 0.0
+        }
+      },
+      "model": {
+        "hidden1": 512,
+        "hidden2": 256
+      }
+    },
+    "device": "cuda"
+  }
+}

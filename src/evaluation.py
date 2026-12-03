@@ -1,6 +1,7 @@
 """Sample-weighted classification metrics and explicit evaluation entry points."""
 
 from dataclasses import dataclass
+import math
 
 import torch
 from torch import nn
@@ -26,7 +27,10 @@ class ClassificationTotals:
 
     @torch.no_grad()
     def add(self, loss, logits, targets):
-        self.loss_sum += loss.item() * targets.numel()
+        value = loss.item()
+        if not math.isfinite(value):
+            raise FloatingPointError("Non-finite classification loss; evaluation stopped")
+        self.loss_sum += value * targets.numel()
         self.correct += (logits.argmax(dim=1) == targets).sum().item()
         self.samples += targets.numel()
 
