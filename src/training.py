@@ -45,6 +45,8 @@ def train_one_epoch(model, loader, optimizer, device):
         optimizer.zero_grad(set_to_none=True)
         logits = model(inputs)
         loss = criterion(logits, targets)
+        if not torch.isfinite(loss).item():
+            raise FloatingPointError("Non-finite training loss; optimisation stopped")
         loss.backward()
         optimizer.step()
         totals.add(loss, logits, targets)
