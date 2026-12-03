@@ -5,7 +5,7 @@
 |---|---|---:|---|
 | Individual contributions | All | Excluded | Not started |
 | Introduction | All | 100 | Planned |
-| E1 MLP | Juraiz | 700 | Planned |
+| E1 MLP | Juraiz | 700 | Planned — method and rubric evidence map prepared in PR #9; final findings pending |
 | E2 CNN | Shamha | 550 | Planned |
 | E3 regularisation | Amandi | 900 | Planned |
 | E4 width | Juraiz | 300 | Planned |
@@ -14,3 +14,5 @@
 | References | All | Excluded | Not started |
 
 Amandi coordinates integration. Each member writes and verifies their own sections. Use verified results and literature; do not draft findings from hypothetical results. Use British English. Confirm required referencing style. Record figures and citations with evidence locations before final audit.
+
+E1 report evidence plan: `docs/EXERCISE_1_FINAL_HANDOVER.md` on PR #9. Provisional allocation: method/architecture 200, results 170, analysis/limitations 330 words. Use only verified final-run outputs for final findings; no test results yet.
