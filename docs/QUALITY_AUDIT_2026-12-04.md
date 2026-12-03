@@ -27,3 +27,9 @@ Report selected-checkpoint clean training accuracy and test accuracy for E1–E3
 
 ## Acceptance / next owner
 Juraiz: run synthetic audit preflight, verify and merge corrections, then propose width definitions. Shamha: verify E2 approved training and depth design. Amandi: confirm access and independent E3 design. All: record exact choices and explicit held-out release before test evaluation. No training settings changed by this audit.
+
+## Follow-up — 2026-12-04
+- Reopened original assessment brief pp. 4–6 and marking scheme p. 7. Exact requirement: evaluate performance for all six variations of width and depth. Baseline reuse is not expressly authorised. Proposed separate labelled runs; group decision pending. The supplied PDF specifies neither a calendar deadline nor a referencing style; obtain from DLE/module leader. No assumption of a referencing variant.
+- PRs #10, #12, #13 and #14 merged. Both approved baseline training runs verified; 23/23 integrated tests passed in the audit notebook. PR #14 is a depth proposal, not training approval. All three proposed width architectures verified in an independent CPU probe using exact CNN source blob 11df0bde04816923eb9c76684fbe1e0fd7d63509, Python 3.13.5 and torch 2.10.0+cpu: forward/feature shape, layer count, parameter counts 25578/60362/157578, finite gradients and Adam update PASS. New full width notebook preflight still unexecuted; do not report synthetic results.
+- Six verified baseline seed records now consolidated separately in results/training/verified_baseline_runs.csv. Final experiment register deliberately remains header-only until final evaluation/verified E4 results. Keep test metrics blank, not zero.
+- E3 access/condition approval and E4 specific approval remain open. No final test or clean ZIP execution claimed. Do not enable held-out release until all conditions fixed.
