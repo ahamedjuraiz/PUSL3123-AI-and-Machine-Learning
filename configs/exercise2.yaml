@@ -1,0 +1,3 @@
+# Proposed E2 architecture; shared training settings remain in baseline.yaml.
+model:
+  channels: [32, 64]
