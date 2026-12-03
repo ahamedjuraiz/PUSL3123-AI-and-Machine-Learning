@@ -44,3 +44,7 @@ Evaluate with model.eval() and no gradients; weight loss and accuracy by sample 
 - Shared functions pass tests and smoke runs; record commit and split hash.
 - Baseline CNN architecture and reference run configuration fixed before E3/E4 comparisons.
 - Test evaluation only after model/config choices are frozen.
+
+## Pending condition proposals (not frozen)
+- E3 candidate: dropout-only p=0.5 after flattening before classifier; augmentation-only RandomCrop(32, padding=4) then RandomHorizontalFlip(p=0.5) before tensor conversion and training-fitted normalisation. Amandi/group must confirm independently.
+- E4 candidates: configs/exercise4_width_proposal.yaml and configs/exercise4_depth_proposal.yaml. Brief p. 5 requires all six variations; separate labelled runs are the conservative proposal (18 seed runs total), not an approved decision. No E4 held-out evaluation.
