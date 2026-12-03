@@ -1,0 +1,28 @@
+# Proposed — no real run authorised by this file.
+exercise: E4
+owner: Juraiz
+status: proposed
+common_config: configs/baseline.yaml
+split_id: 6fd889f2901d0ca1d45469f1aab24ea01030a95213bbf77fcffde299f9573f2f
+conditions:
+  - id: E4-W16
+    channels: [16, 32]
+    expected_parameters: 25578
+  - id: E4-W32
+    channels: [32, 64]
+    expected_parameters: 60362
+  - id: E4-W64
+    channels: [64, 128]
+    expected_parameters: 157578
+convolution_count: 2
+trainable_layers: 3
+kernel_size: 3
+stride: 1
+padding: 1
+pool_after: [first_conv, second_conv]
+pool_kernel_size: 2
+pool_stride: 2
+activation: relu
+classifier_output: 10
+baseline_reuse: pending_approval
+held_out_evaluation: false
