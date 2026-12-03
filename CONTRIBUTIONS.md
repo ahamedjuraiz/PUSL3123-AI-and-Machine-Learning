@@ -5,14 +5,10 @@ Approved responsibilities are listed in PROJECT_STATUS.md. Log only observed act
 
 | Date | Member | Category | Actual contribution | Evidence (PR, commit, run, section) | Reviewer / verification |
 |---|---|---|---|---|---|
-
 | 2026-12-03 | Juraiz | validation | Executed Colab framework validation and loss-guard regression notebooks, saved outputs to GitHub | PR #3 validation notebook; PR #5 regression notebook | Saved outputs verified |
 | 2026-12-03 | Juraiz | experiments | Executed seed-42 ten-epoch MLP development pilot, saved notebook and experimental artifacts | PR #7; run 20261203T115826224365Z | Saved notebook and Drive epoch CSV verified |
-
 | 2026-12-03 | Shamha | validation / experiments | Executed integrated 20-test suite, GPU smoke and matched seed-42 ten-epoch CNN pilot in Colab; saved executed notebook to GitHub and exported artifacts to Drive | PR #8; commit `f0b21308d85337f098f2a87c50100d45ae6b9795`; run 20261203T141913366910Z-4e5dce29 | Notebook outputs, Drive history/summary and artifact checksums verified; member confirmation required |
-
 | 2026-12-04 | Shamha | validation | Executed final CNN synthetic preflight, integrated test suite and two synthetic seed runs; saved outputs to GitHub | PR #11; commit `9fbaf0a7ff98cfea428dfbf67f2a8eaed241d0a7` | Saved notebook outputs verified; member confirmation required |
+| 2026-12-04 | Juraiz | Experiments and validation | Executed approved three-seed MLP training in Colab T4; saved notebook and training artefacts | PR #10, run 20261203T191855404613Z | Verified notebook outputs, Drive metrics, three checkpoint checksums; test evaluation pending |
 
 Categories: implementation, experiments, validation, analysis, writing, integration, review. Track effort where useful; review workload at milestones and rebalance fairly.
-
-| 2026-12-04 | Juraiz | Experiments and validation | Executed approved three-seed MLP training in Colab T4; saved notebook and training artefacts | PR #10, run 20261203T191855404613Z | Verified notebook outputs, Drive metrics, three checkpoint checksums; test evaluation pending |
