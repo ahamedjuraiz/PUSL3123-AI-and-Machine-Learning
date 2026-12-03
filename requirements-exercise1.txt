@@ -1,0 +1,2 @@
+# Plotting dependency; install alongside the shared requirements.
+matplotlib==3.10.0
