@@ -1,0 +1,21 @@
+{
+  "mode": "train",
+  "run_id": "20261203T191855404613Z",
+  "source_commit": "e0aba309c0e2a5e5810b4a2482bda7c1f295e1e7",
+  "split_id": "6fd889f2901d0ca1d45469f1aab24ea01030a95213bbf77fcffde299f9573f2f",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "epochs": 10,
+  "selected_epochs": [
+    10,
+    7,
+    10
+  ],
+  "test_partition_evaluated": false,
+  "approval_sha256": "098bb4f586d5ba9be8317ed1c930011c57101d8c424d9803974f7c94c92f888d",
+  "status": "training_complete_test_pending",
+  "results_path": "/content/drive/MyDrive/PUSL3123-ML-Coursework/final/E1_MLP/20261203T191855404613Z"
+}

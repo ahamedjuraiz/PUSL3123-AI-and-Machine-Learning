@@ -1,0 +1,44 @@
+{
+  "status": "FROZEN",
+  "approved_by": [
+    "Juraiz",
+    "Shamha",
+    "Amandi"
+  ],
+  "decision_reference": "Group agreement reported by Juraiz on 2026-12-04; EXPERIMENT_PROTOCOL.md commit 9180472e9c56f63847cf0e7f2d51dd929122deb6; baseline config commit 491d446d0ba305e98db44e151a70ebc6abf91052",
+  "source_commit": "e0aba309c0e2a5e5810b4a2482bda7c1f295e1e7",
+  "split_id": "6fd889f2901d0ca1d45469f1aab24ea01030a95213bbf77fcffde299f9573f2f",
+  "common": {
+    "dataset": {
+      "train_size": 45000,
+      "validation_size": 5000,
+      "split_seed": 42,
+      "augmentation": false
+    },
+    "loader": {
+      "batch_size": 128,
+      "num_workers": 0
+    },
+    "training": {
+      "run_seeds": [
+        42,
+        123,
+        2026
+      ],
+      "epochs": 10,
+      "device": "auto",
+      "deterministic": true,
+      "optimizer": {
+        "name": "Adam",
+        "learning_rate": 0.001,
+        "weight_decay": 0.0
+      }
+    },
+    "model": {}
+  },
+  "mlp": {
+    "hidden1": 512,
+    "hidden2": 256
+  },
+  "held_out_evaluation_approved": false
+}
