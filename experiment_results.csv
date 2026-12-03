@@ -1,0 +1,1 @@
+experiment_id,exercise,owner,condition,config_path,commit_sha,split_id,seed,status,selected_epoch,train_loss,validation_loss,validation_accuracy,clean_train_accuracy,test_accuracy,generalisation_gap_pp,trainable_parameters,training_seconds,history_path,checkpoint_path,environment_path,notes
