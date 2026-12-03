@@ -16,19 +16,23 @@ Status: DRAFT — not approved or frozen. Review by all three members before fin
 | Optimiser | Adam |
 | Initial LR | 0.001 |
 | Batch size | 128 |
-| Epoch budget | TBD following training-only/validation pilot and compute review |
+| Epoch budget | E1 pilot: 10 epochs completed; propose matched 10-epoch E2 pilot, then select common final budget based on both validation curves and compute. Not frozen. |
 | Normalisation | Per-channel statistics computed from training subset only; record values |
 | Checkpoint rule | Highest validation accuracy; earliest epoch on ties |
 | Baseline regularisation | No dropout or augmentation; no weight decay unless agreed |
 | Hardware and dependency versions | TBD; record actual environment |
 ## Models and comparisons
-- E1: exactly three trainable layers (three linear layers); hidden dimensions TBD.
+- E1: three linear layers, 3072–512–256–10, ReLU hidden activations, raw output logits; 1,707,274 parameters. Pilot implementation tested; final configuration pending agreement.
 - E2: exactly three trainable layers (proposed two convolutions and one linear classifier); pooling/activations permitted; architecture TBD.
 - E3: unchanged E2 reference; separate dropout-only and augmentation-only conditions. Dropout location/rate and transformations TBD. Use clean training-set evaluation in eval mode for comparable train/test gaps; also retain epoch training metrics.
 - E4: three increasing widths and three different depths, six labelled conditions. Specify channels, kernels, depth, classifier and pooling policy; vary only intended dimension. Baseline reuse only if identical configuration and run evidence; report all six conditions explicitly. Do not use test results for selection.
 ## Measurement
 Record epoch train/validation loss and accuracy, selected checkpoint epoch, trainable parameters, final clean train accuracy and held-out test accuracy when required, train-test gap in percentage points, elapsed training time if measured, seed, config, split identifier and artifact locations. Aggregate repeated seeds as mean and standard deviation with run count; do not combine incomparable conditions.
 Evaluate with model.eval() and no gradients; weight loss and accuracy by sample count. Use model.train() during optimisation. Verify shapes, labels, gradients, parameter counts and split disjointness. Record failures and limitations.
+## Development evidence (not final results)
+- Exact provisional shared split: `configs/splits/cifar10_split.json`; SHA-256 ID `6fd889f2901d0ca1d45469f1aab24ea01030a95213bbf77fcffde299f9573f2f`. Use saved indices rather than regenerating them. Verified training-only mean (0.4916557226, 0.4823340591, 0.4466792410), std (0.2470811603, 0.2435086963, 0.2615806649).
+- E1 pilot: seed 42, 10 epochs, Adam 0.001, batch 128, no dropout/augmentation/weight decay. Validation accuracy 53.36% at epoch 10, minimum validation loss at epoch 3, clean training accuracy 75.57%. See `results/pilots/E1_MLP/20261203T115826224365Z/`. T4 GPU, torch 2.14.1+cu130, torchvision 0.29.1+cu130. Recommend matching this environment for comparisons where feasible. No official test evaluation.
+- Do not adopt the previously suggested 30-epoch budget solely from E1 pilot; inspect E2 curves first. Keep common budget and accuracy-based checkpoint rule fixed once approved.
 ## Freeze checklist
 - All members approve split, transforms, seeds, architecture, training settings, evaluation and resource budget.
 - Shared functions pass tests and smoke runs; record commit and split hash.
