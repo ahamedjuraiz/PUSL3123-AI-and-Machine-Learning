@@ -1,0 +1,18 @@
+{
+  "selected_epoch": 10,
+  "train_loss": 0.7941819349182977,
+  "validation_loss": 1.5559148296356202,
+  "validation_accuracy": 53.36,
+  "clean_train_accuracy": 75.56666666666668,
+  "test_accuracy": null,
+  "generalisation_gap_pp": null,
+  "trainable_parameters": 1707274,
+  "training_seconds": 115.90390477100027,
+  "purpose": "pilot only",
+  "source_commit": "923a41322392a3c91a9c8fbd42e4518ea56d6fa9",
+  "split_id": "6fd889f2901d0ca1d45469f1aab24ea01030a95213bbf77fcffde299f9573f2f",
+  "seed": 42,
+  "test_partition_evaluated": false,
+  "clean_train_loss": 0.7004509881973267,
+  "run_dir": "/content/drive/MyDrive/PUSL3123-ML-Coursework/pilots/E1_MLP/20261203T115826224365Z"
+}
