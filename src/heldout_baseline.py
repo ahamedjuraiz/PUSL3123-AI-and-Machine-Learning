@@ -182,7 +182,7 @@ def evaluate_saved_baseline(run_dir, data_root, output_dir, exercise, *, release
         writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
         for row, (entry, checkpoint, history, metrics) in zip(results, records):
-            writer.writerow({**row, "experiment_id": f"E{exercise}-{summary[\'run_id\']}-s{entry[\'seed\']}", "exercise": exercise, "owner": "Juraiz" if exercise == 1 else "Shamha", "condition": "baseline_mlp" if exercise == 1 else "baseline_cnn", "config_path": str(run_dir / "configuration.json"), "commit_sha": SOURCE, "split_id": SPLIT_ID, "status": "Complete", "history_path": str(checkpoint.parent / "history.json"), "checkpoint_path": str(checkpoint), "environment_path": str(run_dir / "environment.json"), "notes": f"Evaluation-only release {digest_json(release)}; evaluation environment {output_dir / \'environment.json\'}"})
+            writer.writerow({**row, "experiment_id": f"E{exercise}-{summary['run_id']}-s{entry['seed']}", "exercise": exercise, "owner": "Juraiz" if exercise == 1 else "Shamha", "condition": "baseline_mlp" if exercise == 1 else "baseline_cnn", "config_path": str(run_dir / "configuration.json"), "commit_sha": SOURCE, "split_id": SPLIT_ID, "status": "Complete", "history_path": str(checkpoint.parent / "history.json"), "checkpoint_path": str(checkpoint), "environment_path": str(run_dir / "environment.json"), "notes": f"Evaluation-only release {digest_json(release)}; evaluation environment {output_dir / 'environment.json'}"})
     save_json(output_dir / "held_out_complete.json", {"run_id": summary["run_id"], "selection_sha256": digest_json(selection), "seeds": SEEDS, "samples_per_seed": 10000, "test_partition_evaluated": True})
     return results
 
