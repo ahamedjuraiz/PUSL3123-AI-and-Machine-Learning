@@ -25,4 +25,4 @@ E2 final evidence plan: `notebooks/Exercise_2_CNN_Final.ipynb` (PR #11). Provisi
 
 - E2: approved repeated-seed training verified (PR #12, run 20261203T192959262391Z); use `results/training/E2_CNN/20261203T192959262391Z/` for validation-only analysis and matched learning curves. Test accuracy and train–test gaps are not yet available.
 
-- E2 reproducibility audit: `results/validation/E2_CNN_checkpoint/20261203T200701737343Z-9424f99b/` and `validation/ML-009_CNN_Checkpoint_Verification.ipynb`. Exact validation reproduction across all three original checkpoints on matched T4; restoration evidence, not additional independent training runs or final test results.
+Follow-up: both approved baseline training runs verified; six seed records in `results/training/verified_baseline_runs.csv`. Final test metrics remain pending. E4 width and depth proposals prepared, exact decisions and runs pending. Four new literature entries covering CNN feature learning, dropout, augmentation, and depth/optimisation are in the ledger. Confirm referencing style and deadline through DLE/module leader; not specified in provided brief.

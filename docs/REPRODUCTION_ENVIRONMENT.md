@@ -18,3 +18,6 @@ A release is not supplied here. After E3/E4 choices are frozen, record status RE
 - Run all four appropriately named notebooks from a fresh extracted ZIP with no private GitHub or Drive dependency (provide necessary paths/artifacts or regenerate with approved settings).
 - Verify generated metrics against the report and actual saved run evidence, record runtime versions, and document any deviation.
 - Keep development notebooks, historical attempts and private Drive references in the repository, not as extra exercise notebooks in the submission ZIP.
+
+## Follow-up — observed matched E2 training
+E2 run 20261203T192959262391Z reports Python 3.13.16, torch 2.14.1+cu130, torchvision 0.29.1+cu130, numpy 2.4.6, PyYAML 6.0.4, pytest 8.4.2, matplotlib 3.10.0, Tesla T4/CUDA 13.0, matching E1 approved training. Use requirements-colab-observed.txt as a record of installed package versions, not a guarantee that wheels are installable in every environment. Check actual versions on each run. Original requirements.txt remains historical; final clean-install validation remains mandatory. No new dependency versions inferred.
