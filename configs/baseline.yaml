@@ -1,0 +1,19 @@
+# Provisional development defaults from EXPERIMENT_PROTOCOL.md.
+dataset:
+  train_size: 45000
+  validation_size: 5000
+  split_seed: 42
+  augmentation: false
+loader:
+  batch_size: 128
+  num_workers: 0
+training:
+  run_seeds: [42, 123, 2026]
+  epochs: null  # Set for a pilot once the budget has been agreed.
+  device: auto
+  deterministic: true
+  optimizer:
+    name: Adam
+    learning_rate: 0.001
+    weight_decay: 0.0
+model: {}  # Supply settings for your own model factory.
