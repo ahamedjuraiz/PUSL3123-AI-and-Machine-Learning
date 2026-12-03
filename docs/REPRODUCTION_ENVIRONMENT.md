@@ -1,0 +1,20 @@
+# Reproduction environment
+The historical requirements.txt / README installation pins are not identical to the actual Colab environments. Do not claim they are the exact environment of the recorded results. Preserve them as historical development instructions until a clean installation is tested.
+
+Observed approved E1 training environment (run 20261203T191855404613Z):
+- Python 3.13.16, Tesla T4, CUDA 13.0
+- torch 2.14.1+cu130; torchvision 0.29.1+cu130; numpy 2.4.6; PyYAML 6.0.4; pytest 8.4.2; matplotlib 3.10.0.
+- E1/E2 matched pilots recorded PyYAML 6.0.3; this is a minor observed dependency deviation, not evidence of changed numerical training semantics. Record actual environment for each run, and match E1 approved run as closely as practical. Do not automatically replace compatible Colab CUDA packages with CPU wheels.
+- The source snapshot includes exact split indices, model definitions and training helpers. Use pinned source and verify hashes; retain source and result files in the ZIP. For local reproduction use a compatible documented torch/torchvision pair from the appropriate wheel index and test all notebooks on a fresh environment. Do not imply installability of a Colab wheel from arbitrary PyPI pins.
+
+## Held-out evaluation after release
+The new src/heldout_baseline.py reads existing baseline run directories (including seed histories, checkpoint files, preprocessing and split) without training. It requires the original approval JSON (E1 recovered sidecar from PR #10; E2 approval.json), validates checkpoint bytes, checks all selections, and requires a separate released group decision binding each run's selection manifest digest. Run with --verify-only before release; it opens no dataset. For example from the repo root:
+```bash
+python -m src.heldout_baseline --exercise 1 --run-dir /path/to/20261203T191855404613Z --data-root /path/to/cifar10 --output-dir /path/to/e1-test-results --approval /path/to/approval_recovered.json --verify-only
+```
+A release is not supplied here. After E3/E4 choices are frozen, record status RELEASED, approved_by (all three), decision_reference, condition_config_reference, all_condition_choices_frozen true, and approved_runs mapping exact run IDs to canonical selection SHA-256 printed by verify-only. Pass the real --release file, omit --verify-only and add --download only if needed. Test execution must be separately approved; do not construct a release from the example alone. Use a unique, separately recorded output directory and no repeated test-guided selection. All original training artifacts remain immutable. Test path has not been executed; verify on synthetic data and actual saved checkpoints before any release. Final submission notebooks must integrate the evaluation stage and produce the exact reported results; standalone helper is not a replacement for four complete notebooks.
+
+## Submission gate
+- Run all four appropriately named notebooks from a fresh extracted ZIP with no private GitHub or Drive dependency (provide necessary paths/artifacts or regenerate with approved settings).
+- Verify generated metrics against the report and actual saved run evidence, record runtime versions, and document any deviation.
+- Keep development notebooks, historical attempts and private Drive references in the repository, not as extra exercise notebooks in the submission ZIP.
