@@ -28,6 +28,7 @@ Indicative exercise responsibility: 18/50, 15/50, 17/50 assuming equal E4 split;
 | ML-009 | Final audit | All; Shamha coordinates code checks | Not started | Reviewed report, four executable notebooks and clean reproduction |
 
 ## Decisions and blockers
+- 2026-12-03: Use GitHub for versioned development and Google Colab for execution, testing and GPU training; no additional development platform is required. Retain reviewed task branches and reproducibility checks.
 - Ownership approved by group as reported by Juraiz. Amandi temporarily unavailable; preserve her allocation and allow later protocol review.
 - 2026-12-03: Shamha accepted the repository invitation; read/write permissions and foundation files on main verified. No implementation or training verification claimed.
 - No experimental configuration frozen; see EXPERIMENT_PROTOCOL.md.
