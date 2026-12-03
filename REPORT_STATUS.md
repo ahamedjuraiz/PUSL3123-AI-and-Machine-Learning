@@ -6,7 +6,7 @@
 | Individual contributions | All | Excluded | Not started |
 | Introduction | All | 100 | Planned |
 | E1 MLP | Juraiz | 700 | Planned — method and rubric evidence map prepared in PR #9; final findings pending |
-| E2 CNN | Shamha | 550 | Planned — approved three-seed training verified; held-out evaluation and final discussion pending |
+| E2 CNN | Shamha | 550 | Planned — approved three-seed training and independent checkpoint restoration verified; held-out evaluation and final discussion pending |
 | E3 regularisation | Amandi | 900 | Planned |
 | E4 width | Juraiz | 300 | Planned |
 | E4 depth | Shamha | 300 | Planned |
@@ -24,3 +24,5 @@ E2 final evidence plan: `notebooks/Exercise_2_CNN_Final.ipynb` (PR #11). Provisi
 - E1: approved repeated-seed training verified (PR #10, run 20261203T191855404613Z); use `results/training/E1_MLP/20261203T191855404613Z/` on PR #10 for validation-only analysis. Held-out accuracy and final train-test gap pending; do not present validation accuracy as test accuracy.
 
 - E2: approved repeated-seed training verified (PR #12, run 20261203T192959262391Z); use `results/training/E2_CNN/20261203T192959262391Z/` for validation-only analysis and matched learning curves. Test accuracy and train–test gaps are not yet available.
+
+- E2 reproducibility audit: `results/validation/E2_CNN_checkpoint/20261203T200701737343Z-9424f99b/` and `validation/ML-009_CNN_Checkpoint_Verification.ipynb`. Exact validation reproduction across all three original checkpoints on matched T4; restoration evidence, not additional independent training runs or final test results.
