@@ -20,3 +20,5 @@ E1 report evidence plan: `docs/EXERCISE_1_FINAL_HANDOVER.md` on PR #9. Provision
 E2 pilot evidence: `results/pilots/E2_CNN/20261203T141913366910Z-4e5dce29/`; executed notebook `notebooks/Exercise_2_CNN_Pilot.ipynb`. Compare pilot curves for protocol decisions only. No final test performance or repeated-seed findings yet.
 
 E2 final evidence plan: `notebooks/Exercise_2_CNN_Final.ipynb` (PR #11). Provisional allocation: architecture/method 150, matched results 150, critical comparison/limitations 250 words. Use verified final clean training/test accuracy, loss curves, parameters, mean and sample SD and generalisation gaps; preflight is not experiment evidence.
+
+- E1: approved repeated-seed training verified (PR #10, run 20261203T191855404613Z); use `results/training/E1_MLP/20261203T191855404613Z/` on PR #10 for validation-only analysis. Held-out accuracy and final train-test gap pending; do not present validation accuracy as test accuracy.
