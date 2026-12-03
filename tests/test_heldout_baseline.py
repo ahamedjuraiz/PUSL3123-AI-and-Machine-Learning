@@ -21,3 +21,19 @@ def test_release_requires_all_condition_choices_and_exact_manifest():
         verify_release({**release, "approved_by": ["Juraiz"]}, summary, manifest)
     with pytest.raises(ValueError):
         verify_release(release, summary, {**manifest, "checkpoints": ["changed"]})
+
+
+def test_verify_only_never_accesses_data(monkeypatch, tmp_path):
+    import src.heldout_baseline as evaluation
+    summary = {"run_id": "run"}
+    manifest = {"seeds": SEEDS}
+    monkeypatch.setattr(evaluation, "verify_training", lambda *args: (summary, {}, manifest, {}, []))
+    def forbidden(*args, **kwargs):
+        pytest.fail("Dataset access is forbidden before release")
+    monkeypatch.setattr(evaluation, "prepare_cifar10", forbidden)
+    monkeypatch.setattr(evaluation, "evaluate_held_out_test", forbidden)
+    out = evaluation.evaluate_saved_baseline(tmp_path, tmp_path, tmp_path / "output", 1, verify_only=True)
+    assert out["test_partition_evaluated"] is False
+    assert not (tmp_path / "output").exists()
+    with pytest.raises(ValueError, match="Held-out release file required"):
+        evaluation.evaluate_saved_baseline(tmp_path, tmp_path, tmp_path / "output", 1)
