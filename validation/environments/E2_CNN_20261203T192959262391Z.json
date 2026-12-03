@@ -1,0 +1,24 @@
+{
+  "run_id": "20261203T192959262391Z",
+  "executed_notebook_commit": "751cf316727a7410cb837ff206ed281bcc4d177f",
+  "evidence_status": "recorded Colab execution; not an independently tested installation lock",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "numpy": "2.4.6",
+    "PyYAML": "6.0.4",
+    "pytest": "8.4.2",
+    "matplotlib": "3.10.0"
+  },
+  "device": "cuda",
+  "cuda_version": "13.0",
+  "gpu": "Tesla T4",
+  "source_commit": "e0aba309c0e2a5e5810b4a2482bda7c1f295e1e7",
+  "package_differences_from_pilot": {
+    "PyYAML": {
+      "pilot": "6.0.3",
+      "actual": "6.0.4"
+    }
+  }
+}
