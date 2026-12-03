@@ -1,0 +1,16 @@
+{
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "numpy": "2.4.6",
+    "PyYAML": "6.0.3",
+    "pytest": "8.4.2",
+    "matplotlib": "3.10.0"
+  },
+  "cuda_version": "13.0",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "source_commit": "e0aba309c0e2a5e5810b4a2482bda7c1f295e1e7",
+  "differences_from_e1": {}
+}

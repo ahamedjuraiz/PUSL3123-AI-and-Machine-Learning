@@ -1,0 +1,10 @@
+# E2 matched CNN pilot — evidence verification
+
+Run: 20261203T141913366910Z-4e5dce29. Owner: Shamha. Development only; not a formal coursework experiment.
+
+- Executed notebook: [commit f0b21308d85337f098f2a87c50100d45ae6b9795](https://github.com/ahamedjuraiz/PUSL3123-ML-Coursework/blob/f0b21308d85337f098f2a87c50100d45ae6b9795/notebooks/Exercise_2_CNN_Pilot.ipynb). All seven code cells executed, with both plots embedded. Only the trailing instructional Markdown cell was absent compared with the prepared notebook; executable source unchanged.
+- Pinned source: `e0aba309c0e2a5e5810b4a2482bda7c1f295e1e7`. Twenty tests passed in 4.94 s, GPU smoke and checkpoint reload passed, all seven run status stages PASS. Exact split and training-only normalisation match E1; recorded environment differences from E1 empty.
+- Drive: [original run folder](https://drive.google.com/drive/folders/1C4S-y_Hnt8YzR7rm0gP6rgtRmkKgjs_E). This folder is private; authorised group members may need access from its owner. No permissions changed.
+- All 15 SHA-256 entries in the original artifact manifest matched: downloaded summary, history, environment and configuration hashes independently recomputed; provider SHA-256 metadata checked for source manifest, test log, YAML, split, normalisation, smoke history, checkpoint, epoch CSV, both PNGs and pilot result CSV. Run status inspected separately (not in manifest). Checkpoint not independently deserialised or evaluated outside the recorded Colab execution.
+- Repository copies of epoch CSV, summary and environment are retained here; full history, checkpoint and other original artifacts remain in Drive. No synthetic or pilot rows inserted into the formal experiment ledger.
+- Ten epochs, seed 42, Adam 0.001, batch size 128, cross-entropy, no dropout/augmentation/weight decay. 60,362 trainable parameters; selected epoch 10, validation accuracy 71.68%, clean training accuracy 84.60%, selected validation loss 0.8654129144, minimum validation loss epoch 9 (0.8469476867). Clean training–validation accuracy gap 12.92 pp; not a train–test gap. No official test evaluation. Protocol remains draft.
