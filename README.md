@@ -2,18 +2,16 @@
 
 The shared framework prepares CIFAR-10 development data, trains a supplied
 PyTorch classifier and records validation-selected checkpoints. The settings in
-`configs/baseline.yaml` follow the provisional [experimental protocol](EXPERIMENT_PROTOCOL.md).
-Choose an epoch budget and supply your model settings before running a pilot.
+`configs/baseline.yaml` follow the frozen common baseline [experimental protocol](EXPERIMENT_PROTOCOL.md). E3/E4 condition-specific configurations and the held-out release remain separate. Do not change the approved training budget without group agreement.
 
 ## Setup and tests
 
-Use Python 3.12 from the repository root. The commands below install the verified
-CPU package pair on Linux. For CUDA, install the matching PyTorch and torchvision
+The following is the historical development CPU setup, not the exact Colab environment used for the approved runs. See [observed environments and clean reproduction gates](docs/REPRODUCTION_ENVIRONMENT.md). Test installation before the submission freeze. Use a Python version supported by the chosen package pair. For CUDA, install the matching PyTorch and torchvision
 builds for your CUDA platform using the official PyTorch wheel index, then install
 the remaining requirements.
 
 ```bash
-python3.12 -m venv .venv
+python -m venv .venv
 source .venv/bin/activate
 python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1 torchvision==0.24.1
 python -m pip install -r requirements.txt
