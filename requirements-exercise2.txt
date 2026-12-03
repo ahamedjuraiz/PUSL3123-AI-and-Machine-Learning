@@ -1,0 +1,3 @@
+# Install alongside the shared framework dependencies.
+-r requirements.txt
+matplotlib==3.10.8
