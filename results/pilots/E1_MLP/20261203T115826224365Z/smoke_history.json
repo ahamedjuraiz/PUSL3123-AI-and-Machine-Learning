@@ -1,0 +1,21 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "train": {
+        "loss": 2.1216272115707397,
+        "accuracy": 0.2353515625,
+        "samples": 1024
+      },
+      "validation": {
+        "loss": 2.067010998725891,
+        "accuracy": 0.26953125,
+        "samples": 256
+      }
+    }
+  ],
+  "selected_epoch": 1,
+  "trainable_parameters": 1707274,
+  "training_seconds": 0.5945883630001845,
+  "metadata": {}
+}
