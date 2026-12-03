@@ -6,7 +6,7 @@
 | Individual contributions | All | Excluded | Not started |
 | Introduction | All | 100 | Planned |
 | E1 MLP | Juraiz | 700 | Planned — method and rubric evidence map prepared in PR #9; final findings pending |
-| E2 CNN | Shamha | 550 | Planned — approved three-seed training verified; held-out evaluation and final discussion pending |
+| E2 CNN | Shamha | 550 | Planned — approved three-seed training and independent checkpoint restoration verified; held-out evaluation and final discussion pending |
 | E3 regularisation | Amandi | 900 | Planned |
 | E4 width | Juraiz | 300 | Planned |
 | E4 depth | Shamha | 300 | Planned |
