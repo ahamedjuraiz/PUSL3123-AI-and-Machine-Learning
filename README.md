@@ -21,8 +21,7 @@ python -m pytest -q
 ```
 
 The automated tests use synthetic data and temporary files. Keep downloaded data,
-checkpoints and per-run histories outside the checkout. On Codex Cloud, a
-directory under `/workspace/scratch` works for local runs.
+checkpoints and per-run histories outside the checkout. In Google Colab, use a writable data and run directory outside the repository checkout.
 
 ## Integrate a model
 
