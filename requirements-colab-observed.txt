@@ -1,0 +1,8 @@
+# Recorded approved E1/E2 Colab package versions; environment record, not a universal install lock.
+# Python 3.13.16; Tesla T4; CUDA 13.0.
+torch==2.14.1+cu130
+torchvision==0.29.1+cu130
+numpy==2.4.6
+PyYAML==6.0.4
+pytest==8.4.2
+matplotlib==3.10.0
