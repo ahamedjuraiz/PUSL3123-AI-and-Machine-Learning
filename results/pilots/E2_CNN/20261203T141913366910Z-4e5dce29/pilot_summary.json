@@ -1,0 +1,22 @@
+{
+  "selected_epoch": 10,
+  "train_loss": 0.5296569386058384,
+  "validation_loss": 0.8654129143714905,
+  "validation_accuracy": 71.67999999999999,
+  "clean_train_accuracy": 84.6,
+  "test_accuracy": null,
+  "generalisation_gap_pp": null,
+  "trainable_parameters": 60362,
+  "training_seconds": 132.78047042100002,
+  "run_id": "20261203T141913366910Z-4e5dce29",
+  "purpose": "pilot only",
+  "source_commit": "e0aba309c0e2a5e5810b4a2482bda7c1f295e1e7",
+  "split_id": "6fd889f2901d0ca1d45469f1aab24ea01030a95213bbf77fcffde299f9573f2f",
+  "seed": 42,
+  "epochs": 10,
+  "test_partition_evaluated": false,
+  "clean_train_loss": 0.46183069480260214,
+  "clean_train_validation_gap_pp": 12.919999999999998,
+  "minimum_validation_loss_epoch": 9,
+  "run_dir": "/content/drive/MyDrive/PUSL3123-ML-Coursework/pilots/E2_CNN/20261203T141913366910Z-4e5dce29"
+}

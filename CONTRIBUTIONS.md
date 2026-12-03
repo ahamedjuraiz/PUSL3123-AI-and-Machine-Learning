@@ -9,4 +9,6 @@ Approved responsibilities are listed in PROJECT_STATUS.md. Log only observed act
 | 2026-12-03 | Juraiz | validation | Executed Colab framework validation and loss-guard regression notebooks, saved outputs to GitHub | PR #3 validation notebook; PR #5 regression notebook | Saved outputs verified |
 | 2026-12-03 | Juraiz | experiments | Executed seed-42 ten-epoch MLP development pilot, saved notebook and experimental artifacts | PR #7; run 20261203T115826224365Z | Saved notebook and Drive epoch CSV verified |
 
+| 2026-12-03 | Shamha | validation / experiments | Executed integrated 20-test suite, GPU smoke and matched seed-42 ten-epoch CNN pilot in Colab; saved executed notebook to GitHub and exported artifacts to Drive | PR #8; commit `f0b21308d85337f098f2a87c50100d45ae6b9795`; run 20261203T141913366910Z-4e5dce29 | Notebook outputs, Drive history/summary and artifact checksums verified; member confirmation required |
+
 Categories: implementation, experiments, validation, analysis, writing, integration, review. Track effort where useful; review workload at milestones and rebalance fairly.
