@@ -18,7 +18,7 @@ Indicative exercise responsibility: 18/50, 15/50, 17/50 assuming equal E4 split;
 | ML-002 | Member repository access | All | In progress | Juraiz and Shamha access verified; Amandi still to verify own access |
 | ML-003 | Repository foundation | Juraiz | Complete | Merged through PR #1; foundation records verified on main. |
 | ML-004 | Shared protocol | All; Juraiz coordinates | In progress | Protocol remains provisional. All members review and approve settings before freeze. |
-| ML-005 | Shared data/training framework | Juraiz | Tested | Merged through PR #3; 13 synthetic tests and CPU smoke run reported passed. Official training-partition verification remains pending. |
+| ML-005 | Shared data/training framework | Juraiz | Tested | Merged through PR #3; independent static review, 13/13 CPU tests and synthetic CNN smoke checks passed; non-finite-loss defect and actual CIFAR-10/Colab verification remain open. |
 | ML-006A | E1 MLP | Juraiz | Not started | Three trainable layers; common pipeline; metrics and loss plots |
 | ML-006B | E2 baseline CNN | Shamha | Planned | Can design now; common pipeline and three trainable layers; validate before E3/E4 |
 | ML-007A | E4 width | Juraiz | Not started | Frozen baseline and protocol; three widths |
@@ -35,5 +35,6 @@ Indicative exercise responsibility: 18/50, 15/50, 17/50 assuming equal E4 split;
 - Submission deadline, referencing style and individual grading mechanism unconfirmed.
 - ML-005's CPU synthetic checks passed. The cloud proxy returned HTTP 403 for the official CIFAR-10 download. Coursework experiment results are pending.
 - 2026-12-03: Mandatory peer review removed at Juraiz's request. Retain technical validation, versioned changes and group protocol agreement; optional consultation and final team approval remain.
-- Next: Juraiz validates ML-005 using actual CIFAR-10 training data in Colab, records split identifier and environment, and runs tests. Shamha can prepare the baseline CNN in parallel. The group agrees provisional settings before freezing the protocol.
+- 2026-12-03: ML-005 post-merge review at `a6fc226` recorded in [PR #3 review](https://github.com/ahamedjuraiz/PUSL3123-ML-Coursework/pull/3#pullrequestreview-6167463598). Independent hash-verified synthetic suite: 13/13 passed (CPU, Python 3.13.5, torch 2.10.0+cpu, torchvision 0.25.0+cpu; not pinned environment). Temporary three-layer CNN and repeat-seed checks passed. NaN probe confirmed invalid checkpoint can be saved before JSON history fails. No official dataset or GPU verification claimed.
+- Next: Juraiz addresses non-finite loss handling and adds regression tests, validates ML-005 using actual CIFAR-10 training data in Colab, records shared split identifier and environment, and runs tests. Shamha can prepare the baseline CNN in parallel. The group agrees provisional settings before freezing the protocol.
 - Status vocabulary: Not started, Planned, In progress, Implemented, Tested, Reviewed, Complete, Blocked.
