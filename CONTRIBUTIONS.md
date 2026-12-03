@@ -11,4 +11,6 @@ Approved responsibilities are listed in PROJECT_STATUS.md. Log only observed act
 | 2026-12-04 | Shamha | validation | Executed final CNN synthetic preflight, integrated test suite and two synthetic seed runs; saved outputs to GitHub | PR #11; commit `9fbaf0a7ff98cfea428dfbf67f2a8eaed241d0a7` | Saved notebook outputs verified; member confirmation required |
 | 2026-12-04 | Juraiz | Experiments and validation | Executed approved three-seed MLP training in Colab T4; saved notebook and training artefacts | PR #10, run 20261203T191855404613Z | Verified notebook outputs, Drive metrics, three checkpoint checksums; test evaluation pending |
 
+| 2026-12-04 | Shamha | experiments and validation | Executed frozen three-seed CNN training (30 epochs), saved executed notebook and checkpoint/metric evidence | PR #12; commit `751cf316727a7410cb837ff206ed281bcc4d177f`; run 20261203T192959262391Z | Verified notebook, Drive CSVs and 25 hashes; held-out release pending; member confirmation required |
+
 Categories: implementation, experiments, validation, analysis, writing, integration, review. Track effort where useful; review workload at milestones and rebalance fairly.
