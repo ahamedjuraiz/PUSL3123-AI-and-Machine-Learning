@@ -6,7 +6,7 @@
 | Individual contributions | All | Excluded | Not started |
 | Introduction | All | 100 | Planned |
 | E1 MLP | Juraiz | 700 | Planned — method and rubric evidence map prepared in PR #9; final findings pending |
-| E2 CNN | Shamha | 550 | Draft — verified development comparison and critical analysis prepared; held-out results, final word count and review pending |
+| E2 CNN | Shamha | 550 | Draft — development comparison, figures and regeneration verified; evaluation-only verification passed; actual test results, final word count and review pending |
 | E3 regularisation | Amandi | 900 | Planned |
 | E4 width | Juraiz | 300 | Planned |
 | E4 depth | Shamha | 300 | Planned |
@@ -27,4 +27,4 @@ E2 final evidence plan: `notebooks/Exercise_2_CNN_Final.ipynb` (PR #11). Provisi
 
 Follow-up: both approved baseline training runs verified; six seed records in `results/training/verified_baseline_runs.csv`. Final test metrics remain pending. E4 width and depth proposals prepared, exact decisions and runs pending. Four new literature entries covering CNN feature learning, dropout, augmentation, and depth/optimisation are in the ledger. Confirm referencing style and deadline through DLE/module leader; not specified in provided brief.
 
-E2 closure: `docs/EXERCISE_2_REPORT_DRAFT.md`, `docs/EXERCISE_2_CLOSURE.md`, `results/comparison/E1_E2/`; regenerate comparison via `scripts/compare_baselines.py`. All test fields pending, no substitution with validation. Verify the new wrapper, release only after group agreement, then complete test comparison and final submission notebook.
+E2 closure: `docs/EXERCISE_2_REPORT_DRAFT.md`, `docs/EXERCISE_2_CLOSURE.md`, `results/comparison/E1_E2/`; regenerate comparison via `scripts/compare_baselines.py`. All test fields pending, no substitution with validation. Verify-only wrapper passed 23 tests and original evidence checks; comparison figures and regeneration verified; release only after group agreement, then complete test comparison and final submission notebook.
