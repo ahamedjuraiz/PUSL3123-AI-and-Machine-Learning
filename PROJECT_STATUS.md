@@ -15,8 +15,8 @@ Indicative exercise responsibility: 18/50, 15/50, 17/50 assuming equal E4 split;
 | ID | Task | Owner | Status | Dependency / acceptance |
 |---|---|---|---|---|
 | ML-001 | Private repository | Juraiz | Complete | Repository and main verified |
-| ML-002 | Member repository access | All | In progress | Juraiz access verified; Shamha and Amandi verify own access |
-| ML-003 | Repository foundation | Juraiz | In progress | Review tracking records and setup branch before merge |
+| ML-002 | Member repository access | All | In progress | Juraiz and Shamha access verified; Amandi still to verify own access |
+| ML-003 | Repository foundation | Juraiz | In progress | Foundation tracking files verified on main; group review remains pending |
 | ML-004 | Shared protocol | All; Juraiz coordinates | Planned | All review and approve settings before freeze |
 | ML-005 | Shared data/training framework | Juraiz | Not started | Agreed interface; tests and smoke runs before freeze |
 | ML-006A | E1 MLP | Juraiz | Not started | Three trainable layers; common pipeline; metrics and loss plots |
@@ -29,6 +29,7 @@ Indicative exercise responsibility: 18/50, 15/50, 17/50 assuming equal E4 split;
 
 ## Decisions and blockers
 - Ownership approved by group as reported by Juraiz. Amandi temporarily unavailable; preserve her allocation and allow later protocol review.
+- 2026-12-03: Shamha accepted the repository invitation; read/write permissions and foundation files on main verified. No implementation or training verification claimed.
 - No experimental configuration frozen; see EXPERIMENT_PROTOCOL.md.
 - Submission deadline, referencing style and individual grading mechanism unconfirmed.
 - No training or implementation results verified.
