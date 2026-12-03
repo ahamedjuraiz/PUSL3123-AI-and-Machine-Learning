@@ -1,0 +1,21 @@
+# Development only; not a frozen final experimental configuration.
+dataset:
+  train_size: 45000
+  validation_size: 5000
+  split_seed: 42
+  augmentation: false
+loader:
+  batch_size: 128
+  num_workers: 0
+training:
+  seed: 42
+  epochs: 10
+  device: auto
+  deterministic: true
+  optimizer:
+    name: Adam
+    learning_rate: 0.001
+    weight_decay: 0.0
+model:
+  hidden1: 512
+  hidden2: 256
