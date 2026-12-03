@@ -24,3 +24,5 @@ E2 final evidence plan: `notebooks/Exercise_2_CNN_Final.ipynb` (PR #11). Provisi
 - E1: approved repeated-seed training verified (PR #10, run 20261203T191855404613Z); use `results/training/E1_MLP/20261203T191855404613Z/` on PR #10 for validation-only analysis. Held-out accuracy and final train-test gap pending; do not present validation accuracy as test accuracy.
 
 - E2: approved repeated-seed training verified (PR #12, run 20261203T192959262391Z); use `results/training/E2_CNN/20261203T192959262391Z/` for validation-only analysis and matched learning curves. Test accuracy and train–test gaps are not yet available.
+
+Follow-up: both approved baseline training runs verified; six seed records in `results/training/verified_baseline_runs.csv`. Final test metrics remain pending. E4 width and depth proposals prepared, exact decisions and runs pending. Four new literature entries covering CNN feature learning, dropout, augmentation, and depth/optimisation are in the ledger. Confirm referencing style and deadline through DLE/module leader; not specified in provided brief.
