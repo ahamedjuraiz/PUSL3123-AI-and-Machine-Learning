@@ -7,8 +7,12 @@ import argparse
 import csv
 import hashlib
 import json
+import importlib.metadata
+import statistics
+import sys
 from pathlib import Path
-from types import SimpleNamespace
+
+import torch
 
 from .dataset import prepare_cifar10, make_loader
 from .evaluation import evaluate_classifier, evaluate_held_out_test
@@ -86,7 +90,9 @@ def verify_training(run_dir, exercise, approval_path=None):
     require([x["selected_epoch"] for x in checkpoints] == summary["selected_epochs"], "Selected epochs mismatch")
     prep = load_json(run_dir / "preprocessing.json")
     require(prep["split_id"] == SPLIT_ID and prep["train_size"] == 45000 and prep["validation_size"] == 5000, "Preprocessing mismatch")
-    require(digest_json([load_json(run_dir / "cifar10_split.json")["train_indices"], load_json(run_dir / "cifar10_split.json")["validation_indices"]]) == SPLIT_ID, "Split file mismatch")
+    split = load_json(run_dir / "cifar10_split.json")
+    require(digest_json([split["train_indices"], split["validation_indices"]]) == SPLIT_ID, "Split file mismatch")
+    require(len(prep["mean"]) == len(prep["std"]) == 3 and all(s > 0 for s in prep["std"]), "Invalid preprocessing statistics")
     records = []
     for entry in checkpoints:
         seed = entry["seed"]
@@ -147,6 +153,7 @@ def evaluate_saved_baseline(run_dir, data_root, output_dir, exercise, *, release
     # No test data are opened until *all* selected checkpoints have been reloaded and checked.
     output_dir.mkdir(parents=True, exist_ok=False)
     save_json(output_dir / "release.json", release)
+    save_json(output_dir / "environment.json", {"python": sys.version, "packages": {name: importlib.metadata.version(name) for name in ("torch", "torchvision", "numpy", "PyYAML")}, "device": str(device), "cuda_version": torch.version.cuda, "gpu": torch.cuda.get_device_name(0) if device.type == "cuda" else None})
     save_json(output_dir / "held_out_started.json", {"run_id": summary["run_id"], "selection_sha256": digest_json(selection)})
     results = []
     for model, (entry, checkpoint, history, metrics) in zip(models, records):
@@ -161,6 +168,21 @@ def evaluate_saved_baseline(run_dir, data_root, output_dir, exercise, *, release
         writer = csv.DictWriter(f, fieldnames=list(results[0]))
         writer.writeheader()
         writer.writerows(results)
+    aggregate = []
+    for metric in ("clean_train_accuracy", "validation_accuracy", "test_accuracy", "generalisation_gap_pp", "train_loss", "validation_loss", "test_loss", "trainable_parameters", "training_seconds"):
+        values = [row[metric] for row in results]
+        aggregate.append({"metric": metric, "n": len(values), "mean": statistics.mean(values), "sample_sd": statistics.stdev(values)})
+    with (output_dir / "aggregate_metrics.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(aggregate[0]))
+        writer.writeheader()
+        writer.writerows(aggregate)
+    with (Path(__file__).resolve().parents[1] / "experiment_results.csv").open(encoding="utf-8") as f:
+        fields = next(csv.reader(f))
+    with (output_dir / f"experiment_results_e{exercise}.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        writer.writeheader()
+        for row, (entry, checkpoint, history, metrics) in zip(results, records):
+            writer.writerow({**row, "experiment_id": f"E{exercise}-{summary[\'run_id\']}-s{entry[\'seed\']}", "exercise": exercise, "owner": "Juraiz" if exercise == 1 else "Shamha", "condition": "baseline_mlp" if exercise == 1 else "baseline_cnn", "config_path": str(run_dir / "configuration.json"), "commit_sha": SOURCE, "split_id": SPLIT_ID, "status": "Complete", "history_path": str(checkpoint.parent / "history.json"), "checkpoint_path": str(checkpoint), "environment_path": str(run_dir / "environment.json"), "notes": f"Evaluation-only release {digest_json(release)}; evaluation environment {output_dir / \'environment.json\'}"})
     save_json(output_dir / "held_out_complete.json", {"run_id": summary["run_id"], "selection_sha256": digest_json(selection), "seeds": SEEDS, "samples_per_seed": 10000, "test_partition_evaluated": True})
     return results
 
