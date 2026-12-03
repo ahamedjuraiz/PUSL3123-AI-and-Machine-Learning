@@ -1,0 +1,109 @@
+{
+  "task": "ML-005",
+  "owner": "Juraiz",
+  "commit": "72e93f705c131c18c123ecbacc3715638f3624ed",
+  "purpose": "development validation only",
+  "stages": {
+    "source_verification": {
+      "status": "PASS",
+      "details": {
+        "archive": "PUSL3123-ML-Coursework-72e93f705c131c18c123ecbacc3715638f3624ed.zip",
+        "verified_files": 10
+      }
+    },
+    "environment": {
+      "status": "PASS",
+      "details": {
+        "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+        "packages": {
+          "torch": "2.14.1+cu130",
+          "torchvision": "0.29.1+cu130",
+          "numpy": "2.4.6",
+          "PyYAML": "6.0.3",
+          "pytest": "8.4.2"
+        },
+        "cuda_available": true,
+        "cuda_version": "13.0",
+        "gpu": "Tesla T4",
+        "dependency_note": "Colab runtime versions; not necessarily the repository pins."
+      }
+    },
+    "synthetic_tests": {
+      "status": "PASS",
+      "details": {
+        "exit_code": 0
+      }
+    },
+    "nonfinite_guard": {
+      "status": "FAIL",
+      "error": "Non-finite run was not safely rejected before checkpoint creation"
+    },
+    "real_dataset": {
+      "status": "PASS",
+      "details": {
+        "train_size": 45000,
+        "validation_size": 5000,
+        "split_seed": 42,
+        "split_id": "6fd889f2901d0ca1d45469f1aab24ea01030a95213bbf77fcffde299f9573f2f",
+        "channel_mean": [
+          0.49165572255588375,
+          0.4823340590957845,
+          0.4466792409572851
+        ],
+        "channel_std": [
+          0.2470811602785194,
+          0.24350869632987013,
+          0.26158066485723697
+        ],
+        "training_class_counts": [
+          4512,
+          4488,
+          4468,
+          4529,
+          4529,
+          4486,
+          4493,
+          4500,
+          4496,
+          4499
+        ],
+        "validation_class_counts": [
+          488,
+          512,
+          532,
+          471,
+          471,
+          514,
+          507,
+          500,
+          504,
+          501
+        ],
+        "sample_shape": [
+          3,
+          32,
+          32
+        ],
+        "test_partition_evaluated": false,
+        "split_status": "provisional"
+      }
+    },
+    "real_data_smoke": {
+      "status": "PASS",
+      "details": {
+        "device": "cuda",
+        "train_samples": 1024,
+        "validation_samples": 256,
+        "checkpoint_reload_verified": true,
+        "purpose": "smoke only; not coursework results"
+      }
+    }
+  },
+  "framework_validation_passed": false,
+  "ready_for_final_experiments": false,
+  "remaining_requirements": [
+    "Resolve any failed checks",
+    "Approve and freeze shared protocol",
+    "Agree epoch budget and architectures"
+  ]
+}
