@@ -6,7 +6,7 @@ PyTorch classifier and records validation-selected checkpoints. The settings in
 
 ## Setup and tests
 
-The following is the historical development CPU setup, not the exact Colab environment used for the approved runs. See [observed environments and clean reproduction gates](docs/REPRODUCTION_ENVIRONMENT.md). Test installation before the submission freeze. Use a Python version supported by the chosen package pair. For CUDA, install the matching PyTorch and torchvision
+The following is the historical development CPU setup, not the exact Colab environment used for the approved runs. For a candidate fresh CPU installation use the isolated [clean-install preflight](validation/ML-009_Clean_Install_Preflight.ipynb); its installation remains unverified until execution. The recorded GPU package versions are in `requirements-colab-observed.txt`. See [observed environments and clean reproduction gates](docs/REPRODUCTION_ENVIRONMENT.md). Test installation before the submission freeze. Use a Python version supported by the chosen package pair. For CUDA, install the matching PyTorch and torchvision
 builds for your CUDA platform using the official PyTorch wheel index, then install
 the remaining requirements.
 
@@ -112,8 +112,7 @@ pass a callable that accepts and returns a PIL image.
 | `evaluation.evaluate_held_out_test(model, root, data, device, ...)` | Explicitly loads the official test partition and applies the development data's fitted channel statistics. Use this only after freezing the model and protocol. |
 | `evaluation.experiment_metrics(run, ...)`, `generalisation_gap_pp(clean_train, held_out_test)` | Produce CSV-ready metric fields with accuracies in percent and gaps in percentage points. |
 
-For final evaluation, reload the selected checkpoint, calculate clean training
-metrics and call `evaluate_held_out_test` separately. Pass both outputs to
+For final evaluation, use the recorded group release and [checkpoint-only baseline procedure](docs/REPRODUCTION_ENVIRONMENT.md). Do not call `evaluate_held_out_test` until condition choices and the release are recorded. Reload the selected checkpoint and calculate clean training metrics separately. Pass both outputs to
 `experiment_metrics`. Training and validation losses come from the selected
 epoch. Add run identifiers, the actual commit and configuration, artifact paths
 and environment evidence to match the remaining columns in
