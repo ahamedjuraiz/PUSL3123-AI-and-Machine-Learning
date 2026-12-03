@@ -1,0 +1,28 @@
+{
+  "mode": "train",
+  "source_commit": "e0aba309c0e2a5e5810b4a2482bda7c1f295e1e7",
+  "approval_sha256": "098bb4f586d5ba9be8317ed1c930011c57101d8c424d9803974f7c94c92f888d",
+  "split_id": "6fd889f2901d0ca1d45469f1aab24ea01030a95213bbf77fcffde299f9573f2f",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "checkpoints": [
+    {
+      "seed": 42,
+      "selected_epoch": 10,
+      "sha256": "d87e6a4cf6094c982a319ea070ec1887ef8805aaa8e5fb8fcf1e4cd0a98a5d39"
+    },
+    {
+      "seed": 123,
+      "selected_epoch": 7,
+      "sha256": "ad7cc34de5c8402b94faea38d0cf45de1b46bc82ced9e5e85e37f0083b4c3406"
+    },
+    {
+      "seed": 2026,
+      "selected_epoch": 10,
+      "sha256": "5e8d1837e66ee7e894f538aa6bc5cb1e66778c0e0583eb3f013a80d680d4df17"
+    }
+  ]
+}

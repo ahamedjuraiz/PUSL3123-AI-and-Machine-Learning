@@ -1,0 +1,44 @@
+{
+  "mode": "train",
+  "source_commit": "e0aba309c0e2a5e5810b4a2482bda7c1f295e1e7",
+  "approval": null,
+  "common": {
+    "dataset": {
+      "train_size": 45000,
+      "validation_size": 5000,
+      "split_seed": 42,
+      "augmentation": false
+    },
+    "loader": {
+      "batch_size": 128,
+      "num_workers": 0
+    },
+    "training": {
+      "run_seeds": [
+        42,
+        123,
+        2026
+      ],
+      "epochs": 10,
+      "device": "auto",
+      "deterministic": true,
+      "optimizer": {
+        "name": "Adam",
+        "learning_rate": 0.001,
+        "weight_decay": 0.0
+      }
+    },
+    "model": {}
+  },
+  "model": {
+    "hidden1": 512,
+    "hidden2": 256
+  },
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "epochs": 10,
+  "approval_sha256": "098bb4f586d5ba9be8317ed1c930011c57101d8c424d9803974f7c94c92f888d"
+}

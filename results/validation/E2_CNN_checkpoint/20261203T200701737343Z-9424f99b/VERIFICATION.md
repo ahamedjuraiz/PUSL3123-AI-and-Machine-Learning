@@ -1,0 +1,9 @@
+# CNN independent checkpoint restoration — verified audit
+
+Audit: 20261203T200701737343Z-9424f99b; original run 20261203T192959262391Z. [Executed notebook](https://github.com/ahamedjuraiz/PUSL3123-ML-Coursework/blob/67b9e85041917482e3615e7476961831773348d5/validation/ML-009_CNN_Checkpoint_Verification.ipynb). [Original private Drive folder](https://drive.google.com/drive/folders/12r9pKpKqhiHbTQjpftb_b3akLRI399h4). No sharing permission changes.
+
+- All seven code cells executed; five stages PASS, executable code unchanged from prepared notebook (earlier GitHub comparison). Pinned source e0aba309c0e2a5e5810b4a2482bda7c1f295e1e7 (17 files), exact split/preprocessing, matched Tesla T4/CUDA 13.0 package environment (no differences). Only five training batches and class metadata extracted; no test batch.
+- Eight manifest-listed files: SHA-256 provider metadata matches every entry. Audit status, manifest, three per-seed JSON records, environment, integrity and preprocessing records and CSV inspected; records agree with notebook. CSV, manifest and status retained here; other originals remain in Drive.
+- Original 25 artifacts rehashed before and after restoration according to executed audit. Original manifest SHA-256 0777630995d2d9779efcb5b22e32b79da6651dd58aef9453ac52c2c6acf95293; selection digest 639f4d398bc859c8609351d238e6338473a03b6d60ff8e38bb3ee3fa149e8af6. Original checkpoint hashes and metadata verified; no original file edits.
+- Seed 42/123/2026: selected epochs 10/10/7, 5,000 samples each, accuracy 71.68/72.40/70.96%, validation loss 0.8654129143714905/0.8490378269195556/0.8612735445976257. Every restored accuracy and loss difference is exactly zero. No optimiser, retraining or official test evaluation. These are restored validation measurements, not additional training runs.
+- No final ledger rows or release. Clean install and complete ZIP execution remain unverified; E4 design and baseline reuse require explicit group agreement.
