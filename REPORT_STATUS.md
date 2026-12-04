@@ -8,7 +8,7 @@
 | E1 MLP | Juraiz | 700 | Draft — method, verified development findings and critical discussion recorded; held-out paragraph pending |
 | E2 CNN | Shamha | 550 | Draft — development comparison, figures and regeneration verified; evaluation-only verification passed; actual test results, final word count and review pending |
 | E3 regularisation | Amandi | 900 | Planned — conditions frozen; implementation and results pending |
-| E4 width | Juraiz | 300 | Planned — conditions frozen and synthetic preflight passed; formal results pending |
+| E4 width | Juraiz | 300 | Draft — nine formal runs, independent T4 restoration, figures and metrics verified; owner/group review and integration pending |
 | E4 depth | Shamha | 300 | Draft — nine formal runs and artefacts verified; depth analysis and figure evidence prepared; group review and integration pending |
 | Conclusion | All | 150 | Planned |
 | References | All | Excluded | Verified source ledger and provisional citations — style and final cross-check pending |
@@ -41,3 +41,5 @@ E1 figure evidence: original train_loss.png and train_accuracy.png in the privat
 - Condition freeze: `docs/E3_E4_CONFIGURATION_FREEZE.md`; approved E3/E4 configs in `configs/`. Report paired seed changes, sample SD, and E4 parameter counts, duration and theoretical MACs; do not draft results before verification. Official test release remains separate.
 
 - E4 depth evidence: `results/training/E4_DEPTH/20261204T062554392727Z-e69f8cb3/VERIFICATION.md`, exact selected/epoch/aggregate/paired CSVs, original SHA-256 manifest, and `docs/EXERCISE_4_DEPTH_REPORT_DRAFT.md`. Three original PNGs inspected; all six PNG/SVG hashes match. Selected validation means 71.68/73.60/74.83% across three seeds, paired gains 1.92/3.15 pp, increasing train–validation gap and complexity. Report selected checkpoint vs epoch-ten measures separately. No official test performance required or reported. Verify final placement/word-count convention and coordinate with width.
+
+- E4 width evidence: `results/training/E4_WIDTH/20261204T053754745235Z/VERIFICATION.md`, five CSVs, `results/validation/E4_WIDTH_checkpoint/20261204T081055992082Z-30c272b6/restoration.csv` and `docs/EXERCISE_4_WIDTH_REPORT_DRAFT.md`. Mean selected validation 68.66/71.68/72.80%, paired W64–W32 gain 1.12 ± 0.58 pp. Epoch-ten training loss 0.764/0.530/0.393; mean validation loss minima epochs 10/8/6. Three original figures inspected; caption to define sample SD (n=3). All nine checkpoints reproduced exactly on matched T4. No E4 test metrics. Final placement, reference style and group approval pending.
