@@ -16,11 +16,11 @@ External-source details and access levels: evidence-ledger.csv. This map connect
 | G02 | E3 | Effects of regularisation | Pending formal results verification | NOT CHECKED; synthetic results excluded |
 | R06 | E4 depth | D2/D3/D4 selected validation 71.68/73.60/74.83%; paired gains 1.92/3.15 pp; lower epoch-ten training losses | results/training/E4_DEPTH/20261204T062554392727Z-e69f8cb3/aggregate_metrics.csv and paired_summary.csv | Three seeds on one split; validation-only; all six E4 labels remain separate |
 | R07 | E4 depth | D2/D3/D4 parameters 60,362/97,290/134,218; MACs 5.64/15.08/24.52 M; increasing train–validation gaps | results/training/E4_DEPTH/20261204T062554392727Z-e69f8cb3/VERIFICATION.md | Depth and capacity change together; MACs not measured runtime; no test-performance or significance claim |
-
 | R08 | E4 width | W16/W32/W64 selected validation 68.66/71.68/72.80%; sample SD 0.35/0.72/0.14 pp; paired wide–medium gain 1.12 ± 0.58 pp | results/training/E4_WIDTH/20261204T053754745235Z/aggregate_metrics.csv and paired_summary.csv | n=3, one split; no significance or held-out claim |
 | R09 | E4 width | Parameters 25,578/60,362/157,578; MACs 1.64/5.64/20.73 M; mean epoch-ten train loss 0.764/0.530/0.393 and wider train–validation gaps | results/training/E4_WIDTH/20261204T053754745235Z/epoch_metrics.csv, aggregate_metrics.csv and VERIFICATION.md | Width changes classifier input as well; MACs not measured runtime; overfitting interpretation qualified |
 | R10 | E4 width | Nine exact checkpoint restorations on matched T4 | results/validation/E4_WIDTH_checkpoint/20261204T081055992082Z-30c272b6/restoration.csv | Not independent retraining or test performance |
-
 | R11 | E1 | Clean selected-checkpoint training loss 0.759 ± 0.106; clean train–validation gap 20.64 ± 3.52 pp | results/training/E1_MLP/20261203T191855404613Z/aggregate_metrics.csv and selected_metrics.csv | Gap calculated per seed before averaging; clean fixed-weight evaluation differs from training during weight updates; not test gap |
+
+| R12 | E4 combined | D4 exceeds W64 by 2.03 pp in observed selected validation accuracy, with fewer parameters (134,218 vs 157,578) but more MACs (24.52 vs 20.73 M); W32 and D2 reproduce baseline metrics separately | Both original aggregate CSVs; combined notebook results-mode table (PR #27) | Descriptive cross-axis comparison, not a factorial experiment, matched compute comparison or test claim |
 
 Rechecked official dataset page, Adam conference metadata, and CrossEntropyLoss documentation 2026-12-04. Dataset technical report is listed by the official site but full text could not be retrieved in this check. Preserve prior source access levels; verify additional passages before expanding claims.
