@@ -38,3 +38,7 @@ Both baseline checkpoint restorations are verified. E1 evidence: `results/valida
 
 ### Final audit logging correction
 The earlier isolated installation execution is preserved at `5327511b37eb29e668fe8c0a5630c55d2c277698`. The current clean-install notebook captures and prints combined child stdout/stderr before checking its exit status, so saved execution output includes the actual package versions, pytest result and dependency freeze. Candidate pins and pinned source are unchanged. Logging enhancement prepared, not yet run end-to-end; perform during final submission audit rather than repeating the baseline checks now.
+
+## Consolidated portable CPU candidate
+
+Use the CPU wheel pair torch 2.10.0+cpu / torchvision 0.25.0+cpu and `requirements-e2-portable-cpu.txt` (includes Jupyter kernel and execution dependencies). Despite its historical filename this is the common candidate for the portable notebooks. Do not install historical `requirements.txt` on top of it. Local Python 3.13.5 regression tests and updated E1/E2 default/preflight executions passed; the final clean installation with full subprocess logs, E3 and extracted four-notebook ZIP remain NOT CHECKED. Keep `requirements-colab-observed.txt` as a distinct GPU observation record. Updated portable notebooks must use the strengthened group release guard; historical evaluation-only paths are archival.

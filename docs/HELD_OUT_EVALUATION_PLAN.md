@@ -11,7 +11,7 @@ Prepared 4 December 2026. This is a plan, not a release or a record of approval.
 ## Release prerequisites
 - Keep all frozen configurations, split, preprocessing and selection rules unchanged. Recommended conservative sequence: finish E3 development training and verify selected checkpoints before opening any official test data. Do not tune from the test results.
 - Obtain actual separate group approval from Juraiz, Shamha and Amandi; record the date, decision reference and exact configuration reference (frozen E3/E4 config decision and any approved changes). No fabricated approvals.
-- Record both original selection manifest digests in the actual release; additionally record the selected E3 run/checkpoint evidence and its agreed evaluation procedure. The baseline helper accepts the following fields; the pending example below deliberately cannot pass the gate. Do not substitute this example for a real decision.
+- Record both original selection manifest digests in the actual release; additionally record the selected E3 run/checkpoint evidence and its agreed evaluation procedure. The strengthened baseline helper requires `regularisation_selections` with exactly E3-DROPOUT and E3-AUG, each containing the actual `run_id` and canonical `selection_sha256`; `approved_runs` must match both original baselines plus those E3 run bindings exactly. A combined E3 run is permitted only with the same digest for both conditions and independent verification that its manifest covers both. Structure checks cannot authenticate human approval or E3 artefacts; the group must verify those separately. The pending example below deliberately cannot pass the gate. Do not substitute this example for a real decision.
 - No E4 test evaluation. E2 reference should use the same released baseline CNN evaluation in E3, not repeat test runs unnecessarily.
 
 ```json
@@ -21,6 +21,7 @@ Prepared 4 December 2026. This is a plan, not a release or a record of approval.
   "decision_reference": "",
   "condition_config_reference": "",
   "all_condition_choices_frozen": false,
+  "regularisation_selections": {},
   "approved_runs": {
     "20261203T191855404613Z": "7f46804645b74de5970e4fb4254e6c705dbbafc09417f0dfd5fac31aa6cb9f82",
     "20261203T192959262391Z": "639f4d398bc859c8609351d238e6338473a03b6d60ff8e38bb3ee3fa149e8af6"
@@ -36,3 +37,7 @@ Prepared 4 December 2026. This is a plan, not a release or a record of approval.
 5. Group final report/ZIP review; no readiness claim before all requirements pass.
 
 Original E1 integrity anchor: prior audit run 20261204T040418529850Z-e90f7488, `original_integrity.json` SHA-256 `2281c463b2f4a9a229ec6ed2be10a76331d758c3e3e792e38422b5ab19c018d0`, retrieved from private Drive and raw file hash verified. Original training run and recovered approval untouched. E2 workflow untouched. No release file created.
+
+## Corrected workflow candidate
+
+Use the updated portable E1/E2 notebooks, not the archival evaluation-only notebooks or historical final modes. Their embedded guard is pinned to `fd235c3f61646b79b86f41941f059293da9ca400`. After review/integration, confirm authentic group decision and all original E3 manifests before supplying a real release. No release exists and no test data have been accessed. Existing output directories block evaluation; never delete partial evidence to repeat a test run.

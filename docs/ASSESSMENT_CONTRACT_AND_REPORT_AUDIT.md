@@ -58,3 +58,7 @@ No new experiments, test evaluation, external literature retrieval or final PDF/
 
 ## E1 closure update
 PR #30 default results and fresh CPU preflight verified from saved outputs; raw original 23-file bundle rehashed, all three checkpoints strictly loaded on CPU and seven aggregates recalculated. E1 requirement 3 portable development workflow now PASS at tested scope, not final code deliverable. E1 requirement 4 remains FAIL (incomplete), awaiting actual test performance. Final report metrics, layout and word count unchanged/pending; final extracted ZIP audit remains NOT CHECKED. No new test or formal training execution.
+
+## E2 closure and corrective audit update
+
+E2 portable development results and preflight merged through PR #32, original 25-file bundle and three strict CPU checkpoint loads verified. Updated baseline guard and portable E1/E2 notebook development modes passed local regression on the correction branch; integration pending. The source-code deliverable remains NOT CHECKED until E3, released results and final extracted ZIP checks pass. Existing formal results unchanged. Draft inclusive counts E1 705, E2 511, E4 596 include working placeholders but exclude separate figure notes; reallocate and count actual captions/tables after release. No final grade prediction.
