@@ -29,4 +29,6 @@ Approved responsibilities are listed in PROJECT_STATUS.md. Log only observed act
 
 | 2026-12-04 | Shamha | validation / integration | Executed combined E4 results reproduction and synthetic preflight and saved both notebooks with outputs | `validation/Exercise_4_Results_Verified.ipynb` (blob `9f49e39be4f4663c5dbced5cac63bc56efbf7858`); `validation/Exercise_4_Preflight_Verified.ipynb` (blob `14c059a274fca0fbed3b013f94ba4ecff2e67099`) | Six unchanged executable cells each except MODE; 36 tests, six smoke checks, completion outputs verified; fresh runtime and exported hashes pending; member confirmation required |
 
+| 2026-12-04 | Juraiz | validation / reproducibility | Executed and saved portable E1 original-results and fresh CPU preflight notebooks, merged PR #30 | PR #30; `485bc13f2809b4172841d4c335a1256868540bb4`, `eb6fd79e69013066cdae5b9cabd2893681a1e159`; merge `fe528e30afa560187bdb6ae612aa080079d18b4e` | Both saved execution modes verified; 23 tests and two synthetic fits passed; member confirmation required |
+
 Categories: implementation, experiments, validation, analysis, writing, integration, review. Track effort where useful; review workload at milestones and rebalance fairly.
