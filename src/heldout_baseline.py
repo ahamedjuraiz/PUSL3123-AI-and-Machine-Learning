@@ -113,14 +113,68 @@ def verify_training(run_dir, exercise, approval_path=None):
     return summary, config, selection, prep, records
 
 
-def verify_release(release, summary, selection):
-    """Fail closed unless the group released this exact selected-run manifest."""
-    require(isinstance(release, dict), "Held-out release required")
-    require(release.get("status") == "RELEASED" and set(release.get("approved_by", [])) == MEMBERS, "Held-out release not approved by all members")
-    require(bool(release.get("decision_reference")) and bool(release.get("condition_config_reference")), "Missing decision/configuration reference")
-    require(release.get("all_condition_choices_frozen") is True, "E3/E4 condition choices not frozen")
-    require(release.get("approved_runs", {}).get(summary["run_id"]) == digest_json(selection), "Release does not bind this exact selection manifest")
+# Original baseline selections are immutable; E3 selections are recorded after
+# its development work is verified. A combined E3 manifest may cover both conditions.
+BASELINE_SELECTIONS = {
+    "20261203T191855404613Z": "7f46804645b74de5970e4fb4254e6c705dbbafc09417f0dfd5fac31aa6cb9f82",
+    "20261203T192959262391Z": "639f4d398bc859c8609351d238e6338473a03b6d60ff8e38bb3ee3fa149e8af6",
+}
+REGULARISATION_CONDITIONS = {"E3-DROPOUT", "E3-AUG"}
 
+
+def _reference(value):
+    """Reject empty or obvious template references, not authenticate a decision."""
+    placeholders = {"todo", "tbd", "pending", "placeholder", "n/a", "none", "test",
+                    "synthetic fixture", "synthetic test fixture", "unknown"}
+    return (isinstance(value, str) and bool(value.strip())
+            and value.strip().casefold() not in placeholders
+            and not any(mark in value for mark in ("<", ">", "[", "]")))
+
+
+def _sha256(value):
+    return (isinstance(value, str) and len(value) == 64
+            and all(ch in "0123456789abcdef" for ch in value)
+            and len(set(value)) > 1)
+
+
+def verify_release(release, summary, selection):
+    """Require one release binding both original baselines and both E3 conditions.
+
+    This validates record structure and exact baseline digests, not the authenticity
+    of member approval or E3 artefact bytes. The group must independently verify
+    the E3 manifests and decision references before issuing the real release.
+    """
+    require(isinstance(release, dict), "Held-out release required")
+    members = release.get("approved_by")
+    require(release.get("status") == "RELEASED" and isinstance(members, list)
+            and len(members) == len(MEMBERS) and all(isinstance(x, str) for x in members)
+            and set(members) == MEMBERS, "Held-out release not approved by all members")
+    require(_reference(release.get("decision_reference"))
+            and _reference(release.get("condition_config_reference")),
+            "Actual decision/configuration references required")
+    require(release.get("all_condition_choices_frozen") is True, "E3/E4 condition choices not frozen")
+    approved = release.get("approved_runs")
+    require(isinstance(approved, dict), "Approved run mapping required")
+    require(all(approved.get(run) == digest for run, digest in BASELINE_SELECTIONS.items()),
+            "Release must bind both original baseline selections")
+    regularisation = release.get("regularisation_selections")
+    require(isinstance(regularisation, dict) and set(regularisation) == REGULARISATION_CONDITIONS,
+            "Release must bind both E3 regularisation selections")
+    expected = dict(BASELINE_SELECTIONS)
+    for condition in sorted(REGULARISATION_CONDITIONS):
+        entry = regularisation[condition]
+        require(isinstance(entry, dict) and set(entry) == {"run_id", "selection_sha256"},
+                f"Invalid selection record for {condition}")
+        run_id, digest = entry["run_id"], entry["selection_sha256"]
+        require(_reference(run_id) and run_id == run_id.strip() and run_id not in BASELINE_SELECTIONS
+                and _sha256(digest), f"Invalid E3 selection identity for {condition}")
+        require(run_id not in expected or expected[run_id] == digest,
+                "Conflicting digests for a shared E3 run")
+        expected[run_id] = digest
+    require(approved == expected, "Approved runs must match the exact release inventory")
+    require(summary.get("run_id") in BASELINE_SELECTIONS
+            and BASELINE_SELECTIONS[summary["run_id"]] == digest_json(selection),
+            "Release does not bind this exact original baseline selection manifest")
 
 def evaluate_saved_baseline(run_dir, data_root, output_dir, exercise, *, release_path=None, approval_path=None, device="auto", download=False, verify_only=False):
     """Verify first; optionally evaluate the official test set after release."""
@@ -131,7 +185,9 @@ def evaluate_saved_baseline(run_dir, data_root, output_dir, exercise, *, release
     require(release_path is not None, "Held-out release file required")
     release = load_json(release_path)
     verify_release(release, summary, selection)
-    require(output_dir.resolve() != run_dir.resolve() and run_dir.resolve() not in output_dir.resolve().parents, "Use a separate output directory")
+    require(output_dir.resolve() != run_dir.resolve() and run_dir.resolve() not in output_dir.resolve().parents
+            and output_dir.resolve() not in run_dir.resolve().parents, "Use a separate output directory")
+    require(not output_dir.exists(), "Evaluation output already exists; preserve and investigate")
     device = select_device(device)
     # All file hashes and approval checks precede access to any official data.
     dataset_options = dict(config["common"]["dataset"])
