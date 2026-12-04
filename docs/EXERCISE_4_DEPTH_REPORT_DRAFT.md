@@ -1,0 +1,15 @@
+# Exercise 4 — Effect of CNN depth
+
+Depth was varied from two to four convolutional layers (D2–D4), with the additional 64-channel convolutions preceding the second pooling layer. The classifier, kernel size, split, optimiser and ten-epoch budget remained fixed. Each condition was trained separately across the same three seeds; D2 reproduced the original E2 epoch metrics exactly.
+
+Mean selected validation accuracy increased from 71.68% (D2) to 73.60% (D3) and 74.83% (D4), with sample standard deviations of 0.72, 0.49 and 0.31 percentage points (pp), respectively. Paired improvements over D2 were 1.92 ± 0.62 pp and 3.15 ± 0.94 pp. At epoch ten, mean training loss fell from 0.5300 to 0.4111 and 0.4049 as depth increased (Figure E4-D1). The validation accuracy trajectories (Figure E4-D2) show that D4 initially lagged but surpassed the shallower models. Nevertheless, mean validation loss rose after its minimum at epochs eight, seven and eight, respectively, while training loss continued declining. Clean train–validation gaps increased from 11.70 to 12.26 and 14.25 pp, indicating greater training-set fit alongside improved validation performance.
+
+Parameter counts rose from 60,362 to 97,290 and 134,218; estimated MACs per image increased from 5.64 to 15.08 and 24.52 million. D4 required 4.34 times D2's MACs, but measured mean training duration increased by only 11.9% (138.56 to 155.04 seconds); MACs are not runtime measurements. D3 offers a potential efficiency compromise, whereas D4 maximised observed validation accuracy. Although deeper networks may face optimisation difficulties (He et al., 2016), these shallow variants showed no comparable degradation within this budget. Depth also increased capacity, so their effects cannot be isolated. Three seeds on one partition limit inference; no test-performance or statistical-significance claim is made.
+
+## Integration notes (not report prose)
+
+- Figure E4-D1: original train_training_loss.png or SVG; mean per-epoch training cross-entropy ± sample SD (n=3).
+- Figure E4-D2: original train_validation_accuracy_pct.png or SVG; mean epoch-wise validation accuracy ± sample SD (n=3). Optional selected-accuracy plot: train_depth_comparison.png or SVG; selected checkpoints, mean ± sample SD. Label figures to match final report and width section.
+- Table and underlying results: `results/training/E4_DEPTH/20261204T062554392727Z-e69f8cb3/aggregate_metrics.csv` and `paired_summary.csv`; see VERIFICATION.md. Selected loss differs from epoch-ten loss; gap is train–validation, not train–test. MACs exclude bias, activation and pooling.
+- He, K., Zhang, X., Ren, S. and Sun, J. (2016), 'Deep residual learning for image recognition', CVPR, DOI: 10.1109/CVPR.2016.90. Existing E4-S01 ledger supports optimisation discussion, not numerical extrapolation. Use agreed referencing style.
+- Provisional prose approximately 280 words; confirm word-count convention, integrate with width and group review. Original report skill archive unavailable in this check; follow recorded report workspace.
