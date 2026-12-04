@@ -10,10 +10,10 @@ How do convolution, independent regularisation, and controlled changes in CNN wi
 | Section / owner | Words | Brief requirement | Evidence / current status | Next |
 |---|---:|---|---|---|
 | Introduction / all | 100 | Bounded aim and scope | Fixed task and common protocol | Integrate concise aim |
-| E1 / Juraiz | 700 | p.4: 3 trainable layers, activations/loss/optimiser, preprocessing, train/test performance, loss curves | E1 draft; verified training, figures and checkpoint restoration | Test paragraph, owner review |
+| E1 / Juraiz | 700 | p.4: 3 trainable layers, activations/loss/optimiser, preprocessing, train/test performance, loss curves | Development draft and selected metrics reviewed; matched checkpoint restoration and verify-only passed | Released test paragraph, owner/group approval |
 | E2 / Shamha | 550 | p.4: 3 trainable layers, matched settings, accuracy/loss/parameter comparison and convolutional feature learning | Existing E2 draft; verified comparison and restoration | Test comparison, owner review |
 | E3 / Amandi | 900 | p.5: independent dropout and augmentation versus unchanged CNN, train/test gaps, comparisons and critical discussion | Baseline verified; conditions frozen | Confirm access, implement, run, evaluate and write |
-| E4 width / Juraiz | 300 | p.5: three increasing widths, validation accuracy, training loss, parameters, graph and analysis | Nine formal runs, exact matched T4 restoration, figures and draft verified | Owner/group review and combined E4 notebook |
+| E4 width / Juraiz | 300 | p.5: three increasing widths, validation accuracy, training loss, parameters, graph and analysis | Nine formal runs, exact T4 restoration, verified draft/table/captions | Combined E4 notebook and group review |
 | E4 depth / Shamha | 300 | p.5: three depths, all six labelled variations and matching controls | Nine approved runs independently verified; draft, figures and metrics available | Owner/group review and combined E4 notebook |
 | Conclusion / all | 150 | p.5: synthesis of all findings | Pending remaining results | Draw only supported conclusions |
 | Contributions / all | Excluded | p.5: actual individual work at start | CONTRIBUTIONS.md | Member confirmation |
@@ -37,7 +37,8 @@ Total budget: 3,000 words. Counting convention for tables and captions requires 
 | E4 depth formal results | PASS | PR #22: 50 raw hashes, 677 metric checks, nine strict CPU loads, figures verified |
 | E4 width formal results | PASS | PR #20: 46 original hashes, 9 exact restorations, 14 audit hashes and three figures |
 | E3 formal results | NOT CHECKED | Implement, preflight and execute before reporting |
-| E1–E3 held-out performance | NOT CHECKED | Release then evaluate saved checkpoints |
+| E1/E2 evaluation-only guards | PASS | PRs #18 and #25; no test data loaded |
+| E1–E3 held-out performance | NOT CHECKED | Separate group release then evaluate saved checkpoints |
 | Isolated CPU installation | PASS at command-exit level | Capture complete resolved dependency and pytest logs during final reproduction |
 | Report citation/argument audit | In progress | Verified literature ledger and empirical claim map; final test paragraphs pending |
 | Final ZIP and PDF | NOT CHECKED | Clean execution, word count, visual checks and team approval |

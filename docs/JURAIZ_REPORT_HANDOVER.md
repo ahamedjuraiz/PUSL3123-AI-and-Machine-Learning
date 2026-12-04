@@ -1,0 +1,28 @@
+# Juraiz — report and technical handover (4 December 2026)
+
+## Status
+Development evidence and drafts reviewed; E1 official test evaluation NOT RELEASED. No additional development training required. E4 width is ready for combined integration. This is an internal handover, not a declaration of final submission readiness.
+
+| Deliverable | Source / status |
+|---|---|
+| E1 report | `docs/EXERCISE_1_REPORT_DRAFT.md`; 700-word budget, verified development content, pending test paragraph |
+| E4 width report | `docs/EXERCISE_4_WIDTH_REPORT_DRAFT.md`; 300-word budget, three-width table and figure captions ready |
+| E1 evaluation-only | PR #25 merged; four cells unchanged, 19 sources, 23 tests, 23 original hashes, three selection records, no data loaded |
+| E4 verification | PR #20 merged; 46 original and 14 audit hashes, nine exact matched T4 restorations, three inspected PNGs |
+| Formal E4 register | 18 records (nine width and nine depth), test fields blank |
+| Combined notebook | Shamha leads; PR #23 plan. Width evidence now on main; no new training required for integration of existing results |
+
+## Report assembly
+- Use E1 development table and original loss curve with caption; preserve the distinction between epoch training metrics and clean fixed-weight evaluation.
+- Merge the width table with Shamha's six-condition table. Use matched width/depth panels, consistent axis scales and sample SD shading. W32 and D2 remain separate, independently trained conditions. Do not present them as six pooled replicates.
+- Provisional introduction for group review (not assigned final text): This study investigates the effects of network architecture and regularisation on CIFAR-10 image classification. A multi-layer perceptron provides a baseline for comparison with a convolutional neural network. Independent dropout and data augmentation conditions assess generalisation, while controlled width and depth variations examine accuracy, training behaviour and computational complexity. Experiments use a common development partition, preprocessing and training budget with repeated seeds. Checkpoint selection uses validation accuracy rather than the official test partition. The analysis distinguishes predictive performance from parameter count and computational cost, and considers the limitations of the fixed partition and training budget.
+- Amandi integrates the report; E2, E3 and depth drafts remain under their existing owners. Do not infer E3 results or write final conclusions before verified E3 and released baseline results.
+- Final citation style and table/caption word-count convention require confirmation. Use the existing verified evidence ledger; original report-writing ZIP was not accessible via uploaded-file search, so no claim of exact skill compliance. Provisional introduction is offered for group approval, not claimed as Amandi's work.
+
+## Remaining decision gates
+1. Amandi completes frozen E3 conditions and verifies selected checkpoints. Confirm actual separate release from all three members, binding exact checkpoint selections and frozen condition references. No test evaluation before release.
+2. Juraiz runs the existing E1 evaluation-only notebook in matched T4 mode only after release; verify original and output hashes, per-seed test accuracy/loss, clean train–test gap, aggregate means/SD, and update the register and E1 report.
+3. Shamha integrates E4 and checks the final four-notebook package; Juraiz reviews width/frozen protocol; Amandi integrates report. All members verify actual contributions.
+4. Final audit: official test performance, figures and cross-references, 3,000-word limit, confirmed references, four executable notebooks, dependencies, final PDF/ZIP, group approval. No submission-readiness claim until these pass.
+
+No new experiment, test release or alteration of historical results was performed by this documentation update.
