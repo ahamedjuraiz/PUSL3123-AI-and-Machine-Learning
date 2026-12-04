@@ -27,4 +27,6 @@ Approved responsibilities are listed in PROJECT_STATUS.md. Log only observed act
 
 | 2026-12-04 | Juraiz | validation / reproducibility | Executed and saved E1 evaluation-only verification in Colab | PR #25; `8d9d0cc6da758e562d370187afbd6d90c9ee2ea9` | Four unchanged executable cells, 19 pinned files, 23 tests, 23 original hashes and missing-release rejection verified; member confirmation required |
 
+| 2026-12-04 | Shamha | validation / integration | Executed combined E4 results reproduction and synthetic preflight and saved both notebooks with outputs | `validation/Exercise_4_Results_Verified.ipynb` (blob `9f49e39be4f4663c5dbced5cac63bc56efbf7858`); `validation/Exercise_4_Preflight_Verified.ipynb` (blob `14c059a274fca0fbed3b013f94ba4ecff2e67099`) | Six unchanged executable cells each except MODE; 36 tests, six smoke checks, completion outputs verified; fresh runtime and exported hashes pending; member confirmation required |
+
 Categories: implementation, experiments, validation, analysis, writing, integration, review. Track effort where useful; review workload at milestones and rebalance fairly.

@@ -45,3 +45,6 @@ Total budget: 3,000 words. Counting convention for tables and captions requires 
 
 ## Handover
 Juraiz: review E1 and width drafts, prepare guarded held-out evaluation and coordinate combined E4 notebook. Shamha: retain verified E2 draft and depth analysis; coordinate combined E4 notebook with Juraiz. Amandi: verify access, implement frozen independent regularisation conditions and coordinate report integration. All: authorise held-out evaluation separately and confirm contributions. No further baseline training is needed.
+
+## E4 integration implementation update
+Both owner experiments are reviewed and merged, including width independent T4 restoration. Combined notebook implemented on task branch; static input verification and numerical consistency passed. Runtime default and synthetic preflight, combined figure visual QA, final ZIP and group review remain NOT CHECKED. Use verified original six-condition records; no formal retraining or test evaluation needed for integration. See docs/EXERCISE_4_INTEGRATION_PLAN.md.
