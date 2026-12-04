@@ -4,7 +4,7 @@
 | Section | Owner | Provisional words | Status |
 |---|---|---:|---|
 | Individual contributions | All | Excluded | Evidence recorded — member confirmation and final prose pending |
-| Introduction | All | 100 | Planned |
+| Introduction | All | 100 | Provisional draft in `docs/JURAIZ_REPORT_HANDOVER.md` — group review pending |
 | E1 MLP | Juraiz | 700 | Development draft reviewed — architecture, data controls, metrics, figure caption and limitations verified; final held-out results paragraph pending |
 | E2 CNN | Shamha | 550 | Draft — development comparison, figures and regeneration verified; evaluation-only verification passed; actual test results, final word count and review pending |
 | E3 regularisation | Amandi | 900 | Planned — conditions frozen; implementation and results pending |

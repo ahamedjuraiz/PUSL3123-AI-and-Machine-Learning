@@ -20,6 +20,6 @@ Table E4-W. Width comparison using three independent runs per condition. Validat
 
 - Figure E4-W1: Mean training cross-entropy by epoch for the three widths; shading shows ± one sample SD across three seeds (original train_training_loss.png/SVG).
 - Figure E4-W2: Mean validation accuracy (%) by epoch for the three widths; shading shows ± one sample SD across three seeds (original train_validation_accuracy_pct.png/SVG). Epoch-wise curves are not the mean of independently selected maxima.
-- Optional Figure E4-W3: Selected-checkpoint mean validation accuracy versus trainable parameter count; error bars show ± one sample SD across three seeds (original train_width_comparison.png/SVG).
+- Optional Figure E4-W3: Selected-checkpoint mean validation accuracy versus first-convolution channel count (second convolution has twice as many channels); error bars show ± one sample SD across three seeds (original train_width_comparison.png/SVG).
 - Combine width and depth into one six-row table and matched panels if space permits; retain distinct W32 and D2 records. Final numbering and word-count convention are pending.
 - Empirical source: `results/training/E4_WIDTH/20261204T053754745235Z/` (aggregate, paired summary and epoch metrics). Original 300 dpi figures inspected; nine matched-T4 restorations exactly reproduce selected validation accuracy/loss and clean-training accuracy. `results/validation/E4_WIDTH_checkpoint/20261204T081055992082Z-30c272b6/restoration.csv`. No E4 test claims.

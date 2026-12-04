@@ -9,7 +9,7 @@ How do convolution, independent regularisation, and controlled changes in CNN wi
 
 | Section / owner | Words | Brief requirement | Evidence / current status | Next |
 |---|---:|---|---|---|
-| Introduction / all | 100 | Bounded aim and scope | Fixed task and common protocol | Integrate concise aim |
+| Introduction / all | 100 | Bounded aim and scope | Provisional introduction in `docs/JURAIZ_REPORT_HANDOVER.md` | Group review and integration |
 | E1 / Juraiz | 700 | p.4: 3 trainable layers, activations/loss/optimiser, preprocessing, train/test performance, loss curves | Development draft and selected metrics reviewed; matched checkpoint restoration and verify-only passed | Released test paragraph, owner/group approval |
 | E2 / Shamha | 550 | p.4: 3 trainable layers, matched settings, accuracy/loss/parameter comparison and convolutional feature learning | Existing E2 draft; verified comparison and restoration | Test comparison, owner review |
 | E3 / Amandi | 900 | p.5: independent dropout and augmentation versus unchanged CNN, train/test gaps, comparisons and critical discussion | Baseline verified; conditions frozen | Confirm access, implement, run, evaluate and write |
