@@ -1,5 +1,5 @@
 # Experimental protocol
-Status: FROZEN — shared training settings and E1/E2 baseline architectures. Group agreement reported by Juraiz on 2026-12-04 in the project conversation, following the proposed configuration. E3/E4 specific condition definitions must be recorded before their runs; held-out evaluation release remains separate until remaining model/configuration choices are fixed.
+Status: FROZEN — common settings, E1/E2 baselines and E3/E4 condition definitions. Group agreement reported by Juraiz on 2026-12-04. See docs/E3_E4_CONFIGURATION_FREEZE.md. Held-out evaluation is separately controlled and remains NOT RELEASED.
 ## Mandatory controls
 - Use PyTorch and torchvision.datasets.CIFAR10. Preserve official 50,000 training and 10,000 test images.
 - Derive validation exclusively from training partition. Save exact disjoint train/validation indices and reuse them for every experiment.
@@ -24,8 +24,8 @@ Status: FROZEN — shared training settings and E1/E2 baseline architectures. Gr
 ## Models and comparisons
 - E1: three linear layers, 3072–512–256–10, ReLU hidden activations, raw output logits; 1,707,274 parameters. Frozen baseline architecture.
 - E2: 3×3 convolutions (32/64 channels), ReLU and 2×2 max pooling after each, then 4096→10 linear classifier; exactly three trainable layers, 60,362 parameters. Frozen baseline architecture.
-- E3: unchanged E2 reference; separate dropout-only and augmentation-only conditions. Dropout location/rate and transformations TBD. Use clean training-set evaluation in eval mode for comparable train/test gaps; also retain epoch training metrics.
-- E4: three increasing widths and three different depths, six labelled conditions. Specify channels, kernels, depth, classifier and pooling policy; vary only intended dimension. Baseline reuse only if identical configuration and run evidence; report all six conditions explicitly. Do not use test results for selection.
+- E3: unchanged E2 reference; separate dropout-only and augmentation-only conditions. Dropout-only p=0.5 after flattening before classifier; augmentation-only RandomCrop(32, padding=4, constant zero padding) followed by RandomHorizontalFlip(p=0.5), before tensor conversion and normalisation. See configs/exercise3.yaml. Use clean training-set evaluation in eval mode for comparable train/test gaps; also retain epoch training metrics.
+- E4: three increasing widths and three different depths, six labelled conditions. Specify channels, kernels, depth, classifier and pooling policy; vary only intended dimension. Train all six E4 labels separately (configs/exercise4_width.yaml and configs/exercise4_depth.yaml); reuse requires a later documented module-leader clarification and group amendment. Report all six conditions explicitly. Do not use test results for selection.
 ## Measurement
 Record epoch train/validation loss and accuracy, selected checkpoint epoch, trainable parameters, final clean train accuracy and held-out test accuracy when required, train-test gap in percentage points, elapsed training time if measured, seed, config, split identifier and artifact locations. Aggregate repeated seeds as mean and standard deviation with run count; do not combine incomparable conditions.
 Evaluate with model.eval() and no gradients; weight loss and accuracy by sample count. Use model.train() during optimisation. Verify shapes, labels, gradients, parameter counts and split disjointness. Record failures and limitations.
@@ -37,14 +37,15 @@ Evaluate with model.eval() and no gradients; weight loss and accuracy by sample 
 ## Approval and release controls
 - Approval basis: Juraiz reported all members agreed final configurations and budget and requested execution to begin. The previously proposed common settings are recorded here; no separate meeting minutes or individual signatures were supplied.
 - Approved baseline source snapshot: `e0aba309c0e2a5e5810b4a2482bda7c1f295e1e7` (integrated models and framework); common machine-readable config: `configs/baseline.yaml`.
-- Start baseline training/validation now. Keep official test evaluation disabled until E3/E4 model and configuration choices are recorded and the held-out evaluation release is confirmed. Preserve selected checkpoints to avoid retraining or selecting using test data.
-- E3 dropout rate/location, augmentation transforms, E4 widths and depths are not specified in the available approval record. Do not invent these decisions; confirm with the responsible members.
+- E1/E2 development training complete. E3/E4 configurations are frozen; execute after condition-specific preflights. Official test evaluation remains disabled until the separate group release is confirmed. Preserve selected checkpoints.
+- 2026-12-04: Group agreement reported by Juraiz on 2026-12-04 in the project conversation ('group agreed'), referring to the immediately preceding recommended E3/E4 protocol. No separate signed minutes supplied. No module-leader confirmation of E4 baseline reuse recorded; retain six separately trained labels. Official test release is not included.
 ## Freeze checklist
 - All members approve split, transforms, seeds, architecture, training settings, evaluation and resource budget.
 - Shared functions pass tests and smoke runs; record commit and split hash.
 - Baseline CNN architecture and reference run configuration fixed before E3/E4 comparisons.
 - Test evaluation only after model/config choices are frozen.
 
-## Pending condition proposals (not frozen)
-- E3 candidate: dropout-only p=0.5 after flattening before classifier; augmentation-only RandomCrop(32, padding=4) then RandomHorizontalFlip(p=0.5) before tensor conversion and training-fitted normalisation. Amandi/group must confirm independently.
-- E4 candidates: configs/exercise4_width_proposal.yaml and configs/exercise4_depth_proposal.yaml. Brief p. 5 requires all six variations; separate labelled runs are the conservative proposal (18 seed runs total), not an approved decision. No E4 held-out evaluation.
+## Frozen remaining conditions
+- E3: configs/exercise3.yaml. Existing E2 reference; two independent new conditions, six seed runs.
+- E4: configs/exercise4_width.yaml and configs/exercise4_depth.yaml. All six labels separately trained, 18 seed runs. No held-out E4 evaluation.
+- Record paired seed differences, sample SD, training duration and E4 MACs under the convention in docs/E3_E4_CONFIGURATION_FREEZE.md. Do not infer statistical significance from three seeds. All previous baseline settings unchanged.

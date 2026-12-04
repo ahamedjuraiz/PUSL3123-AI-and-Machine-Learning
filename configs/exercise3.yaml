@@ -1,0 +1,37 @@
+# Frozen condition definitions; see docs/E3_E4_CONFIGURATION_FREEZE.md.
+exercise: E3
+owner: Amandi
+status: frozen
+decision_reference: docs/E3_E4_CONFIGURATION_FREEZE.md
+common_config: configs/baseline.yaml
+baseline_source_commit: e0aba309c0e2a5e5810b4a2482bda7c1f295e1e7
+baseline_training_run: "20261203T192959262391Z"
+split_id: 6fd889f2901d0ca1d45469f1aab24ea01030a95213bbf77fcffde299f9573f2f
+conditions:
+  - id: E3-BASE
+    reference_only: true
+    dropout: null
+    augmentation: null
+    expected_parameters: 60362
+  - id: E3-DROPOUT
+    reference_only: false
+    dropout:
+      p: 0.5
+      location: after_flatten_before_classifier
+    augmentation: null
+    expected_parameters: 60362
+  - id: E3-AUG
+    reference_only: false
+    dropout: null
+    augmentation:
+      - name: RandomCrop
+        size: 32
+        padding: 4
+        padding_mode: constant
+        fill: 0
+      - name: RandomHorizontalFlip
+        p: 0.5
+    expected_parameters: 60362
+augmentation_training_only: true
+clean_training_evaluation: true
+held_out_evaluation: false
