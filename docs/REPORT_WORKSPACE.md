@@ -13,8 +13,8 @@ How do convolution, independent regularisation, and controlled changes in CNN wi
 | E1 / Juraiz | 700 | p.4: 3 trainable layers, activations/loss/optimiser, preprocessing, train/test performance, loss curves | Development draft and selected metrics reviewed; matched checkpoint restoration and verify-only passed | Released test paragraph, owner/group approval |
 | E2 / Shamha | 550 | p.4: 3 trainable layers, matched settings, accuracy/loss/parameter comparison and convolutional feature learning | Existing E2 draft; verified comparison and restoration | Test comparison, owner review |
 | E3 / Amandi | 900 | p.5: independent dropout and augmentation versus unchanged CNN, train/test gaps, comparisons and critical discussion | Baseline verified; conditions frozen | Confirm access, implement, run, evaluate and write |
-| E4 width / Juraiz | 300 | p.5: three increasing widths, validation accuracy, training loss, parameters, graph and analysis | Nine formal runs, exact T4 restoration, verified draft/table/captions | Combined E4 notebook and group review |
-| E4 depth / Shamha | 300 | p.5: three depths, all six labelled variations and matching controls | Nine approved runs independently verified; draft, figures and metrics available | Owner/group review and combined E4 notebook |
+| E4 width / Juraiz | 300 | p.5: three increasing widths, validation accuracy, training loss, parameters, graph and analysis | Nine formal runs and exact T4 restorations; included in combined draft and merged notebook | Group review and final ZIP/PDF |
+| E4 depth / Shamha | 300 | p.5: three depths, all six labelled variations and matching controls | Nine approved runs verified; included in combined draft and merged notebook | Owner/group review and final ZIP/PDF |
 | Conclusion / all | 150 | p.5: synthesis of all findings | Pending remaining results | Draw only supported conclusions |
 | Contributions / all | Excluded | p.5: actual individual work at start | CONTRIBUTIONS.md | Member confirmation |
 | References / all | Excluded | Relevant references | evidence-ledger.csv and REPORT_CLAIM_MAP.md | Confirm style, verify in-text/reference match |
@@ -36,6 +36,7 @@ Total budget: 3,000 words. Counting convention for tables and captions requires 
 | E3/E4 condition definitions | PASS | Group agreement recorded; configs frozen |
 | E4 depth formal results | PASS | PR #22: 50 raw hashes, 677 metric checks, nine strict CPU loads, figures verified |
 | E4 width formal results | PASS | PR #20: 46 original hashes, 9 exact restorations, 14 audit hashes and three figures |
+| E4 combined notebook | PASS (results and fresh CPU preflight) | PR #27 merged; 36 tests, 12 synthetic runs; full integrated GPU reproduction and final ZIP not checked |
 | E3 formal results | NOT CHECKED | Implement, preflight and execute before reporting |
 | E1/E2 evaluation-only guards | PASS | PRs #18 and #25; no test data loaded |
 | E1–E3 held-out performance | NOT CHECKED | Separate group release then evaluate saved checkpoints |
@@ -47,4 +48,4 @@ Total budget: 3,000 words. Counting convention for tables and captions requires 
 Juraiz: review E1 and width drafts, prepare guarded held-out evaluation and coordinate combined E4 notebook. Shamha: retain verified E2 draft and depth analysis; coordinate combined E4 notebook with Juraiz. Amandi: verify access, implement frozen independent regularisation conditions and coordinate report integration. All: authorise held-out evaluation separately and confirm contributions. No further baseline training is needed.
 
 ## E4 integration implementation update
-Both owner experiments are reviewed and merged, including width independent T4 restoration. Combined notebook implemented on task branch; static input verification and numerical consistency passed. Runtime default and synthetic preflight, combined figure visual QA, final ZIP and group review remain NOT CHECKED. Use verified original six-condition records; no formal retraining or test evaluation needed for integration. See docs/EXERCISE_4_INTEGRATION_PLAN.md.
+Both owner experiments and combined E4 notebook are merged (PR #27). Original-results mode, fresh CPU synthetic preflight, derived figure inspection and output checksums passed; integration review rechecked original width inputs and preserved register. Combined draft: docs/EXERCISE_4_COMBINED_REPORT_DRAFT.md. Full integrated GPU reproduction, final ZIP/PDF and group approval remain NOT CHECKED. See docs/EXERCISE_4_INTEGRATION_PLAN.md and docs/SUBMISSION_CLOSURE_CHECKLIST.md.

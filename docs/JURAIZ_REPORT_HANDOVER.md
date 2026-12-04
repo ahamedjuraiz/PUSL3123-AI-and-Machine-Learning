@@ -22,7 +22,9 @@ Development evidence and drafts reviewed; E1 official test evaluation NOT RELEAS
 ## Remaining decision gates
 1. Amandi completes frozen E3 conditions and verifies selected checkpoints. Confirm actual separate release from all three members, binding exact checkpoint selections and frozen condition references. No test evaluation before release.
 2. Juraiz runs the existing E1 evaluation-only notebook in matched T4 mode only after release; verify original and output hashes, per-seed test accuracy/loss, clean train–test gap, aggregate means/SD, and update the register and E1 report.
-3. Shamha integrates E4 and checks the final four-notebook package; Juraiz reviews width/frozen protocol; Amandi integrates report. All members verify actual contributions.
+3. Combined E4 notebook is merged through PR #27 after saved results and fresh CPU preflight verification and width review. Amandi integrates `docs/EXERCISE_4_COMBINED_REPORT_DRAFT.md`; Shamha reviews depth and coordinates final four-notebook packaging; all members verify actual contributions.
 4. Final audit: official test performance, figures and cross-references, 3,000-word limit, confirmed references, four executable notebooks, dependencies, final PDF/ZIP, group approval. No submission-readiness claim until these pass.
 
 No new experiment, test release or alteration of historical results was performed by this documentation update.
+
+Latest closure: E4 integration review and merge passed; no further width experiment required. Original E1 training and evaluation-only evidence preserved. See `docs/SUBMISSION_CLOSURE_CHECKLIST.md` for remaining examiner-facing notebook portability and test/report gates. Group-dependent work remains open.
