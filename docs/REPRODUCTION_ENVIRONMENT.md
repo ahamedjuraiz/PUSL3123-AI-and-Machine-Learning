@@ -35,3 +35,6 @@ The reported clean-install attempt failed at `venv.EnvBuilder(with_pip=True)` be
 
 ## Current reproduction status
 Both baseline checkpoint restorations are verified. E1 evidence: `results/validation/E1_MLP_checkpoint/20261204T040418529850Z-e90f7488/VERIFICATION.md`. The isolated CPU installation completed at command-exit level; full subprocess logs, exact resolved dependency list and actual final ZIP execution remain required. Earlier preparation notes are historical. No additional baseline restoration required.
+
+### Final audit logging correction
+The earlier isolated installation execution is preserved at `5327511b37eb29e668fe8c0a5630c55d2c277698`. The current clean-install notebook captures and prints combined child stdout/stderr before checking its exit status, so saved execution output includes the actual package versions, pytest result and dependency freeze. Candidate pins and pinned source are unchanged. Logging enhancement prepared, not yet run end-to-end; perform during final submission audit rather than repeating the baseline checks now.
