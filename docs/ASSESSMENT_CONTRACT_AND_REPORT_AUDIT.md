@@ -38,7 +38,7 @@ PASS denotes verified evidence at the stated scope, not a final grade. FAIL deno
 | E4 req.5–6 | PASS (original results and generated figures) | Six-row table, selected validation, epoch-ten training loss and parameter counts; matched training-loss/accuracy curves and selected-accuracy comparison |
 | E4 req.7 | PASS (draft coverage) | Combined draft compares accuracy, MACs/parameters, duration, gaps, loss divergence and limitations; group approval pending |
 | Report format and presentation | NOT CHECKED | Final PDF not assembled; captions and table ready, final count/layout/references not verified |
-| Source code deliverable | NOT CHECKED | E4 results/preflight passed; E1/E2 portable versions and E3, final extracted ZIP and dependencies still required |
+| Source code deliverable | NOT CHECKED | E4 and E1 results/preflight passed; E1 original portable checkpoint bundle verified; E2/E3 portable versions, E3 results, final extracted ZIP and dependencies still required |
 | Integrity / group approval | NOT CHECKED | No held-out release or fabricated metrics; confirm actual member contributions, required source attribution and group decision before submission |
 
 ## Word budget and writing review
@@ -49,9 +49,12 @@ Highest-band review: verified development work supports rigorous comparisons and
 
 ## Next actions
 
-1. Juraiz: retain E1 development and E4 original evidence; prepare portable E1 submission workflow without personal Drive dependence; after actual separate release, evaluate existing selected checkpoints and update report/registry.
+1. Juraiz: retain E1 development and E4 original evidence; portable E1 workflow and original local bundle verified; after actual separate release, evaluate existing selected checkpoints and update report/registry.
 2. Shamha: E2 portable workflow and released evaluation, final E4 packaging/reproduction decision, final clean ZIP audit.
 3. Amandi: E3 six formal runs and release-bound evaluation, integrate report, actual conclusion and references.
 4. All: verify DLE/module leader details, version/header discrepancy, contributions and final deliverables. See submission closure checklist.
 
 No new experiments, test evaluation, external literature retrieval or final PDF/ZIP execution performed in this review.
+
+## E1 closure update
+PR #30 default results and fresh CPU preflight verified from saved outputs; raw original 23-file bundle rehashed, all three checkpoints strictly loaded on CPU and seven aggregates recalculated. E1 requirement 3 portable development workflow now PASS at tested scope, not final code deliverable. E1 requirement 4 remains FAIL (incomplete), awaiting actual test performance. Final report metrics, layout and word count unchanged/pending; final extracted ZIP audit remains NOT CHECKED. No new test or formal training execution.

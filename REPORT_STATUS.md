@@ -5,7 +5,7 @@
 |---|---|---:|---|
 | Individual contributions | All | Excluded | Evidence recorded — member confirmation and final prose pending |
 | Introduction | All | 100 | Provisional draft in `docs/JURAIZ_REPORT_HANDOVER.md` — group review pending |
-| E1 MLP | Juraiz | 700 | Development draft reviewed — architecture, data controls, metrics, figure caption and limitations verified; final held-out results paragraph pending |
+| E1 MLP | Juraiz | 700 | Development draft reviewed; original results independently rechecked; portable notebook results/preflight merged; actual held-out paragraph pending release |
 | E2 CNN | Shamha | 550 | Draft — development comparison, figures and regeneration verified; evaluation-only verification passed; actual test results, final word count and review pending |
 | E3 regularisation | Amandi | 900 | Planned — conditions frozen; implementation and results pending |
 | E4 width | Juraiz | 300 | Reviewed and integrated into combined E4 draft; verified table and matched figures available; group approval pending |
@@ -57,3 +57,5 @@ E1 figure evidence: original train_loss.png and train_accuracy.png in the privat
 - Current E4 integration: PR #27 merged, runtime evidence gates and width review passed; `docs/EXERCISE_4_COMBINED_REPORT_DRAFT.md` combines both owner drafts into a provisional 600-word allocation, one six-condition table and captions for the two matched panels and optional selected-validation plot. Retain original owner drafts as evidence. Amandi integrates into the final report; Shamha reviews depth interpretation; group approves. Only original formal results (not synthetic preflight) may enter the report. Actual E1–E3 test results and E3 findings remain blocked; no final conclusion yet. See `docs/SUBMISSION_CLOSURE_CHECKLIST.md`.
 
 - Brief and report-writing guidance rechecked from actual supplied files on 4 December 2026. E1 method rationale refined; combined E4 section reviewed against all seven requirements. See `docs/ASSESSMENT_CONTRACT_AND_REPORT_AUDIT.md`. Word-limit exclusions confirmed (references and contributions only); provisionally count tables/captions and headings. Final E1–E3 test findings, E3 implementation, final report assembly and portable code remain outstanding. The rubric header says COMP2000, despite the PUSL3123 filename; confirm through DLE/module leader without silently treating that header as a different assessment.
+
+- E1 portability closure: PR #30 merged, original aggregate metrics and checkpoint bundle independently verified. E1 development findings unchanged; retain original formal plots/metrics and exclude synthetic values. Pending official test paragraph and final group approval; see `docs/EXERCISE_1_PORTABLE_HANDOVER.md` and `docs/JURAIZ_FINAL_HANDOVER.md`.

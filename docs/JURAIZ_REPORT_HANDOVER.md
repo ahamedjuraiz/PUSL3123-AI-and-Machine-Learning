@@ -1,7 +1,7 @@
 # Juraiz — report and technical handover (4 December 2026)
 
 ## Status
-Development evidence and drafts reviewed; E1 official test evaluation NOT RELEASED. No additional development training required. E4 width is ready for combined integration. This is an internal handover, not a declaration of final submission readiness.
+Development evidence and drafts reviewed; E1 official test evaluation NOT RELEASED. No additional development training required. E4 width and combined integration review are complete; final group approval remains pending. This is an internal handover, not a declaration of final submission readiness.
 
 | Deliverable | Source / status |
 |---|---|
@@ -10,7 +10,8 @@ Development evidence and drafts reviewed; E1 official test evaluation NOT RELEAS
 | E1 evaluation-only | PR #25 merged; four cells unchanged, 19 sources, 23 tests, 23 original hashes, three selection records, no data loaded |
 | E4 verification | PR #20 merged; 46 original and 14 audit hashes, nine exact matched T4 restorations, three inspected PNGs |
 | Formal E4 register | 18 records (nine width and nine depth), test fields blank |
-| Combined notebook | Shamha leads; PR #23 plan. Width evidence now on main; no new training required for integration of existing results |
+| Combined notebook | PR #27 merged; both original-results and fresh CPU preflight passed; width review complete |
+| E1 portable notebook | PR #30 merged; default results/fresh CPU preflight passed, original 23-file bundle verified |
 
 ## Report assembly
 - Use E1 development table and original loss curve with caption; preserve the distinction between epoch training metrics and clean fixed-weight evaluation.
@@ -28,3 +29,5 @@ Development evidence and drafts reviewed; E1 official test evaluation NOT RELEAS
 No new experiment, test release or alteration of historical results was performed by this documentation update.
 
 Latest closure: E4 integration review and merge passed; no further width experiment required. Original E1 training and evaluation-only evidence preserved. See `docs/SUBMISSION_CLOSURE_CHECKLIST.md` for remaining examiner-facing notebook portability and test/report gates. Group-dependent work remains open.
+
+Latest E1 portability closure: see `docs/JURAIZ_FINAL_HANDOVER.md`. Development results and report draft unchanged; no further individual development training or portability preflight required unless source/evidence changes. Original bundle delivered as a separate ZIP, not in GitHub; final team packaging and held-out evaluation remain open.
