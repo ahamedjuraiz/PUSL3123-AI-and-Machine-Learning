@@ -4,8 +4,8 @@ Prepared 4 December 2026. This is a plan, not a release or a record of approval.
 
 | Owner | Workflow | State |
 |---|---|---|
-| Juraiz | `validation/Exercise_1_MLP_Evaluation_Only.ipynb` | Verified and merged (PR #25); 23/23 tests and original files; release pending |
-| Shamha | `validation/Exercise_2_CNN_Evaluation_Only.ipynb` | Existing verified verify-only workflow (PR #18) |
+| Juraiz | `notebooks/Exercise_1_MLP_Submission.ipynb` | Updated guard merged (PR #34); historical PR #25 verify-only evidence retained; release pending |
+| Shamha | `notebooks/Exercise_2_CNN_Portable.ipynb` | Updated guard merged (PR #34); historical PR #18 verify-only evidence retained; release pending |
 | Amandi | Exercise 3 independent dropout and augmentation selected checkpoints and evaluation | Training/validation and evaluation preparation pending |
 
 ## Release prerequisites
@@ -38,6 +38,6 @@ Prepared 4 December 2026. This is a plan, not a release or a record of approval.
 
 Original E1 integrity anchor: prior audit run 20261204T040418529850Z-e90f7488, `original_integrity.json` SHA-256 `2281c463b2f4a9a229ec6ed2be10a76331d758c3e3e792e38422b5ab19c018d0`, retrieved from private Drive and raw file hash verified. Original training run and recovered approval untouched. E2 workflow untouched. No release file created.
 
-## Corrected workflow candidate
+## Corrected workflow — merged
 
-Use the updated portable E1/E2 notebooks, not the archival evaluation-only notebooks or historical final modes. Their embedded guard is pinned to `fd235c3f61646b79b86f41941f059293da9ca400`. After review/integration, confirm authentic group decision and all original E3 manifests before supplying a real release. No release exists and no test data have been accessed. Existing output directories block evaluation; never delete partial evidence to repeat a test run.
+Use the updated portable E1/E2 notebooks, not the archival evaluation-only notebooks or historical final modes. Their embedded guard is pinned to `fd235c3f61646b79b86f41941f059293da9ca400`. PR #34 merged and post-merge static review passed. Confirm authentic group decision and all original E3 manifests before supplying a real release. No release exists and no test data have been accessed. Existing output directories block evaluation; never delete partial evidence to repeat a test run.
