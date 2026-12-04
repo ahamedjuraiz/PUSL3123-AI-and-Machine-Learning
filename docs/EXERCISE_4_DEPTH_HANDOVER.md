@@ -1,6 +1,6 @@
 # ML-007B — approved depth implementation and preflight
 
-Owner: Shamha. Status: implemented; 13 targeted CPU tests passed; integrated synthetic preflight pending. Frozen decision: `97bf984ff16ae4abea3cc0b3e9565caf38b1af85`, configs/exercise4_depth.yaml. Source implementation: `cccc5b33a8b6e0cade894bbd0c8b917e0798fea6`. E2 baseline unchanged.
+Owner: Shamha. Status: tested; 13 targeted CPU tests and integrated synthetic preflight passed. Frozen decision: `97bf984ff16ae4abea3cc0b3e9565caf38b1af85`, configs/exercise4_depth.yaml. Source implementation: `cccc5b33a8b6e0cade894bbd0c8b917e0798fea6`. E2 baseline unchanged.
 
 | Condition | Convolutions | Trainable layers | Parameters | MACs per image |
 |---|---:|---:|---:|---:|
@@ -18,3 +18,6 @@ Open notebooks/Exercise_4_Depth_Preflight.ipynb on feature-shamha-e4-depth. Fres
 
 ## Formal training gate
 After verified preflight, prepare matched T4 training-only notebook using frozen conditions (three seeds × three depths × ten epochs). Record source, exact split, environment, training-only preprocessing, selected checkpoint hashes, clean train/validation, fixed epoch-10 metrics, paired differences and MACs. Separate E4_DEPTH output directory; no held-out test. Match Juraiz's width schemas, merge width and depth into a single Exercise 4 submission notebook. Do not change baseline or frozen protocol. Report 300 provisional words only after verified actual metrics. Full submission reproduction remains pending.
+
+## Verified synthetic preflight result
+Saved notebook `4cb9dbecb73e9f0bcf1127062a84e0e69fdfd841`, blob 58e86e54d6ccdd0900f5625d96e639ce98d95f1f. All five code cells unchanged and executed, 22 pinned files, 36 tests passed in 4.05 s, all three architecture counts and MACs, six synthetic runs and 12 epoch rows, three embedded plots, 33 artifact hashes checked by notebook. No official dataset access. Temporary files not independently retrieved. No formal metrics or report findings inferred. Formal training notebook preparation follows on a separate branch.
