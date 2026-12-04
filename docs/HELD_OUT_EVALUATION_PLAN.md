@@ -4,7 +4,7 @@ Prepared 4 December 2026. This is a plan, not a release or a record of approval.
 
 | Owner | Workflow | State |
 |---|---|---|
-| Juraiz | `validation/Exercise_1_MLP_Evaluation_Only.ipynb` | Prepared; verify-only runtime check pending |
+| Juraiz | `validation/Exercise_1_MLP_Evaluation_Only.ipynb` | Verified and merged (PR #25); 23/23 tests and original files; release pending |
 | Shamha | `validation/Exercise_2_CNN_Evaluation_Only.ipynb` | Existing verified verify-only workflow (PR #18) |
 | Amandi | Exercise 3 independent dropout and augmentation selected checkpoints and evaluation | Training/validation and evaluation preparation pending |
 
@@ -29,7 +29,7 @@ Prepared 4 December 2026. This is a plan, not a release or a record of approval.
 ```
 
 ## Verify-only and evaluation sequence
-1. E1 verify-only: use original E1 Drive account (personal) or verified shortcut, fresh CPU runtime. Confirm 19 pinned sources, integrated tests, 23/23 original file hashes from the prior independent audit, canonical approval and three checkpoint records. No dataset access.
+1. E1 verify-only **completed** at `8d9d0cc6da758e562d370187afbd6d90c9ee2ea9`: 19 pinned sources, 23 integrated tests, 23/23 original hashes, canonical approval and three checkpoint records verified; missing release rejected. No dataset access. No repeat verification-only run required unless evidence or code changes.
 2. After actual documented group release only, both baseline owners use a fresh matched T4 runtime and actual release file. All selected checkpoint validation checks must pass before test evaluation. No fitting, tuning or selection.
 3. Evaluate each frozen E1–E3 condition once per approved seed on the complete 10,000-image test partition using eval mode and deterministic transforms; record per-seed test loss/accuracy and clean-train minus test accuracy (percentage points), mean and sample SD, exact source and environment. Preserve partial failures; investigate rather than overwrite/rerun.
 4. Independently verify exported hashes and metrics; then integrate actual results into the shared register, E1/E2 comparison, E3 regularisation tables and report. Keep test fields blank before evaluation.

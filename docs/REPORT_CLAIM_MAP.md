@@ -21,4 +21,6 @@ External-source details and access levels: evidence-ledger.csv. This map connect
 | R09 | E4 width | Parameters 25,578/60,362/157,578; MACs 1.64/5.64/20.73 M; mean epoch-ten train loss 0.764/0.530/0.393 and wider train–validation gaps | results/training/E4_WIDTH/20261204T053754745235Z/epoch_metrics.csv, aggregate_metrics.csv and VERIFICATION.md | Width changes classifier input as well; MACs not measured runtime; overfitting interpretation qualified |
 | R10 | E4 width | Nine exact checkpoint restorations on matched T4 | results/validation/E4_WIDTH_checkpoint/20261204T081055992082Z-30c272b6/restoration.csv | Not independent retraining or test performance |
 
+| R11 | E1 | Clean selected-checkpoint training loss 0.759 ± 0.106; clean train–validation gap 20.64 ± 3.52 pp | results/training/E1_MLP/20261203T191855404613Z/aggregate_metrics.csv and selected_metrics.csv | Gap calculated per seed before averaging; clean fixed-weight evaluation differs from training during weight updates; not test gap |
+
 Rechecked official dataset page, Adam conference metadata, and CrossEntropyLoss documentation 2026-12-04. Dataset technical report is listed by the official site but full text could not be retrieved in this check. Preserve prior source access levels; verify additional passages before expanding claims.

@@ -25,4 +25,6 @@ Approved responsibilities are listed in PROJECT_STATUS.md. Log only observed act
 | 2026-12-04 | Juraiz | experiments and validation | Executed approved width synthetic preflight and all nine formal T4 training runs; saved notebooks and artefacts | PR #20; preflight `999d036dbb6aacc86833d0377c38f03e14`; training `913e0ce55926c8af07bd825dcfd81feb210b3263`; run `20261204T053754745235Z` | 23/23 tests, nine formal runs and 46 hashes verified; member confirmation required |
 | 2026-12-04 | Juraiz | validation / reproducibility | Resolved Drive mounting failure and executed independent matched T4 width checkpoint restoration; saved audit outputs | PR #20; `cf3eff2cef47aa8e065163db5a8cecf01143f111`; run `20261204T081055992082Z-30c272b6` | Nine exact restorations and 14 audit hashes verified; member confirmation required |
 
+| 2026-12-04 | Juraiz | validation / reproducibility | Executed and saved E1 evaluation-only verification in Colab | PR #25; `8d9d0cc6da758e562d370187afbd6d90c9ee2ea9` | Four unchanged executable cells, 19 pinned files, 23 tests, 23 original hashes and missing-release rejection verified; member confirmation required |
+
 Categories: implementation, experiments, validation, analysis, writing, integration, review. Track effort where useful; review workload at milestones and rebalance fairly.
