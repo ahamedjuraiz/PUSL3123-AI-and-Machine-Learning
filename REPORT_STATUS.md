@@ -63,3 +63,6 @@ E1 figure evidence: original train_loss.png and train_accuracy.png in the privat
 
 ### E2/E4 verification handover — 2026-12-04
 E2 original MLP/CNN comparison reproduced (250 cells checked); original results and existing development draft unchanged. E4 depth numerical claims cross-checked against original aggregate, paired and epoch CSVs. Do not present validation accuracy as test accuracy. Official test results, final held-out interpretation and integrated report approval remain pending. See `docs/EXERCISE_2_PORTABLE_HANDOVER.md`.
+
+### Corrective audit — 2026-12-04
+E1/E2/E4 original formal numerical checks (292 across 24 runs and 240 epochs) passed. E2 draft 511 inclusive tokens against 550 provisional words (working placeholders included, separate notes excluded). E1 705/700, combined E4 596/600 by same provisional counting convention. Reduce duplicated shared settings and figures during integration; retain room for verified test interpretation and actual captions. No new findings or references claimed. E3 and released test data remain pending.

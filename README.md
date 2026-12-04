@@ -6,20 +6,25 @@ PyTorch classifier and records validation-selected checkpoints. The settings in
 
 ## Setup and tests
 
-The following is the historical development CPU setup, not the exact Colab environment used for the approved runs. For a candidate fresh CPU installation use the isolated [clean-install preflight](validation/ML-009_Clean_Install_Preflight.ipynb); its isolated installation passed at command-exit level; the logging-enhanced revision and final ZIP verification remain to be executed. The recorded GPU package versions are in `requirements-colab-observed.txt`. See [observed environments and clean reproduction gates](docs/REPRODUCTION_ENVIRONMENT.md). Test installation before the submission freeze. Use a Python version supported by the chosen package pair. For CUDA, install the matching PyTorch and torchvision
+The original development requirements and observed GPU environment are historical records. Use the candidate common CPU setup below for portable notebook checks; exact installed versions have passed local regression execution, but final clean installation and extracted ZIP remain pending. For a candidate fresh CPU installation use the isolated [clean-install preflight](validation/ML-009_Clean_Install_Preflight.ipynb); its isolated installation passed at command-exit level; the logging-enhanced revision and final ZIP verification remain to be executed. The recorded GPU package versions are in `requirements-colab-observed.txt`. See [observed environments and clean reproduction gates](docs/REPRODUCTION_ENVIRONMENT.md). Test installation before the submission freeze. Use a Python version supported by the chosen package pair. For CUDA, install the matching PyTorch and torchvision
 builds for your CUDA platform using the official PyTorch wheel index, then install
 the remaining requirements.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1 torchvision==0.24.1
-python -m pip install -r requirements.txt
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.10.0+cpu torchvision==0.25.0+cpu
+python -m pip install -r requirements-e2-portable-cpu.txt
+python -m pip check
 python -m pytest -q
 ```
 
 The automated tests use synthetic data and temporary files. Keep downloaded data,
 checkpoints and per-run histories outside the checkout. In Google Colab, use a writable data and run directory outside the repository checkout.
+
+## Examiner-facing candidates and historical evidence
+
+Use `notebooks/Exercise_1_MLP_Submission.ipynb`, `notebooks/Exercise_2_CNN_Portable.ipynb` and `notebooks/Exercise_4_Width_and_Depth.ipynb`; E3 remains pending. Default results reproduction and synthetic preflight use fresh kernels without private Drive or test data. Historical training, pilot and evaluation-only notebooks are retained as evidence; do not execute their older `final`/evaluation pathways or package them as submission notebooks. Use the updated portable baseline evaluators only after the documented group release. See `docs/SUBMISSION_CLOSURE_CHECKLIST.md` and `docs/HELD_OUT_EVALUATION_PLAN.md`.
 
 ## Integrate a model
 
