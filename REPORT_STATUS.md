@@ -3,7 +3,7 @@
 
 | Section | Owner | Provisional words | Status |
 |---|---|---:|---|
-| Individual contributions | All | Excluded | Not started |
+| Individual contributions | All | Excluded | Evidence recorded — member confirmation and final prose pending |
 | Introduction | All | 100 | Planned |
 | E1 MLP | Juraiz | 700 | Draft — method, verified development findings and critical discussion recorded; held-out paragraph pending |
 | E2 CNN | Shamha | 550 | Draft — development comparison, figures and regeneration verified; evaluation-only verification passed; actual test results, final word count and review pending |
@@ -11,7 +11,7 @@
 | E4 width | Juraiz | 300 | Planned — synthetic preflight passed; formal results pending |
 | E4 depth | Shamha | 300 | Planned |
 | Conclusion | All | 150 | Planned |
-| References | All | Excluded | Not started |
+| References | All | Excluded | Verified source ledger and provisional citations — style and final cross-check pending |
 
 Amandi coordinates integration. Each member writes and verifies their own sections. Use verified results and literature; do not draft findings from hypothetical results. Use British English. Confirm required referencing style. Record figures and citations with evidence locations before final audit.
 
