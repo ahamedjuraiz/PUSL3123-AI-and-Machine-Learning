@@ -5,7 +5,7 @@
 |---|---|---:|---|
 | Individual contributions | All | Excluded | Not started |
 | Introduction | All | 100 | Planned |
-| E1 MLP | Juraiz | 700 | Draft preparation — approved training, figures and independent checkpoint restoration verified; held-out results pending |
+| E1 MLP | Juraiz | 700 | Draft — method, verified development findings and critical discussion recorded; held-out paragraph pending |
 | E2 CNN | Shamha | 550 | Draft — development comparison, figures and regeneration verified; evaluation-only verification passed; actual test results, final word count and review pending |
 | E3 regularisation | Amandi | 900 | Planned |
 | E4 width | Juraiz | 300 | Planned — synthetic preflight passed; formal results pending |
@@ -31,3 +31,9 @@ E2 closure: `docs/EXERCISE_2_REPORT_DRAFT.md`, `docs/EXERCISE_2_CLOSURE.md`, `re
 
 E1 figure evidence: original train_loss.png and train_accuracy.png in the private run folder, 2160 × 1320 pixels at ~300 dpi, inspected visually and trends cross-checked with original epoch CSV. Report captions must distinguish epoch-wise training accuracy/loss from selected-checkpoint clean training metrics, explain mean ± sample SD over n=3, and use matched axes with E2. No final PDF figure integration assessed yet.
 - E1 independent checkpoint restoration: verified all three validation and clean training accuracies/losses exactly; PR #17 saved execution `64ce1b7750b68b1f1271005bb80d8d1a0f5e42c7`; nine audit artefact hashes matched. Final held-out evaluation pending.
+
+## Report working records
+- [E1 draft](docs/EXERCISE_1_REPORT_DRAFT.md); [E2 draft](docs/EXERCISE_2_REPORT_DRAFT.md) retained unchanged. Both use verified development evidence and explicitly marked pending test paragraphs.
+- [Report workspace](docs/REPORT_WORKSPACE.md) maps actual brief requirements, word budget, owners, decisions and quality gates.
+- [Report claim map](docs/REPORT_CLAIM_MAP.md) links empirical claims to results and literature. Keep source access levels and pending claims explicit.
+- E1 restoration closure: results/validation/E1_MLP_checkpoint/20261204T040418529850Z-e90f7488/VERIFICATION.md.

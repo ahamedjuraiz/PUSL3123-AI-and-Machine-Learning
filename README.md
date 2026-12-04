@@ -6,7 +6,7 @@ PyTorch classifier and records validation-selected checkpoints. The settings in
 
 ## Setup and tests
 
-The following is the historical development CPU setup, not the exact Colab environment used for the approved runs. For a candidate fresh CPU installation use the isolated [clean-install preflight](validation/ML-009_Clean_Install_Preflight.ipynb); its installation remains unverified until execution. The recorded GPU package versions are in `requirements-colab-observed.txt`. See [observed environments and clean reproduction gates](docs/REPRODUCTION_ENVIRONMENT.md). Test installation before the submission freeze. Use a Python version supported by the chosen package pair. For CUDA, install the matching PyTorch and torchvision
+The following is the historical development CPU setup, not the exact Colab environment used for the approved runs. For a candidate fresh CPU installation use the isolated [clean-install preflight](validation/ML-009_Clean_Install_Preflight.ipynb); its isolated installation passed at command-exit level; full subprocess logs and final ZIP verification remain required. The recorded GPU package versions are in `requirements-colab-observed.txt`. See [observed environments and clean reproduction gates](docs/REPRODUCTION_ENVIRONMENT.md). Test installation before the submission freeze. Use a Python version supported by the chosen package pair. For CUDA, install the matching PyTorch and torchvision
 builds for your CUDA platform using the official PyTorch wheel index, then install
 the remaining requirements.
 
