@@ -59,3 +59,7 @@ E1 figure evidence: original train_loss.png and train_accuracy.png in the privat
 - Brief and report-writing guidance rechecked from actual supplied files on 4 December 2026. E1 method rationale refined; combined E4 section reviewed against all seven requirements. See `docs/ASSESSMENT_CONTRACT_AND_REPORT_AUDIT.md`. Word-limit exclusions confirmed (references and contributions only); provisionally count tables/captions and headings. Final E1–E3 test findings, E3 implementation, final report assembly and portable code remain outstanding. The rubric header says COMP2000, despite the PUSL3123 filename; confirm through DLE/module leader without silently treating that header as a different assessment.
 
 - E1 portability closure: PR #30 merged, original aggregate metrics and checkpoint bundle independently verified. E1 development findings unchanged; retain original formal plots/metrics and exclude synthetic values. Pending official test paragraph and final group approval; see `docs/EXERCISE_1_PORTABLE_HANDOVER.md` and `docs/JURAIZ_FINAL_HANDOVER.md`.
+
+
+### E2/E4 verification handover — 2026-12-04
+E2 original MLP/CNN comparison reproduced (250 cells checked); original results and existing development draft unchanged. E4 depth numerical claims cross-checked against original aggregate, paired and epoch CSVs. Do not present validation accuracy as test accuracy. Official test results, final held-out interpretation and integrated report approval remain pending. See `docs/EXERCISE_2_PORTABLE_HANDOVER.md`.
