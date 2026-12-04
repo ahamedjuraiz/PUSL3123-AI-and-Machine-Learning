@@ -1,0 +1,11 @@
+condition,reference,metric,n,mean,sample_sd
+E4-D3,E4-D2,validation_accuracy_difference,3,1.919999999999997,0.6199999999999949
+E4-D3,E4-D2,train_loss_difference,3,-0.06172642108422736,0.07175430603760527
+E4-D3,E4-D2,epoch_final_train_loss_difference,3,-0.11886656181194165,0.010672118857817037
+E4-D3,E4-D2,clean_train_validation_gap_pp_difference,3,0.5562962962963004,2.8133827741252873
+E4-D3,E4-D2,training_seconds_difference,3,7.3901594683332705,1.349616953152631
+E4-D4,E4-D2,validation_accuracy_difference,3,3.153333333333336,0.9432567695666532
+E4-D4,E4-D2,train_loss_difference,3,-0.14311321584560252,0.061543750597447565
+E4-D4,E4-D2,epoch_final_train_loss_difference,3,-0.1250521207774127,0.03064004710478655
+E4-D4,E4-D2,clean_train_validation_gap_pp_difference,3,2.55407407407408,1.9090380660030328
+E4-D4,E4-D2,training_seconds_difference,3,16.473373975666732,0.2905592189742944
