@@ -15,5 +15,6 @@ Approved responsibilities are listed in PROJECT_STATUS.md. Log only observed act
 | 2026-12-04 | Juraiz | validation | Executed final MLP synthetic preflight and saved outputs | PR #9; commit `426b3c1a7cf609e3e6cc1f329a96aae2f12cd278` | 20/20 tests and two synthetic runs verified; no official data |
 | 2026-12-04 | Juraiz | validation / reproducibility | Executed corrected quality audit preflight and saved outputs | PR #13; commit `6fd42cd8a4a890c884786573f87084fa28b10625` | 23/23 tests, three MLP checkpoint hashes and release rejection verified; no model restoration claimed |
 | 2026-12-04 | Juraiz | validation | Executed all three width architecture checks and six synthetic seed runs, saved plots and notebook | PR #16; commit `2d3e3cf74616e8e5a3df92d799641c5c4dd09405` | 23/23 tests and saved notebook outputs verified; no real-data width results |
+| 2026-12-04 | Juraiz | validation / reproducibility | Executed corrected isolated CPU installation notebook and saved outputs | PR #17; `5327511b37eb29e668fe8c0a5630c55d2c277698` | Checked subprocess calls completed; exact pytest count and freeze output not captured |
 
 Categories: implementation, experiments, validation, analysis, writing, integration, review. Track effort where useful; review workload at milestones and rebalance fairly.
