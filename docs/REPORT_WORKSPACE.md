@@ -49,3 +49,6 @@ Juraiz: review E1 and width drafts, prepare guarded held-out evaluation and coor
 
 ## E4 integration implementation update
 Both owner experiments and combined E4 notebook are merged (PR #27). Original-results mode, fresh CPU synthetic preflight, derived figure inspection and output checksums passed; integration review rechecked original width inputs and preserved register. Combined draft: docs/EXERCISE_4_COMBINED_REPORT_DRAFT.md. Full integrated GPU reproduction, final ZIP/PDF and group approval remain NOT CHECKED. See docs/EXERCISE_4_INTEGRATION_PLAN.md and docs/SUBMISSION_CLOSURE_CHECKLIST.md.
+
+## E1 portability closure
+PR #30 merged; original results and fresh CPU preflight passed from saved execution evidence. Independently downloaded original 23-file bundle matches every prior T4 audit SHA-256 and strict CPU checkpoint loads. Original development metrics unchanged. Exact temporary Colab exported bytes not independently audited; include persistent output manifests in final clean ZIP audit. Official test paragraph still blocked by separate release. See docs/JURAIZ_FINAL_HANDOVER.md.
