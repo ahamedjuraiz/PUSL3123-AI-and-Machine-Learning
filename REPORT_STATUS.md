@@ -5,10 +5,10 @@
 |---|---|---:|---|
 | Individual contributions | All | Excluded | Not started |
 | Introduction | All | 100 | Planned |
-| E1 MLP | Juraiz | 700 | Planned — method and rubric evidence map prepared in PR #9; final findings pending |
+| E1 MLP | Juraiz | 700 | Draft — method, verified development findings and critical discussion recorded; held-out paragraph pending |
 | E2 CNN | Shamha | 550 | Draft — development comparison, figures and regeneration verified; evaluation-only verification passed; actual test results, final word count and review pending |
 | E3 regularisation | Amandi | 900 | Planned |
-| E4 width | Juraiz | 300 | Planned |
+| E4 width | Juraiz | 300 | Planned — synthetic preflight passed; formal results pending |
 | E4 depth | Shamha | 300 | Planned |
 | Conclusion | All | 150 | Planned |
 | References | All | Excluded | Not started |
@@ -17,14 +17,23 @@ Amandi coordinates integration. Each member writes and verifies their own sectio
 
 E1 report evidence plan: `docs/EXERCISE_1_FINAL_HANDOVER.md` on PR #9. Provisional allocation: method/architecture 200, results 170, analysis/limitations 330 words. Use only verified final-run outputs for final findings; no test results yet.
 
-E2 pilot evidence: `results/pilots/E2_CNN/20261203T141913366910Z-4e5dce29/`; executed notebook `notebooks/Exercise_2_CNN_Pilot.ipynb`. Compare pilot curves for protocol decisions only. No final test performance or repeated-seed findings yet.
+E2 pilot evidence: `results/pilots/E2_CNN/20261203T141913366910Z-4e5dce29/`; executed notebook `notebooks/Exercise_2_CNN_Pilot.ipynb`. Compare pilot curves for protocol decisions only. Pilot evidence only; subsequent approved repeated-seed training is recorded below.
 
 E2 final evidence plan: `notebooks/Exercise_2_CNN_Final.ipynb` (PR #11). Provisional allocation: architecture/method 150, matched results 150, critical comparison/limitations 250 words. Use verified final clean training/test accuracy, loss curves, parameters, mean and sample SD and generalisation gaps; preflight is not experiment evidence.
 
-- E1: approved repeated-seed training verified (PR #10, run 20261203T191855404613Z); use `results/training/E1_MLP/20261203T191855404613Z/` on PR #10 for validation-only analysis. Held-out accuracy and final train-test gap pending; do not present validation accuracy as test accuracy.
+- E1: approved repeated-seed training verified (PR #10, run 20261203T191855404613Z); use `results/training/E1_MLP/20261203T191855404613Z/` on main (merged PR #10) for validation-only analysis. Held-out accuracy and final train-test gap pending; do not present validation accuracy as test accuracy.
 
 - E2: approved repeated-seed training verified (PR #12, run 20261203T192959262391Z); use `results/training/E2_CNN/20261203T192959262391Z/` for validation-only analysis and matched learning curves. Test accuracy and train–test gaps are not yet available.
 
 Follow-up: both approved baseline training runs verified; six seed records in `results/training/verified_baseline_runs.csv`. Final test metrics remain pending. E4 width and depth proposals prepared, exact decisions and runs pending. Four new literature entries covering CNN feature learning, dropout, augmentation, and depth/optimisation are in the ledger. Confirm referencing style and deadline through DLE/module leader; not specified in provided brief.
 
 E2 closure: `docs/EXERCISE_2_REPORT_DRAFT.md`, `docs/EXERCISE_2_CLOSURE.md`, `results/comparison/E1_E2/`; regenerate comparison via `scripts/compare_baselines.py`. All test fields pending, no substitution with validation. Verify-only wrapper passed 23 tests and original evidence checks; comparison figures and regeneration verified; release only after group agreement, then complete test comparison and final submission notebook.
+
+E1 figure evidence: original train_loss.png and train_accuracy.png in the private run folder, 2160 × 1320 pixels at ~300 dpi, inspected visually and trends cross-checked with original epoch CSV. Report captions must distinguish epoch-wise training accuracy/loss from selected-checkpoint clean training metrics, explain mean ± sample SD over n=3, and use matched axes with E2. No final PDF figure integration assessed yet.
+- E1 independent checkpoint restoration: verified all three validation and clean training accuracies/losses exactly; PR #17 saved execution `64ce1b7750b68b1f1271005bb80d8d1a0f5e42c7`; nine audit artefact hashes matched. Final held-out evaluation pending.
+
+## Report working records
+- [E1 draft](docs/EXERCISE_1_REPORT_DRAFT.md); [E2 draft](docs/EXERCISE_2_REPORT_DRAFT.md) retained unchanged. Both use verified development evidence and explicitly marked pending test paragraphs.
+- [Report workspace](docs/REPORT_WORKSPACE.md) maps actual brief requirements, word budget, owners, decisions and quality gates.
+- [Report claim map](docs/REPORT_CLAIM_MAP.md) links empirical claims to results and literature. Keep source access levels and pending claims explicit.
+- E1 restoration closure: results/validation/E1_MLP_checkpoint/20261204T040418529850Z-e90f7488/VERIFICATION.md.
