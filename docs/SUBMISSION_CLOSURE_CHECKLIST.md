@@ -1,6 +1,6 @@
 # Submission closure checklist — 4 December 2026
 
-Current working audit after PR #27 merge. This is not a submission declaration. The exact brief and report-writing ZIP were not retrievable from uploaded-file search in this review; recorded project requirements are provisional pending reconfirmation.
+Current working audit after PR #27 merge. This is not a submission declaration. The original six-page assessment brief and report-writing guidance were subsequently supplied and read on 4 December 2026. Requirements verified in `docs/ASSESSMENT_CONTRACT_AND_REPORT_AUDIT.md`; unresolved module-leader details remain open.
 
 | Gate | Status | Owner / next action |
 |---|---|---|
@@ -17,7 +17,7 @@ Current working audit after PR #27 merge. This is not a submission declaration. 
 
 ## Concrete portability finding
 
-The historical `notebooks/Exercise_1_MLP_Final.ipynb` and `notebooks/Exercise_2_CNN_Final.ipynb` currently default to `MODE = "train"` and contain Colab Drive mounting. They are verified historical training evidence, not yet final examiner-facing notebooks. Do not overwrite their saved outputs. Prepare separate portable submission copies (or explicit local mode with no private credentials) after the held-out metrics are available; use the existing separate evaluation-only workflows for the original selected checkpoints. Do not enable the historical E1 `final` mode to retrain and evaluate a new model in place of the original checkpoints. The final notebooks must include actual training/evaluation logic and reproducible results, not just CSV replay. For optional fresh reproduction use distinct output folders; preserve original results and clearly label deviations. No full integrated E4 GPU reproduction is claimed; group decides whether required by the brief or final audit.
+The historical `notebooks/Exercise_1_MLP_Final.ipynb` and `notebooks/Exercise_2_CNN_Final.ipynb` currently default to `MODE = "train"` and contain Colab Drive mounting. They are verified historical training evidence, not yet final examiner-facing notebooks. Do not overwrite their saved outputs. Prepare separate portable submission copies (or explicit local mode with no private credentials) after the held-out metrics are available; use the existing separate evaluation-only workflows for the original selected checkpoints. Do not enable the historical E1 `final` mode to retrain and evaluate a new model in place of the original checkpoints. The final notebooks must include actual training/evaluation logic and reproducible results, not just CSV replay. For optional fresh reproduction use distinct output folders; preserve original results and clearly label deviations. No full integrated E4 GPU reproduction is claimed. The supplied brief requires executable and reproducible code but does not explicitly require another complete 18-run integrated GPU training execution; the group decides whether to undertake it for final audit.
 
 ## Release and packaging order
 

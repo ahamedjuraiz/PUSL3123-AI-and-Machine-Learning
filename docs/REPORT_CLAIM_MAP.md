@@ -3,7 +3,7 @@ External-source details and access levels: evidence-ledger.csv. This map connect
 
 | ID | Section | Supported claim | Evidence | Qualification |
 |---|---|---|---|---|
-| M01 | E1/shared | CIFAR-10 official 50k/10k; project split 45k/5k | Brief p.4; E1-S01; configs/splits/cifar10_split.json | Project split is separate from dataset documentation |
+| M01 | E1/shared | CIFAR-10 official 50k/10k; project split 45k/5k | Brief PDF p.3 (printed p.4); E1-S01; configs/splits/cifar10_split.json | Project split is separate from dataset documentation |
 | M02 | E1/E2 | Raw logits and class indices for cross-entropy; Adam moment estimates | E1-S02/E1-S04, E1-S03; frozen source/config | No claim Adam is optimal; distinguish docs from runtime version |
 | R01 | E1 | 1,707,274 params; 52.83 ± 0.48% validation, 73.46 ± 3.84% clean training | E1 aggregate/selected CSVs; independent restoration | n=3, one split; selected epochs differ |
 | R02 | E1 | Training loss 1.654→0.801; validation loss minimum 1.411 at epoch 3 then 1.562 at epoch 10 | E1 epoch CSV; inspected plot | Consistent with overfitting; confidence/calibration unmeasured |
@@ -24,3 +24,5 @@ External-source details and access levels: evidence-ledger.csv. This map connect
 | R12 | E4 combined | D4 exceeds W64 by 2.03 pp in observed selected validation accuracy, with fewer parameters (134,218 vs 157,578) but more MACs (24.52 vs 20.73 M); W32 and D2 reproduce baseline metrics separately | Both original aggregate CSVs; combined notebook results-mode table (PR #27) | Descriptive cross-axis comparison, not a factorial experiment, matched compute comparison or test claim |
 
 Rechecked official dataset page, Adam conference metadata, and CrossEntropyLoss documentation 2026-12-04. Dataset technical report is listed by the official site but full text could not be retrieved in this check. Preserve prior source access levels; verify additional passages before expanding claims.
+
+- Requirements are governed by the actual brief rechecked 4 December 2026, not by research literature or the report-writing methodology. See `docs/ASSESSMENT_CONTRACT_AND_REPORT_AUDIT.md`. Existing external literature access levels unchanged; no new full-text verification claimed.

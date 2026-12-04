@@ -1,6 +1,6 @@
 # Report workspace — PUSL3123, 4 December 2026
 
-Internal working record. Based on the actual assessment brief, printed pp. 4–7. Final PDF: 3,000 words excluding individual contributions and references; contributions first, exercises in order, conclusion and references. ZIP: four appropriately named executable exercise notebooks, dependencies and reproduction instructions. Per exercise: report content 60%, presentation 20%, code 20%. Highest published band begins at 70%; no grade guarantee. Confirm deadline and reference style through DLE/module leader.
+Internal working record. Rechecked against the supplied six-page `PUSL3123_Assessment_Brief 26-27.pdf` (PDF pp.3–6; printed pp.4–6 and final unnumbered Table 3). See `docs/ASSESSMENT_CONTRACT_AND_REPORT_AUDIT.md` for precise locators, remaining gaps and document fingerprints. Final PDF: 3,000 words excluding individual contributions and references; contributions first, exercises in order, conclusion and references. ZIP: four appropriately named executable exercise notebooks, dependencies and reproduction instructions. Per exercise: report content 60%, presentation 20%, code 20%. Highest published band begins at 70%; no grade guarantee. Confirm deadline and reference style through DLE/module leader.
 
 ## Research question
 How do convolution, independent regularisation, and controlled changes in CNN width and depth affect classification performance, generalisation and complexity on the fixed CIFAR-10 partition?
@@ -19,7 +19,7 @@ How do convolution, independent regularisation, and controlled changes in CNN wi
 | Contributions / all | Excluded | p.5: actual individual work at start | CONTRIBUTIONS.md | Member confirmation |
 | References / all | Excluded | Relevant references | evidence-ledger.csv and REPORT_CLAIM_MAP.md | Confirm style, verify in-text/reference match |
 
-Total budget: 3,000 words. Counting convention for tables and captions requires clarification.
+Total budget: 3,000 words. The brief explicitly excludes references and individual contributions only. Conservatively count headings, table text and captions in the main-body budget until the module leader clarifies the convention; reallocate between sections if necessary.
 
 ## Frozen condition definitions — development training only
 - E3: unchanged E2 reference, dropout-only p=0.5 after flattening/before classifier; augmentation-only RandomCrop(32, padding=4) and RandomHorizontalFlip(p=0.5) before tensor conversion and training-fitted normalisation. Training only. No benefit presumed.
