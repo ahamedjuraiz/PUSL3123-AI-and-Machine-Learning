@@ -13,7 +13,7 @@ How do convolution, independent regularisation, and controlled changes in CNN wi
 | E1 / Juraiz | 700 | p.4: 3 trainable layers, activations/loss/optimiser, preprocessing, train/test performance, loss curves | E1 draft; verified training, figures and checkpoint restoration | Test paragraph, owner review |
 | E2 / Shamha | 550 | p.4: 3 trainable layers, matched settings, accuracy/loss/parameter comparison and convolutional feature learning | Existing E2 draft; verified comparison and restoration | Test comparison, owner review |
 | E3 / Amandi | 900 | p.5: independent dropout and augmentation versus unchanged CNN, train/test gaps, comparisons and critical discussion | Baseline verified; conditions frozen | Confirm access, implement, run, evaluate and write |
-| E4 width / Juraiz | 300 | p.5: three increasing widths, validation accuracy, training loss, parameters, graph and analysis | Synthetic preflight passed; 25,578 / 60,362 / 157,578 parameters verified | Prepare approved training mode and execute |
+| E4 width / Juraiz | 300 | p.5: three increasing widths, validation accuracy, training loss, parameters, graph and analysis | Nine formal runs, exact matched T4 restoration, figures and draft verified | Owner/group review and combined E4 notebook |
 | E4 depth / Shamha | 300 | p.5: three depths, all six labelled variations and matching controls | Nine approved runs independently verified; draft, figures and metrics available | Owner/group review and combined E4 notebook |
 | Conclusion / all | 150 | p.5: synthesis of all findings | Pending remaining results | Draw only supported conclusions |
 | Contributions / all | Excluded | p.5: actual individual work at start | CONTRIBUTIONS.md | Member confirmation |
@@ -35,11 +35,12 @@ Total budget: 3,000 words. Counting convention for tables and captions requires 
 | Checkpoint reproduction | PASS | PRs #15 and #17 |
 | E3/E4 condition definitions | PASS | Group agreement recorded; configs frozen |
 | E4 depth formal results | PASS | PR #22: 50 raw hashes, 677 metric checks, nine strict CPU loads, figures verified |
-| E3/E4 width formal results | NOT CHECKED | Verify actual outputs before reporting |
+| E4 width formal results | PASS | PR #20: 46 original hashes, 9 exact restorations, 14 audit hashes and three figures |
+| E3 formal results | NOT CHECKED | Implement, preflight and execute before reporting |
 | E1–E3 held-out performance | NOT CHECKED | Release then evaluate saved checkpoints |
 | Isolated CPU installation | PASS at command-exit level | Capture complete resolved dependency and pytest logs during final reproduction |
 | Report citation/argument audit | In progress | Verified literature ledger and empirical claim map; final test paragraphs pending |
 | Final ZIP and PDF | NOT CHECKED | Clean execution, word count, visual checks and team approval |
 
 ## Handover
-Juraiz: review E1 draft, prepare approved width training mode and execute formal width runs. Shamha: retain verified E2 draft and depth analysis; coordinate combined E4 notebook with Juraiz. Amandi: verify access, implement frozen independent regularisation conditions and coordinate report integration. All: authorise held-out evaluation separately and confirm contributions. No further baseline training is needed.
+Juraiz: review E1 and width drafts, prepare guarded held-out evaluation and coordinate combined E4 notebook. Shamha: retain verified E2 draft and depth analysis; coordinate combined E4 notebook with Juraiz. Amandi: verify access, implement frozen independent regularisation conditions and coordinate report integration. All: authorise held-out evaluation separately and confirm contributions. No further baseline training is needed.
