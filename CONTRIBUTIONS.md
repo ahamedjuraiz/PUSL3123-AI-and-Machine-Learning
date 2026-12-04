@@ -32,3 +32,7 @@ Approved responsibilities are listed in PROJECT_STATUS.md. Log only observed act
 | 2026-12-04 | Juraiz | validation / reproducibility | Executed and saved portable E1 original-results and fresh CPU preflight notebooks, merged PR #30 | PR #30; `485bc13f2809b4172841d4c335a1256868540bb4`, `eb6fd79e69013066cdae5b9cabd2893681a1e159`; merge `fe528e30afa560187bdb6ae612aa080079d18b4e` | Both saved execution modes verified; 23 tests and two synthetic fits passed; member confirmation required |
 
 Categories: implementation, experiments, validation, analysis, writing, integration, review. Track effort where useful; review workload at milestones and rebalance fairly.
+
+
+### E2 portable task evidence — member confirmation pending
+Shamha's allocated E2 work now has a tested portable candidate, original checkpoint bundle and verification handover (`docs/EXERCISE_2_PORTABLE_HANDOVER.md`). These records establish task outputs, not personal execution or individual contribution claims. Each member must confirm their actual implementation, experimental, analytical, writing and review contributions before the final declaration.
