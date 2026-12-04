@@ -97,4 +97,4 @@ Historical dated entries record the state at the time; later entries and the cur
 
 
 ### E2 portability closure — 2026-12-04
-Portable candidate `notebooks/Exercise_2_CNN_Portable.ipynb`, tested source blob `37008d331626ce27b4ca3714f1703c1a352f746c`. See [handover](docs/EXERCISE_2_PORTABLE_HANDOVER.md). Two fresh local executions passed; original 25 artefacts and all three checkpoint states verified. Review/merge, official held-out evaluation after group release and final package checks remain open.
+Portable candidate `notebooks/Exercise_2_CNN_Portable.ipynb`, tested source blob `37008d331626ce27b4ca3714f1703c1a352f746c`. See [handover](docs/EXERCISE_2_PORTABLE_HANDOVER.md). Two fresh local executions passed; original 25 artefacts and all three checkpoint states verified. PR #32 subsequently merged into main on 4 December 2026 (merge commit `f4306b3264aa41158b36e59d1609bab2056e83c9`); the merged notebook blob matches the tested version exactly. Official held-out evaluation after group release and final package checks remain open.
