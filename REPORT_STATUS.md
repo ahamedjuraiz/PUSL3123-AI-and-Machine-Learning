@@ -9,7 +9,7 @@
 | E2 CNN | Shamha | 550 | Draft — development comparison, figures and regeneration verified; evaluation-only verification passed; actual test results, final word count and review pending |
 | E3 regularisation | Amandi | 900 | Planned — conditions frozen; implementation and results pending |
 | E4 width | Juraiz | 300 | Planned — conditions frozen and synthetic preflight passed; formal results pending |
-| E4 depth | Shamha | 300 | Planned — conditions frozen; implementation and results pending |
+| E4 depth | Shamha | 300 | Planned — frozen models implemented, integrated synthetic preflight passed; real results and analysis pending |
 | Conclusion | All | 150 | Planned |
 | References | All | Excluded | Verified source ledger and provisional citations — style and final cross-check pending |
 
