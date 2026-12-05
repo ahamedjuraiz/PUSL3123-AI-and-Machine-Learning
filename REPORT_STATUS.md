@@ -7,7 +7,7 @@
 | Introduction | All | 100 | Provisional draft in `docs/JURAIZ_REPORT_HANDOVER.md` — group review pending |
 | E1 MLP | Juraiz | 700 | Development draft reviewed; original results independently rechecked; portable notebook results/preflight merged; actual held-out paragraph pending release |
 | E2 CNN | Shamha | 550 | Draft — development comparison, figures and regeneration verified; evaluation-only verification passed; actual test results, final word count and review pending |
-| E3 regularisation | Amandi | 900 | Planned — conditions frozen; implementation and results pending |
+| E3 regularisation | Amandi | 900 | In progress — component and synthetic workflow checks passed; full preflight, formal findings and held-out results pending |
 | E4 width | Juraiz | 300 | Reviewed and integrated into combined E4 draft; verified table and matched figures available; group approval pending |
 | E4 depth | Shamha | 300 | Verified and included in combined E4 draft for owner/group review; matched figures available |
 | Conclusion | All | 150 | Planned |
@@ -66,3 +66,9 @@ E2 original MLP/CNN comparison reproduced (250 cells checked); original results 
 
 ### Corrective audit — 2026-12-04
 E1/E2/E4 original formal numerical checks (292 across 24 runs and 240 epochs) passed. E2 draft 511 inclusive tokens against 550 provisional words (working placeholders included, separate notes excluded). E1 705/700, combined E4 596/600 by same provisional counting convention. Reduce duplicated shared settings and figures during integration; retain room for verified test interpretation and actual captions. No new findings or references claimed. E3 and released test data remain pending.
+
+### E3 report preparation — 2026-12-05
+- Development record: `docs/EXERCISE_3_DEVELOPMENT.md`. Frozen conditions and synthetic checks support method preparation only. Formal execution details must be reconciled with actual run evidence before finalising methods.
+- Provisional 900 words: method 250, results 250, critical discussion 400. Compare unchanged E2 baseline with independent dropout and augmentation. Use selected-checkpoint clean training and released test accuracy (mean ± sample SD, n=3), train–test gap in percentage points, paired seed changes and matched learning curves. Explain limited benefits or reduced training accuracy where supported; do not infer statistical significance from three seeds.
+- Formal E3 results and figures are not yet available. Do not use synthetic metrics, substitute validation for test accuracy, or draft empirical conclusions in advance. Existing E3-S01/E3-S02 literature ledger entries retained; broader claims and bibliographic details require source verification during report research.
+- Shared Google Docs report access reported unavailable by Amandi. Group to confirm document location and edit permissions. Do not create a competing report. Existing owner drafts and word allocations retained. No assessed E3 draft or completed report integration claimed.

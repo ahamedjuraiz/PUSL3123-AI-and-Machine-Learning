@@ -36,3 +36,15 @@ Categories: implementation, experiments, validation, analysis, writing, integrat
 
 ### E2 portable task evidence — member confirmation pending
 Shamha's allocated E2 work now has a tested portable candidate, original checkpoint bundle and verification handover (`docs/EXERCISE_2_PORTABLE_HANDOVER.md`). These records establish task outputs, not personal execution or individual contribution claims. Each member must confirm their actual implementation, experimental, analytical, writing and review contributions before the final declaration.
+
+### E3 development evidence — 2026-12-05 (member confirmation pending)
+
+| Date | Member | Category | Actual contribution | Evidence (commit / notebook) | Reviewer / verification |
+|---|---|---|---|---|---|
+| 2026-12-05 | Amandi | implementation / validation | Integrated dropout CNN and executed environment and synthetic model checks; saved outputs | `5bef025`; `validation/Amandi_E3_Environment_Check.ipynb`; `validation/Exercise_3_Dropout_Model_Check.ipynb` | Saved evidence and commit inventory; member confirmation required |
+| 2026-12-05 | Amandi | implementation / validation | Integrated training-only augmentation helper and executed synthetic isolation/configuration checks | `ca4c26f`; `validation/Exercise_3_Augmentation_Check.ipynb` | Saved evidence and commit inventory; member confirmation required |
+| 2026-12-05 | Amandi | validation / reproducibility | Executed regression notebook, corrected missing archive dependency, saved successful logs and XML reports | `731c0f2`; `validation/Exercise_3_Regression_Check.ipynb`; `validation/evidence/E3_REGRESSION/` | 12 E3 and 48 total passing tests recorded; member confirmation required |
+| 2026-12-05 | Amandi | implementation / validation | Integrated experiment runner and portable notebook; executed two synthetic fits and preserved outputs and checkpoints | `165c6c4`; `validation/Exercise_3_Notebook_Preflight.ipynb`; `validation/evidence/E3_NOTEBOOK_PREFLIGHT/` | Saved execution, four epoch rows, two selections; member confirmation required |
+| 2026-12-05 | Amandi | reproducibility | Applied scoped Git attributes, restaged evidence and verified committed tree against staged archive | `8d06771`; tree `c50a8aa690a90fa0ccac661a8bab3f8045b74e0c` | 18 evidence checksums and both 30-entry source manifests match; member confirmation required |
+
+No formal E3 CIFAR-10 training, held-out evaluation, assessed findings, report integration or peer review is claimed here. Confirm personal implementation decisions and understanding before final contribution declaration.
