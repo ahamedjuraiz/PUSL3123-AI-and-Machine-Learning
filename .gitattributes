@@ -1,0 +1,6 @@
+# Preserve byte-level E3 evidence and verified source files.
+validation/evidence/E3_REGRESSION/** -text
+validation/evidence/E3_NOTEBOOK_PREFLIGHT/** -text
+src/e3_experiment.py -text
+tests/test_regularisation.py -text
+notebooks/Exercise_3_Regularisation.ipynb -text
