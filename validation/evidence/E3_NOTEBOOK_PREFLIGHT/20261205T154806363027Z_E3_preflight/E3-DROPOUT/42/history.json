@@ -1,0 +1,53 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "train": {
+        "loss": 2.9626214504241943,
+        "accuracy": 0.041666666666666664,
+        "samples": 24
+      },
+      "validation": {
+        "loss": 2.4414726893107095,
+        "accuracy": 0.08333333333333333,
+        "samples": 12
+      }
+    },
+    {
+      "epoch": 2,
+      "train": {
+        "loss": 2.202101786931356,
+        "accuracy": 0.16666666666666666,
+        "samples": 24
+      },
+      "validation": {
+        "loss": 2.3670712312062583,
+        "accuracy": 0.08333333333333333,
+        "samples": 12
+      }
+    }
+  ],
+  "selected_epoch": 1,
+  "trainable_parameters": 60362,
+  "training_seconds": 0.21916201800002,
+  "metadata": {
+    "mode": "preflight",
+    "condition": "E3-DROPOUT",
+    "seed": 42,
+    "run_id": "20261205T154806363027Z_E3_preflight",
+    "source_commit": null,
+    "preprocessing": {
+      "mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "std": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "split_id": "synthetic-only"
+    }
+  }
+}

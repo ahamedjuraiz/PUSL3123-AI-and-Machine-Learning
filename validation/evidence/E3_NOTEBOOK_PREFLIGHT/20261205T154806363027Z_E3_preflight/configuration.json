@@ -1,0 +1,115 @@
+{
+  "mode": "preflight",
+  "e3": {
+    "exercise": "E3",
+    "owner": "Amandi",
+    "status": "frozen",
+    "decision_reference": "docs/E3_E4_CONFIGURATION_FREEZE.md",
+    "common_config": "configs/baseline.yaml",
+    "baseline_source_commit": "e0aba309c0e2a5e5810b4a2482bda7c1f295e1e7",
+    "baseline_training_run": "20261203T192959262391Z",
+    "split_id": "6fd889f2901d0ca1d45469f1aab24ea01030a95213bbf77fcffde299f9573f2f",
+    "conditions": [
+      {
+        "id": "E3-BASE",
+        "reference_only": true,
+        "dropout": null,
+        "augmentation": null,
+        "expected_parameters": 60362
+      },
+      {
+        "id": "E3-DROPOUT",
+        "reference_only": false,
+        "dropout": {
+          "p": 0.5,
+          "location": "after_flatten_before_classifier"
+        },
+        "augmentation": null,
+        "expected_parameters": 60362
+      },
+      {
+        "id": "E3-AUG",
+        "reference_only": false,
+        "dropout": null,
+        "augmentation": [
+          {
+            "name": "RandomCrop",
+            "size": 32,
+            "padding": 4,
+            "padding_mode": "constant",
+            "fill": 0
+          },
+          {
+            "name": "RandomHorizontalFlip",
+            "p": 0.5
+          }
+        ],
+        "expected_parameters": 60362
+      }
+    ],
+    "augmentation_training_only": true,
+    "clean_training_evaluation": true,
+    "held_out_evaluation": false
+  },
+  "common": {
+    "dataset": {
+      "train_size": 45000,
+      "validation_size": 5000,
+      "split_seed": 42,
+      "augmentation": false
+    },
+    "loader": {
+      "batch_size": 128,
+      "num_workers": 0
+    },
+    "training": {
+      "run_seeds": [
+        42,
+        123,
+        2026
+      ],
+      "epochs": 10,
+      "device": "auto",
+      "deterministic": true,
+      "optimizer": {
+        "name": "Adam",
+        "learning_rate": 0.001,
+        "weight_decay": 0.0
+      }
+    },
+    "model": {}
+  },
+  "source_commit": null,
+  "source_hashes": {
+    "configs/baseline.yaml": "df85e7c0c02574f9b25c07ced5d791b059aa94377b7db3b37f1f53b9b4ead8a7",
+    "configs/exercise2.yaml": "907d67d246e4098b9c5a56f25f203f01f4c23f8f25bbf72a098ab506f4995aa2",
+    "configs/exercise3.yaml": "81dea2093f46fd353bebddf3bf77252339e0c4000bd1acfe920f3d092f8ad958",
+    "configs/exercise4_depth.yaml": "1ad243367e06f77bb491f7472933fde410b5d1b222cd3c390088ef0974b0b35d",
+    "configs/exercise4_depth_proposal.yaml": "4a52c7873b1821640eb56eb07a162c1f7af613fd35bd807902c3ab54a6b4ba1e",
+    "configs/exercise4_width.yaml": "422b7d835fb0370aba8554249cc58749e23c6ecf59e243f41732faa01deeeba4",
+    "configs/exercise4_width_proposal.yaml": "e9360b865045c6307f176d7d7ccfb5ae566a7534a0e95c302082dfd49d882b16",
+    "configs/mlp_pilot.yaml": "91cc336ee102f54f191813bdb20d36de136b8cdff3bf2666117c7d83706258cf",
+    "configs/splits/cifar10_split.json": "b5d6a5d8cf64684d61ce03041ff36fbd7cb7bbb927105e1eda39477cb045e435",
+    "src/__init__.py": "28844da49e74385498f278820d6ae4c91cec568596a0d4e8b725539ab08b109b",
+    "src/dataset.py": "ddfef061c47eb3b6ce716da97d14f0b7f067720e7b806b05bbb9b65a7ab768df",
+    "src/e3_experiment.py": "51cd44a1c48cfb1d696f4bde3a50ea19cf3c3e8180ada80003320bd0890d0442",
+    "src/evaluation.py": "80afc38090b07cc0563ac8972b796444038db0e60d9e03bf78675e0a81ead2bf",
+    "src/heldout_baseline.py": "5c09d2e2cdd320ef7027061278e169dcc6be6895530f9f6aaa5120fef64f1435",
+    "src/mlp.py": "f0035e969bde58a31ddb48a8b6a0a48dc62482628db0deac76b8def6ddb90dfd",
+    "src/models/__init__.py": "cd6718fde2bb80bbd22b147c440b381c66adc430324cd7c18d9a3eb9fe604844",
+    "src/models/cnn.py": "ed694df1628c17fcee35e132f1d5f44bcc2ad98469e370fd095c9cc519a40db3",
+    "src/models/depth_cnn.py": "02fcb108ca1700d1ab009c40271971b2df76df0493f2c32ecbca312d43a7502b",
+    "src/models/regularised_cnn.py": "d58ae5c3c124ef43d18a360a1faa75d6847b9b29ba68ee66840db0bc6bb69d4d",
+    "src/regularisation.py": "cf8416bef7113c514d613e7a09442517dc6d3e5c3c41abf00ee009dee5f7d54c",
+    "src/training.py": "8274f47db3855cab94c24e83b96c5e68b5669b45bab16a9a7ebf9c1fbb54a53a",
+    "src/utils.py": "679b513719d4dae9c61c943b34821fceb57d8eed37110ff5c427c0e860378e09",
+    "tests/test_cnn.py": "91480783a35b1d40c55dacbd978b77714370454d0b63bd5e819bfa9616870e33",
+    "tests/test_dataset.py": "4c33d98ffae7597821fc978601197d3565034f387415f713b7f9d22d9c921289",
+    "tests/test_depth_cnn.py": "bd547b21e5bc27fb9b0031d04deca876d4b5967352eb9b969c450a2ada40e919",
+    "tests/test_evaluation.py": "01f7fd511ec44e55dd502ff0c9b648c007c795772312d264694590a0d81a12fc",
+    "tests/test_heldout_baseline.py": "f5f64b8360d23232d84d9d7b6e0bbfbae1293538da09d16cb726cbb8c6e481b2",
+    "tests/test_mlp.py": "4456c78f08c89e107eed1d10c3b15c00590cc2fc36ee9a1cde632637a273d3d1",
+    "tests/test_regularisation.py": "cfff726bb53a591e1264bb558dd684291462451a88027a471b811d4ea40c0fab",
+    "tests/test_training.py": "dd68737d140a392f390f4d4e7c85de38b9d67374c20396c4c7f79b3bfb63df2b"
+  }
+}
