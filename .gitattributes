@@ -4,3 +4,6 @@ validation/evidence/E3_NOTEBOOK_PREFLIGHT/** -text
 src/e3_experiment.py -text
 tests/test_regularisation.py -text
 notebooks/Exercise_3_Regularisation.ipynb -text
+
+tests/test_e3_experiment.py -text
+validation/evidence/E3_B1/** -text

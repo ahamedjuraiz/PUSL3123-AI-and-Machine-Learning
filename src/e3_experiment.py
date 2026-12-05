@@ -1,18 +1,15 @@
 """Exercise 3 development runner. No official test loader is exposed here."""
 import csv
-import hashlib
 import json
 import sys
 import tarfile
-from dataclasses import asdict
-from datetime import datetime, timezone
 from pathlib import Path
 from importlib.metadata import version
 
 import numpy as np
 import torch
 from PIL import Image
-from torch.utils.data import Dataset, Subset
+from torch.utils.data import Dataset
 from src.dataset import make_transforms, make_loader, prepare_cifar10, load_or_create_split
 from src.evaluation import evaluate_classifier
 from src.models.cnn import BaselineCNN
@@ -95,6 +92,7 @@ def write_csv(path, rows):
 
 
 def run_one(condition, seed, views, device, epochs, batch_size, folder, metadata):
+    require(condition in CONDITIONS, 'Unknown trainable E3 condition')
     folder.mkdir(parents=True,exist_ok=False)
     seed_everything(seed)
     factory=DropoutCNN if condition=='E3-DROPOUT' else BaselineCNN
@@ -130,6 +128,9 @@ def manifest(folder):
 def execute(root, output, *, mode='preflight', archive=None, source_commit=None):
     root,output=Path(root).resolve(),Path(output).resolve()
     require(mode in ('preflight','train'),'Unsupported mode; held-out evaluation is locked in this revision')
+    # B1 deliberately disables formal execution at the runner boundary.
+    # A notebook Boolean or a syntactically valid SHA is not provenance.
+    require(mode != 'train', 'Formal training locked pending Stage B acceptance and provenance verification')
     cfg,common=check_config(root)
     env=environment()
     if mode=='train':
@@ -140,10 +141,13 @@ def execute(root, output, *, mode='preflight', archive=None, source_commit=None)
     run_id=output.name
     device=torch.device('cuda' if mode=='train' else 'cpu')
     source_paths=[p for base in ('src','configs','tests') for p in (root/base).rglob('*') if p.is_file() and p.suffix in ('.py','.json','.yaml')]
+    source_paths += [root/'experiment_results.csv', root/'notebooks/Exercise_3_Regularisation.ipynb']
     sources={p.relative_to(root).as_posix():digest_file(p) for p in sorted(source_paths)}
     save_json(output/'configuration.json',dict(mode=mode,e3=cfg,common=common,source_commit=source_commit,source_hashes=sources))
     save_json(output/'environment.json',env)
     all_rows=[]; selected=[]; entries=[]
+    active=None
+    save_json(output/'progress.json', dict(completed_runs=[], active_run=None))
     try:
         if mode=='train':
             data_root=output.parent/(run_id+'_training_data')
@@ -159,12 +163,18 @@ def execute(root, output, *, mode='preflight', archive=None, source_commit=None)
                 prep=dict(mean=(.5,)*3,std=(.25,)*3,split_id='synthetic-only')
             for seed in (SEEDS if mode=='train' else (42,)):
                 relative=Path(condition)/str(seed)
+                active=dict(condition=condition,seed=seed)
+                save_json(output/'progress.json',dict(completed_runs=entries,active_run=active))
                 metadata=dict(mode=mode,condition=condition,seed=seed,run_id=run_id,source_commit=source_commit,preprocessing=prep)
                 # JSON-compatible metadata keeps strict restore comparisons stable.
                 metadata=json.loads(json.dumps(metadata))
                 rows,metrics=run_one(condition,seed,views,device,10 if mode=='train' else 2,128 if mode=='train' else 8,output/relative,metadata)
                 all_rows.extend(rows);selected.append(metrics)
                 entries.append(dict(condition=condition,seed=seed,selected_epoch=metrics['selected_epoch'],checkpoint=(relative/'selected.pt').as_posix(),sha256=metrics['checkpoint_sha256']))
+                # Persist completed runs before starting another condition.
+                save_json(output/relative/'epoch_rows.json',rows)
+                active=None
+                save_json(output/'progress.json',dict(completed_runs=entries,active_run=None))
                 print(condition,seed,'selected epoch',metrics['selected_epoch'],flush=True)
         require(all(digest_file(root/p)==h for p,h in sources.items()),'Source changed during run')
         write_csv(output/'epoch_metrics.csv',all_rows)
@@ -172,8 +182,8 @@ def execute(root, output, *, mode='preflight', archive=None, source_commit=None)
         selection=dict(run_id=run_id,mode=mode,entries=entries)
         save_json(output/'selection_manifest.json',selection)
         save_json(output/'run_summary.json',dict(run_id=run_id,mode=mode,completed=True,run_count=len(selected),epoch_rows=len(all_rows),selection_sha256=digest_json(selection),official_test_access=False))
-    except Exception as error:
-        save_json(output/'failure.json',dict(type=type(error).__name__,message=str(error)))
+    except (Exception, KeyboardInterrupt) as error:
+        save_json(output/'failure.json',dict(type=type(error).__name__,message=str(error),active_run=active,completed_runs=len(entries)))
         raise
     finally:
         save_json(output/'sha256_manifest.json',manifest(output))
