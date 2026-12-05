@@ -48,3 +48,9 @@ Shamha's allocated E2 work now has a tested portable candidate, original checkpo
 | 2026-12-05 | Amandi | reproducibility | Applied scoped Git attributes, restaged evidence and verified committed tree against staged archive | `8d06771`; tree `c50a8aa690a90fa0ccac661a8bab3f8045b74e0c` | 18 evidence checksums and both 30-entry source manifests match; member confirmation required |
 
 No formal E3 CIFAR-10 training, held-out evaluation, assessed findings, report integration or peer review is claimed here. Confirm personal implementation decisions and understanding before final contribution declaration.
+
+### E3 B1/B2 verification — 2026-12-05 UTC
+- Amandi confirmed on 2026-12-05 that the five preceding E3 development contribution entries accurately reflect her actual work.
+- Amandi (integration / validation): applied B1 runner update, executed Colab preflight, preserved regression and synthetic run evidence, committed and exported snapshot `1074caf`; 55 tests and two synthetic fits recorded.
+- Amandi (validation / reproducibility): executed independent B2 restoration notebook in Colab and exported evidence; four checkpoints and eight views reproduced exactly, without retraining. Evidence: `validation/Exercise_3_B2_Checkpoint_Verification.ipynb` and `validation/evidence/E3_B2/` (commit pending).
+- New contribution entries require member confirmation. No formal training, held-out evaluation, peer review or assessed report writing claimed.

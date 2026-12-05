@@ -109,3 +109,8 @@ Task branch `fix-shamha-reproducibility-audit`: shared release guard strengthene
 - See [E3 development record](docs/EXERCISE_3_DEVELOPMENT.md) for evidence, correction history and remaining gates. The initial regression archive omitted the experiment register; corrected execution passed 12 E3 and 48 total tests. The subsequent CPU notebook run produced two synthetic selected checkpoints and four epoch rows. These are not formal experiments.
 - ML-008: E3 method preparation may proceed; findings remain pending. Amandi reports shared report access unavailable; group to confirm document location and editing rights. ML-009 remains in progress; group held-out release remains NOT_RELEASED.
 - Next: Amandi completes full preflight, strengthens source provenance, failure evidence and release binding, then obtains appropriate approval before formal training. No test access or new formal records.
+
+### E3 B1/B2 verification — 2026-12-05 UTC
+- ML-007C remains In progress. B1 committed as `1074caf`: 55/55 regression tests passed, two synthetic fits completed, 15/15 B1 evidence hashes and 33/33 current source hashes verified from the committed archive.
+- B2 saved Colab execution and evidence reviewed: four historical synthetic checkpoints, eight evaluation views, exact saved loss and accuracy matches; 3/3 exported evidence hashes verified. B2 commit and committed evidence check pending. See `docs/EXERCISE_3_B2_VERIFICATION.md`.
+- Next: B3 deterministic repeats and source provenance, B4 GPU and real training-only preprocessing, B5 readiness decision. Formal training and official test evaluation remain locked; no new formal results. Report access blocker remains open unless group resolves it.

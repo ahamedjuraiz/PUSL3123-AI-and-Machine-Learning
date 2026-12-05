@@ -7,3 +7,6 @@ notebooks/Exercise_3_Regularisation.ipynb -text
 
 tests/test_e3_experiment.py -text
 validation/evidence/E3_B1/** -text
+
+validation/evidence/E3_B2/** -text
+validation/Exercise_3_B2_Checkpoint_Verification.ipynb -text

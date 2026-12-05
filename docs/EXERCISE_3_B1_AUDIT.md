@@ -19,3 +19,6 @@ CPU, Python 3.13.5, torch 2.10.0+cpu, torchvision 0.25.0+cpu. Full suite: 55 pas
 
 ## Next
 Amandi: independently execute updated notebook in Colab CPU and retain outputs, successful ZIP and any failed attempts. Review and commit changes on feature branch only. B2: independently restore original and revised synthetic checkpoints. B3: deterministic repeat and real commit provenance; B4: matched GPU and actual training-only preprocessing; B5: group readiness decision. Keep formal metrics registers and frozen configs unchanged. Historical evidence bytes must remain untouched.
+
+## Colab and committed evidence follow-up
+B1 completed in Colab CPU: 55 tests passed in 5.48 s, two synthetic fits, four epoch rows, selected epoch 1 for both. Commit `1074caf73235dbec0fcbff2a0f125dcbfdf900d2`; B1 evidence 15/15 and source 33/33 exact checksums verified; earlier evidence manifests preserved (33/33 evidence checksums across all three prior bundles). B2 subsequently reproduced the four historical checkpoints' saved evaluation metrics exactly in Colab. See `EXERCISE_3_B2_VERIFICATION.md`. Formal provenance, persistent storage and real data gates remain pending.
