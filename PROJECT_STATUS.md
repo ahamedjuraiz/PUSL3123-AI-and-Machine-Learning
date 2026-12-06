@@ -106,3 +106,5 @@ Task branch `fix-shamha-reproducibility-audit`: shared release guard strengthene
 
 ### 2026-12-06 — group held-out release decision
 Juraiz reports unanimous approval of prospective original E1/E2 checkpoint-only test evaluation and E3 deviation handling. See `docs/HELD_OUT_GROUP_DECISION_2026-12-06.md` and `configs/heldout_group_release_2026-12-06.json`. Release integration/review and original checkpoint checks precede execution. E3 six formal runs and receipt bindings verified at index level; earlier test access lacked verified release. E3 final acceptance still requires full-precision restoration evidence and explicit no-test-driven-change confirmation. E1/E2 test metrics remain pending; no E3 rerun or E4 test evaluation.
+
+- 2026-12-06: Shamha identified an E3 release digest discrepancy before planned evaluation. Correction uses the canonical six-entry index without descriptive note, SHA-256 c3326355960e891302f5b612be414f5f6077d21ec7ec6e8b28d4a4fabdb62be0; both E3 condition bindings and approved-run inventory corrected. No new approval scope, model changes or test execution. Use corrected release after review/merge; E3 acceptance remains separate.
