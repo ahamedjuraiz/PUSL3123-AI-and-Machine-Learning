@@ -1,5 +1,5 @@
 # Project status — PUSL3123
-Updated: 2026-12-04
+Updated: 2026-12-07
 Target: 90%+; internal quality target 95%, not a predicted grade.
 
 ## Approved ownership
@@ -20,7 +20,7 @@ Indicative exercise responsibility: 18/50, 15/50, 17/50 assuming equal E4 split;
 | ML-004 | Shared protocol | All; Juraiz coordinates | Complete | Shared settings and E1–E4 condition definitions frozen by reported group agreement; separate held-out release pending under ML-009. |
 | ML-005 | Shared data/training framework | Juraiz | Tested | Real data validated; loss guard merged in PR #5; 17/17 tests and post-fix T4 smoke passed in E1 pilot. Exact split artifact preserved; common baseline settings frozen. |
 | ML-006A | E1 MLP | Juraiz | Reviewed | Training and matched T4 restoration passed; PR #25 evaluation-only and PR #30 portable results/fresh CPU preflight verified and merged. Original 23-file checkpoint bundle raw hashes and strict CPU loads verified. Official test release/evaluation, final test paragraph and final package approval pending. |
-| ML-006B | E2 portable notebook and evidence | Shamha | Tested | Original development/restoration verified; portable results and fresh CPU preflight passed (23 tests, 36 output hashes); original 25 artefact hashes and three strict checkpoint loads verified. Portable notebook merged through PR #32 on 4 December 2026. Official E2 test evaluation completed and verified; results integrated through PR #41. Final portable official-results integration and package approval pending. |
+| ML-006B | E2 portable notebook and evidence | Shamha | Tested | Original development/restoration verified; portable results and fresh CPU preflight passed (23 tests, 36 output hashes); original 25 artefact hashes and three strict checkpoint loads verified. Portable notebook merged through PR #32 on 4 December 2026. Official E2 test evaluation completed and verified; results integrated through PR #41. Updated official-results replay and synthetic preflight saved and verified on PR #43 (15 code cells each; 23 tests; notebook reports 15/27 checked output hashes); final extracted ZIP and package approval pending. |
 | ML-007A | E4 width | Juraiz | Reviewed | Nine formal runs and independent matched-T4 restorations verified (PR #20); all five original width CSVs match combined notebook; nine register checkpoint links rechecked against selection hashes. Integration review passed and PR #27 merged. Final submission approval pending. |
 | ML-007B | E4 depth | Shamha | Reviewed | Nine formal runs (90 epochs), 50/50 artefact hashes, 677 numerical checks, nine strict CPU checkpoint loads and three figures verified (PR #22). Combined notebook merged (PR #27); final submission approval pending. |
 | ML-007C | E3 regularisation | Amandi | Planned | Frozen independent dropout and augmentation conditions; access confirmation, implementation and preflight pending. |
@@ -117,3 +117,6 @@ PR #41 merged at `c1dfd1d4da61333d72d113668f15bc0a778c0d0a`; three E2 register e
 
 ### 2026-12-06 — verified E1 official results and report integration
 Juraiz completed official evaluation of the three original E1 checkpoints on matched T4 with corrected release. Saved eight-cell execution, downloaded evidence ZIP (11/11 payload hashes), per-seed and nine aggregate checks PASS; no repeat inference. Three E1 register rows added, retaining all existing E2/E4 rows. E1 report finalised with verified held-out findings; submission notebook defaults to development + verified official evidence replay, with no data access. Independent replay-function positive and two negative tests passed; full final notebook execution and extracted group ZIP audit not yet checked. See `results/test/E1_MLP/20261203T191855404613Z/VERIFICATION.md`. Original evaluation branch preserved; integration based on latest main to retain E2 changes. Final PDF/ZIP and group approval pending.
+
+### 2026-12-07 — E2 portable replay closure
+PR #43 saved execution review PASS: both modes complete, code identity verified except MODE and trailing whitespace, exact official comparison printed, 23 synthetic tests passed. See `docs/SHAMHA_E2_E4_CLOSURE_AUDIT.md`. Freshness of second kernel and independent runtime-local file hashes not established; final extracted ZIP audit remains open. E2/E4 experiments complete; no further formal runs or held-out inference. E1 official metrics available from merged PR #42. Shamha proceeds to report review and contribution confirmation.

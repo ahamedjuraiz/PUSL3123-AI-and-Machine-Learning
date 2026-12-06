@@ -38,3 +38,6 @@ Categories: implementation, experiments, validation, analysis, writing, integrat
 Shamha's allocated E2 work now has a tested portable candidate, original checkpoint bundle and verification handover (`docs/EXERCISE_2_PORTABLE_HANDOVER.md`). These records establish task outputs, not personal execution or individual contribution claims. Each member must confirm their actual implementation, experimental, analytical, writing and review contributions before the final declaration.
 
 - 2026-12-06 — Juraiz executed approved original-checkpoint E1 official test evaluation in matched T4 Colab, saved eight-cell execution and result ZIP; independently verified export and numeric checks recorded in `results/test/E1_MLP/20261203T191855404613Z/VERIFICATION.md`. Confirm actual contribution statement before submission.
+
+- 2026-12-06 — Shamha executed the authorised original CNN checkpoint official evaluation, saved execution and exported evidence; PR #41 merged, audit documented in `docs/EXERCISE_2_OFFICIAL_RESULTS_HANDOVER.md`. Member confirmation required.
+- 2026-12-07 — Shamha executed and saved E2 matched official replay and synthetic preflight on PR #43; 15 code cells each, 23 tests, no new held-out inference. Saved execution review documented in `docs/SHAMHA_E2_E4_CLOSURE_AUDIT.md`. Member confirmation required; no claim of final ZIP approval.
