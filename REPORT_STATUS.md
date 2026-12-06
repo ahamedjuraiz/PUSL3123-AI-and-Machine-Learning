@@ -6,7 +6,7 @@
 | Individual contributions | All | Excluded | Evidence recorded — member confirmation and final prose pending |
 | Introduction | All | 100 | Provisional draft in `docs/JURAIZ_REPORT_HANDOVER.md` — group review pending |
 | E1 MLP | Juraiz | 700 | Development draft reviewed; original results independently rechecked; portable notebook results/preflight merged; actual held-out paragraph pending release |
-| E2 CNN | Shamha | 550 | Draft — development comparison, figures and regeneration verified; evaluation-only verification passed; CNN official test results verified; matched E1 test comparison, final word count and review pending |
+| E2 CNN | Shamha | 550 | Draft — verified matched E1/E2 official comparison available; default replay and synthetic preflight passed; final prose, word count, citations and review pending |
 | E3 regularisation | Amandi | 900 | Planned — conditions frozen; implementation and results pending |
 | E4 width | Juraiz | 300 | Reviewed and integrated into combined E4 draft; verified table and matched figures available; group approval pending |
 | E4 depth | Shamha | 300 | Verified and included in combined E4 draft for owner/group review; matched figures available |
@@ -75,3 +75,6 @@ E2 mean test accuracy 71.33 ± 0.48%, clean train–test gap 12.05 ± 2.45 pp an
 
 ### 2026-12-06 — E1 report finalised
 `docs/EXERCISE_1_REPORT_DRAFT.md` now contains verified training 73.46 ± 3.84%, validation 52.83 ± 0.48%, test 52.47 ± 0.31%, test loss 1.518 ± 0.074 and paired train–test gap 21.00 ± 4.10 pp. Approximately 591 whitespace-delimited words inclusive of table and headings, plus caption (~622 total by this provisional convention). Ready for Amandi's integration; references and final PDF word count/layout remain to be audited. Do not repeat test inference.
+
+### 2026-12-07 — E2 matched official comparison ready
+PR #43 reproduces the verified E1/E2 official CSV evidence: test accuracy 52.47 ± 0.31% versus 71.33 ± 0.48%, paired CNN advantage 18.87 ± 0.19 pp; clean train–test gaps 21.00 ± 4.10 versus 12.05 ± 2.45 pp. All ± sample SD, n=3. Use original full-precision CSVs and paired results, not synthetic outputs. E4 depth report evidence unchanged; owner review and final PDF remain pending.
