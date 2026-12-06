@@ -1,0 +1,1 @@
+Validation-only comparison. Baseline: saved outputs of Exercise_2_CNN_Final.ipynb; regularisation: Task 4 selected_metrics.csv. Three seeds per condition; error bars represent sample standard deviations. No official test metrics included. No models executed.
