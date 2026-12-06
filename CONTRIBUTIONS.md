@@ -96,3 +96,7 @@ No formal E3 CIFAR-10 training, held-out evaluation, assessed findings, report i
 
 ### E3 B5.2 verification — 2026-12-06 UTC
 - Amandi (integration / validation): integrated the B5.2 candidate, checked Git inventory and attributes, committed and pushed it, exported committed provenance and checked Windows digests, executed the synthetic write notebook and verified the downloaded run ZIP and receipt on Windows. Reported the recovery Cell 2 syntax failure, applied the summary-writing correction, executed the successful recovery notebook and exported compact evidence. Evidence: candidate `0144514`, `validation/Exercise_3_B5_2_Durable_Write_Check.ipynb`, `validation/Exercise_3_B5_2_Durable_Recovery_Check.ipynb`, `validation/evidence/E3_B5_2/`. Entry requires member confirmation. No formal training, official evaluation, assessed writing or peer review claimed.
+
+### E3 B5.3 preparation — 2026-12-06 UTC
+- Amandi confirmed her B5.2 contribution entry accurately reflects her actual work.
+- B5.3 member integration and execution contributions remain pending; no new training, evaluation or peer-review contribution attributed.

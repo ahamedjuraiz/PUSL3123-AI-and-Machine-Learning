@@ -1,4 +1,4 @@
-"""Exercise 3 development runner. No official test loader is exposed here."""
+"""Exercise 3 training/validation runner. No official test loader is exposed here."""
 import csv
 import json
 import sys
@@ -52,6 +52,17 @@ def require(ok, message):
 
 def environment():
     return dict(python=sys.version, packages={p: version(p) for p in ('torch','torchvision','numpy','PyYAML','pytest','matplotlib')}, cuda=torch.version.cuda, gpu=torch.cuda.get_device_name(0) if torch.cuda.is_available() else None)
+
+
+def check_formal_environment(env):
+    import os, subprocess
+    require(os.environ.get('CUBLAS_WORKSPACE_CONFIG')==':4096:8', 'Set deterministic CUDA workspace before process start')
+    require(env['gpu']=='Tesla T4' and env['cuda']=='13.0' and all(env['packages'][p]==v for p,v in {'torch':'2.14.1+cu130','torchvision':'0.29.1+cu130','numpy':'2.4.6'}.items()), 'GPU/core package mismatch; agree deviations before training')
+    check=subprocess.run([sys.executable,'-m','pip','check'],capture_output=True,text=True)
+    require(check.returncode==0, 'Dependency check failed: '+check.stdout+check.stderr)
+    env['pip_check_returncode']=check.returncode
+    env['pip_check_output']=check.stdout+check.stderr
+    env['cublas_workspace_config']=os.environ['CUBLAS_WORKSPACE_CONFIG']
 
 
 def check_config(root):
@@ -169,14 +180,19 @@ def verify_run_source(root, *, source_archive, provenance_manifest, trusted_mani
 
 def execute(root, output, *, mode='preflight', archive=None, source_commit=None,
             source_archive=None, provenance_manifest=None, trusted_manifest_digest=None,
-            single_run=None):
+            single_run=None, permit_path=None, trusted_permit_digest=None):
     root,output=Path(root).resolve(),Path(output).resolve()
     require(mode in ('preflight','train','provenance'),'Unsupported mode; held-out evaluation is locked in this revision')
-    # B1 deliberately disables formal execution at the runner boundary.
+    # Formal execution remains locked until an explicitly reviewed B5.4 release.
     # A notebook Boolean or a syntactically valid SHA is not provenance.
-    require(mode != 'train', 'Formal training locked pending Stage B acceptance and provenance verification')
+    from src import e3_schedule as schedule
+    require(mode != 'train' or schedule.FORMAL_RELEASED, 'Formal training locked pending B5.4')
+    require(mode != 'train' or single_run is not None, 'Formal single-run selection required')
+    require(mode != 'train' or (permit_path is not None and trusted_permit_digest is not None), 'Windows permit required')
+    require((permit_path is None)==(trusted_permit_digest is None), 'Incomplete permit inputs')
+    require(permit_path is None or (single_run is not None and mode in ('train','preflight')), 'Permit requires isolated run')
     if single_run is not None:
-        require(mode == "preflight" and isinstance(single_run, tuple) and len(single_run)==2
+        require(mode in ("preflight","train") and isinstance(single_run, tuple) and len(single_run)==2
                 and single_run[0] in CONDITIONS and type(single_run[1]) is int
                 and single_run[1] in SEEDS, "Invalid single-run selection")
         require(all(x is not None for x in (source_archive, provenance_manifest, trusted_manifest_digest, source_commit)),
@@ -186,6 +202,9 @@ def execute(root, output, *, mode='preflight', archive=None, source_commit=None,
         require(not output.is_relative_to(root), 'Provenance output must be outside source tree')
         provenance = verify_run_source(root, source_archive=source_archive, provenance_manifest=provenance_manifest,
                                        trusted_manifest_digest=trusted_manifest_digest, source_commit=source_commit)
+    if permit_path is not None:
+        permit=schedule.verify_permit(permit_path,trusted_permit_digest,provenance,*single_run,mode)
+        require(output.name==permit['run_id'], 'Output must use reserved run ID')
     if mode == 'provenance':
         output.mkdir(parents=True, exist_ok=False)
         save_json(output/'source_provenance.json', provenance)
@@ -195,9 +214,9 @@ def execute(root, output, *, mode='preflight', archive=None, source_commit=None,
     cfg,common=check_config(root)
     env=environment()
     if mode=='train':
+        check_formal_environment(env)
         require(source_commit and len(source_commit)==40 and all(c in '0123456789abcdef' for c in source_commit),'Committed source SHA required')
         require(archive is not None,'Verified official archive required')
-        require(env['gpu']=='Tesla T4' and env['cuda']=='13.0' and all(env['packages'][p]==v for p,v in {'torch':'2.14.1+cu130','torchvision':'0.29.1+cu130','numpy':'2.4.6'}.items()),'GPU/core package mismatch; agree deviations before training')
     output.mkdir(parents=True,exist_ok=False)
     run_id=output.name
     device=torch.device('cuda' if mode=='train' else 'cpu')
@@ -207,6 +226,8 @@ def execute(root, output, *, mode='preflight', archive=None, source_commit=None,
     configuration = dict(mode=mode,e3=cfg,common=common,source_commit=source_commit,source_hashes=sources)
     if single_run is not None:
         configuration["single_run"] = list(single_run)
+    if permit_path is not None:
+        configuration['permit_sha256']=trusted_permit_digest
     if provenance is not None:
         configuration['source_provenance_sha256'] = digest_json(provenance)
         save_json(output/'source_provenance.json', provenance)
@@ -224,6 +245,7 @@ def execute(root, output, *, mode='preflight', archive=None, source_commit=None,
                 data=prepare_cifar10(data_root,root/'configs/splits/cifar10_split.json',download=False,augmentation=build_augmentation(condition))
                 require(data.split.split_id==SPLIT_ID and np.allclose(data.mean,MEAN,rtol=0,atol=1e-9) and np.allclose(data.std,STD,rtol=0,atol=1e-9),'Preprocessing mismatch')
                 views=(data.train,data.validation,data.clean_train)
+                require(tuple(map(len,views))==(45000,5000,45000), 'Formal split sizes mismatch')
                 prep=dict(mean=data.mean,std=data.std,split_id=data.split.split_id)
             else:
                 views=synthetic_views(condition)
@@ -233,6 +255,8 @@ def execute(root, output, *, mode='preflight', archive=None, source_commit=None,
                 active=dict(condition=condition,seed=seed)
                 save_json(output/'progress.json',dict(completed_runs=entries,active_run=active))
                 metadata=dict(mode=mode,condition=condition,seed=seed,run_id=run_id,source_commit=source_commit,preprocessing=prep)
+                if permit_path is not None:
+                    metadata['permit_sha256']=trusted_permit_digest
                 if provenance is not None:
                     metadata['source_provenance'] = provenance
                 # JSON-compatible metadata keeps strict restore comparisons stable.
@@ -253,10 +277,14 @@ def execute(root, output, *, mode='preflight', archive=None, source_commit=None,
         write_csv(output/'epoch_metrics.csv',all_rows)
         write_csv(output/'selected_metrics.csv',selected)
         selection=dict(run_id=run_id,mode=mode,entries=entries)
+        if permit_path is not None:
+            selection['permit_sha256']=trusted_permit_digest
         if provenance is not None:
             selection['source_provenance_sha256'] = digest_json(provenance)
         save_json(output/'selection_manifest.json',selection)
         summary = dict(run_id=run_id,mode=mode,completed=True,run_count=len(selected),epoch_rows=len(all_rows),selection_sha256=digest_json(selection),official_test_access=False)
+        if permit_path is not None:
+            summary['permit_sha256']=trusted_permit_digest
         if provenance is not None:
             summary['source_provenance_sha256'] = digest_json(provenance)
         save_json(output/'run_summary.json',summary)
