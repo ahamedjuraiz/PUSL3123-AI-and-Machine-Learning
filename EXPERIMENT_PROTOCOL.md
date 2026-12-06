@@ -49,3 +49,6 @@ Evaluate with model.eval() and no gradients; weight loss and accuracy by sample 
 - E3: configs/exercise3.yaml. Existing E2 reference; two independent new conditions, six seed runs.
 - E4: configs/exercise4_width.yaml and configs/exercise4_depth.yaml. All six labels separately trained, 18 seed runs. No held-out E4 evaluation.
 - Record paired seed differences, sample SD, training duration and E4 MACs under the convention in docs/E3_E4_CONFIGURATION_FREEZE.md. Do not infer statistical significance from three seeds. All previous baseline settings unchanged.
+
+## 2026-12-06 amendment — prospective release
+The group approval reported by Juraiz authorises remaining original E1/E2 checkpoint-only test evaluation upon integration of the decision and release record, subject to original checkpoint checks. See `docs/HELD_OUT_GROUP_DECISION_2026-12-06.md` and `configs/heldout_group_release_2026-12-06.json`. This dated amendment supersedes prior NOT RELEASED statements for E1/E2 only after integration; no retroactive authorisation or repeat E3 test evaluation, no E4 test evaluation, no tuning or reselection. E3 final reporting acceptance remains conditional on verification.
