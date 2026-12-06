@@ -30,3 +30,5 @@ The ledger prevents duplicate reservations and premature next permits within the
 
 ## Operational verification — 2026-12-06 UTC
 Candidate `96b1954` recorded 69 passing Colab tests (42.87 s) and successful synthetic seed 42 export/recovery. Windows screenshots show duplicate and premature reservation rejection, matching ZIP/receipt digests, acknowledgement and subsequent seed 123 reservation. Independent byte review matched the acknowledgement and next permit hashes, predecessor binding, original permit identity and 13/13 run file hashes. Original permit bytes reconstructed from previously supplied fields and accepted only after exact SHA-256 match. Both non-empty notebook cells match the candidate; Colab added one empty cell. Compact evidence retains permit, acknowledgement, subsequent permit, receipt and summary; run ZIP remains outside Git. No second synthetic execution or formal training performed. Final committed audit and B5.4 readiness pending.
+
+B5.3 final commit `e588db2`; member contribution confirmed. B5.4 readiness remains separate.

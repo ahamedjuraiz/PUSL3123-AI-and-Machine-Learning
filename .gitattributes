@@ -64,3 +64,8 @@ validation/evidence/E3_B5_3_LOCAL/** -text
 
 # B5.3 operational verification evidence
 validation/evidence/E3_B5_3/** -text
+
+# B5.4 readiness and formal execution entry points
+validation/Exercise_3_B5_4_GPU_Readiness.ipynb -text
+validation/Exercise_3_Formal_Training_Run.ipynb -text
+validation/evidence/E3_B5_4/** -text

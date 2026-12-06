@@ -178,3 +178,6 @@ Task branch `fix-shamha-reproducibility-audit`: shared release guard strengthene
 ### E3 B5.3 operational verification — 2026-12-06 UTC
 - Candidate `96b1954`: recorded Colab regression 69 passed in 42.87 s; permit-bound synthetic dropout seed 42 export and recovery passed. Windows duplicate and premature reservation attempts rejected; download digests matched; acknowledgement and next seed 123 permit issued. Independent review matched archive/receipt/permit/acknowledgement digests and predecessor chain; 13/13 run file checksums. Second permit is reservation-only, not executed.
 - Final evidence integration and committed integrity review pending. ML-007C remains In progress; B5.4 GPU dependency reconciliation and formal release remain outstanding. No formal training or official test access.
+
+### E3 B5.4 readiness preparation
+- B5.3 final commit e588db2; member confirmation received. B5.4 readiness and formal execution notebooks prepared; GPU execution and reviewed release pending. ML-007C In progress. Official test evaluation remains locked.

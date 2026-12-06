@@ -103,3 +103,6 @@ No formal E3 CIFAR-10 training, held-out evaluation, assessed findings, report i
 
 ### E3 B5.3 verification — 2026-12-06 UTC
 - Amandi (integration / validation): integrated and committed the candidate, checked Git attributes and inventory, exported provenance and checked Windows digests, issued the synthetic permit, verified duplicate and premature reservation rejection, executed Colab regression and synthetic export/recovery, checked Windows download hashes, acknowledged seed 42 and verified next seed 123 reservation. Evidence: candidate `96b1954`, `validation/Exercise_3_B5_3_Safeguards_Check.ipynb`, `validation/evidence/E3_B5_3/`. Entry requires member confirmation. No formal training, official evaluation, assessed writing or peer review claimed.
+
+### E3 B5.4 preparation
+- Amandi confirmed her B5.3 contribution entry accurately reflects her actual work. B5.4 execution and verification contributions remain pending.
