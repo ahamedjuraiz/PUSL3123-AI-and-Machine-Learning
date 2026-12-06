@@ -66,3 +66,7 @@ No formal E3 CIFAR-10 training, held-out evaluation, assessed findings, report i
 ### E3 B4.1 verification — 2026-12-06 UTC
 - Amandi confirmed her B3B contribution entry accurately reflects her actual work.
 - Amandi (validation / reproducibility): checked feature branch and committed archive digest, executed B4.1 GPU environment notebook in Colab, recorded package inventory and dependency issue, and exported synthetic CUDA compatibility evidence. Evidence: `validation/Exercise_3_B4_1_GPU_Environment_Check.ipynb`, `validation/evidence/E3_B4_1/`. New entry requires member confirmation. No formal training, official evaluation, peer review or assessed writing claimed.
+
+### E3 B4.2 verification — 2026-12-06 UTC
+- Amandi confirmed her B4.1 contribution entry accurately reflects her actual work.
+- Amandi (validation / reproducibility): verified feature branch and committed source archive digest, executed the B4.2 Colab training-only dataset preparation notebook and exported dataset inventory and verification evidence. Evidence: `validation/Exercise_3_B4_2_Data_Preparation_Check.ipynb`, `validation/evidence/E3_B4_2/`. New entry requires member confirmation. No formal training, official evaluation, peer review or assessed report writing claimed.

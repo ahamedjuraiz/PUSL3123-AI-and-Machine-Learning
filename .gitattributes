@@ -24,3 +24,7 @@ validation/Exercise_3_B3B_Provenance_Check.ipynb -text
 # B4.1 GPU environment evidence
 validation/evidence/E3_B4_1/** -text
 validation/Exercise_3_B4_1_GPU_Environment_Check.ipynb -text
+
+# B4.2 training-only dataset verification evidence
+validation/evidence/E3_B4_2/** -text
+validation/Exercise_3_B4_2_Data_Preparation_Check.ipynb -text

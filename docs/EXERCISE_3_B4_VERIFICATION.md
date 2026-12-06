@@ -10,3 +10,13 @@ Both CNN architectures passed exact repeated synthetic logits, loss and gradient
 Dependency issue: `ipython 7.34.0 requires jedi, which is not installed.` pip check returned 1. Reviewed as non-blocking for B4.1 because required imports and CUDA probes passed; no package changes requested. Recheck dependencies and runtime before formal training, and retain the failed check. The recorded E2 environment is not an installation lock.
 
 Evidence: `validation/Exercise_3_B4_1_GPU_Environment_Check.ipynb`, `validation/evidence/E3_B4_1/`. Integration and post-commit verification pending. B4.2–B4.5, final runner provenance integration and B5 readiness remain open. Official test evaluation remains locked.
+
+## B4.1 closure
+Commit `ebf1694`; prior review recorded 89/89 cumulative committed evidence hashes. Amandi confirmed contribution.
+
+## B4.2 training-only dataset preparation
+Source commit `ebf169440d05fe0e61db3b9231c742f4cf2bcb7d`; source archive SHA-256 `9540c6505fffbc9d4eaa5a5da97993051157c7807b9450f3616cc0aac9d11327`. Saved Colab completion 2026-12-06 02:43:50 UTC. Four non-empty code cells match the prepared version, executed counters 1–4 with no recorded errors; one additional empty cell. Seven required checks passed. Evidence ZIP SHA-256 `6b7df73797f460f9777b356b4fa6a9cec37346eb54dee9e8a094c4419c1fa817`; independently verified 6/6 evidence hashes and 264/264 source hashes against committed archive.
+
+Recorded official CIFAR-10 archive size 170,498,071 bytes and SHA-256 `6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce` matched frozen configuration. Existing extraction helper and torchvision training-only loader used; inventory contains five training batches and batches.meta only. Recorded 50,000 images, shape (50000, 32, 32, 3), uint8, 5,000 per class; sample tensor (3, 32, 32), finite and within [0,1] check passed. No formal training, test extraction or deserialisation recorded. The archive itself contains the held-out batch; it was not extracted by the preparation workflow.
+
+CPU environment: Python 3.13.18, torch 2.14.1+cpu, torchvision 0.29.1+cpu, NumPy 2.4.6, PyYAML 6.0.4, Pillow 11.3.0. Review verified saved evidence and code, not an independent download or dataset execution. Detailed split and preprocessing verification remains pending; split_preprocessing_verified is false. Temporary runtime storage is not durable. Integration and committed-byte audit pending.
