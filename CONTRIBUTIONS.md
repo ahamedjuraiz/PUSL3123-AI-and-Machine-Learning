@@ -58,3 +58,7 @@ No formal E3 CIFAR-10 training, held-out evaluation, assessed findings, report i
 ### E3 B3A verification — 2026-12-05 UTC
 - Amandi confirmed the B1/B2 contribution entries accurately reflect her actual work.
 - Amandi (integration / validation): applied the provenance helper/test update, checked protected files and historical snapshot hash, executed the B3 Colab notebook and exported deterministic verification evidence. Recorded 63 passing tests, 12 synthetic fits and six passing repeat pairs. Evidence: `validation/Exercise_3_B3_Determinism_Check.ipynb`, `validation/evidence/E3_B3/` (commit pending). New entry requires member confirmation. No formal training, official test evaluation, peer review or assessed report writing claimed.
+
+### E3 B3B verification — 2026-12-06 UTC
+- Amandi confirmed the B3A contribution entry accurately reflects her actual work.
+- Amandi (validation / reproducibility): executed local provenance export, preserved failed attempt, checked Git configuration and retried with temporary line-ending settings; executed independent Colab provenance notebook and exported verification evidence. Evidence: `validation/Exercise_3_B3B_Provenance_Check.ipynb`, `validation/evidence/E3_B3B/`. Recorded 248 verified files and six rejection checks. New entry requires member confirmation. No formal training, official evaluation, peer review or assessed writing claimed.

@@ -16,3 +16,7 @@ src/e3_provenance.py -text
 tests/test_e3_provenance.py -text
 validation/Exercise_3_B3_Determinism_Check.ipynb -text
 validation/evidence/E3_B3/** -text
+
+# B3B committed-source verification evidence
+validation/evidence/E3_B3B/** -text
+validation/Exercise_3_B3B_Provenance_Check.ipynb -text
