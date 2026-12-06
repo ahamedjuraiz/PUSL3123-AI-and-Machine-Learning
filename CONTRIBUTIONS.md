@@ -86,3 +86,6 @@ No formal E3 CIFAR-10 training, held-out evaluation, assessed findings, report i
 ### E3 B5.1 preparation — 2026-12-06 UTC
 - Amandi confirmed her B4.5 contribution entry accurately reflects her actual work.
 - B5.1 contribution entry pending actual member execution and confirmation; no new implementation, training, evaluation or peer-review contribution attributed here.
+
+### E3 B5.1 verification — 2026-12-06 UTC
+- Amandi (integration / validation): integrated the candidate package on her feature branch, checked file inventory and Git attributes, committed and pushed the candidate, executed the Windows provenance exporter and checksum commands, reported the Colab upload filename mismatch, and executed the successful Colab audit and exported its evidence. Evidence: commit `688b52d`, `validation/Exercise_3_B5_1_Provenance_Audit.ipynb`, `validation/evidence/E3_B5_1/`. Entry requires member confirmation. No formal training, official evaluation, assessed writing or peer review claimed.
