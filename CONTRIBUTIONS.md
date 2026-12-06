@@ -106,3 +106,6 @@ No formal E3 CIFAR-10 training, held-out evaluation, assessed findings, report i
 
 ### E3 B5.4 preparation
 - Amandi confirmed her B5.3 contribution entry accurately reflects her actual work. B5.4 execution and verification contributions remain pending.
+
+### E3 B5.4 readiness verification — 2026-12-06 UTC
+- Amandi integrated and committed the readiness candidate, exported provenance, checked Windows digests, executed the three-cell T4 readiness notebook, saved the executed notebook and verified the downloaded evidence checksum. Entry requires member confirmation. No formal training, official evaluation or peer review claimed.

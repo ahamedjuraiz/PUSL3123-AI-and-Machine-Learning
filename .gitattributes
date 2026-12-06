@@ -69,3 +69,6 @@ validation/evidence/E3_B5_3/** -text
 validation/Exercise_3_B5_4_GPU_Readiness.ipynb -text
 validation/Exercise_3_Formal_Training_Run.ipynb -text
 validation/evidence/E3_B5_4/** -text
+
+# B5.4 release candidate regression evidence
+validation/evidence/E3_B5_4_RELEASE_LOCAL/** -text

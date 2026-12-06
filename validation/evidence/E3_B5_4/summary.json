@@ -1,0 +1,45 @@
+{
+  "completed": true,
+  "source_identity": {
+    "commit": "976f9e7f64019318e1808765db4c9801276eac9d",
+    "tree": "356cdc89537bae7d1cc9324c494c59424f50b770",
+    "archive_sha256": "b3b5a16799552befc5c5320f8a8730ad87eee8bedf0b87b794647cdfbc5835af",
+    "manifest_sha256": "fa813402c868ac577edcaeafb36afa460494056b66c66838c0ad55e4952e1d44",
+    "files_verified": 353,
+    "frozen_files_verified": 14,
+    "formal_training_authorised": false
+  },
+  "environment": {
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "PyYAML": "6.0.4",
+      "pytest": "8.4.2",
+      "matplotlib": "3.10.0"
+    },
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "pip_check_returncode": 0,
+    "pip_check_output": "No broken requirements found.\n",
+    "cublas_workspace_config": ":4096:8"
+  },
+  "kernel_checks": [
+    {
+      "model": "BaselineCNN",
+      "loss": 2.302640199661255,
+      "exact_repeat": true,
+      "parameters": 60362
+    },
+    {
+      "model": "DropoutCNN",
+      "loss": 2.3441660404205322,
+      "exact_repeat": true,
+      "parameters": 60362
+    }
+  ],
+  "formal_release": false,
+  "formal_training": false,
+  "official_test_access": false
+}

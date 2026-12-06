@@ -164,6 +164,7 @@ def verify_run_source(root, *, source_archive, provenance_manifest, trusted_mani
             'Independent provenance inputs required')
     record = verify_archive(source_archive, provenance_manifest, trusted_manifest_digest, source_commit)
     verify_extracted(root, record)
+    from src import e3_schedule as schedule
     for name, module in list(sys.modules.items()):
         if name == 'src' or name.startswith('src.'):
             origin = getattr(module, '__file__', None)
@@ -175,7 +176,7 @@ def verify_run_source(root, *, source_archive, provenance_manifest, trusted_mani
     check_config(root)
     return dict(commit=record['commit'], tree=record['tree'], archive_sha256=record['archive_sha256'],
                 manifest_sha256=trusted_manifest_digest, files_verified=len(record['files']),
-                frozen_files_verified=len(FROZEN_SOURCE_HASHES), formal_training_authorised=False)
+                frozen_files_verified=len(FROZEN_SOURCE_HASHES), formal_training_authorised=schedule.FORMAL_RELEASED)
 
 
 def execute(root, output, *, mode='preflight', archive=None, source_commit=None,

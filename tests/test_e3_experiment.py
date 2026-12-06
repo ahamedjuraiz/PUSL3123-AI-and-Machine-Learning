@@ -11,7 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.mark.parametrize('mode', ['train', 'evaluate'])
-def test_execution_locked(tmp_path, mode):
+def test_execution_locked(tmp_path, mode, monkeypatch):
+    from src import e3_schedule as schedule
+    monkeypatch.setattr(schedule,'FORMAL_RELEASED',False)
     output = tmp_path / 'run'
     with pytest.raises(ValueError, match='locked'):
         e3.execute(ROOT, output, mode=mode, source_commit='a'*40)

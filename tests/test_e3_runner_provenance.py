@@ -61,14 +61,15 @@ assert json.loads((pre/'sha256_manifest.json').read_text())==e3.manifest(pre)
 def forbidden(*a,**k): raise AssertionError('Training/data access in provenance audit')
 e3.run_one=forbidden; e3.extract_training=forbidden
 out=e3.execute(root,base/'valid',mode='provenance',**args)
-assert json.loads((out/'source_provenance.json').read_text())['formal_training_authorised'] is False
+from src import e3_schedule as schedule
+assert json.loads((out/'source_provenance.json').read_text())['formal_training_authorised'] is schedule.FORMAL_RELEASED
 assert json.loads((out/'sha256_manifest.json').read_text())==e3.manifest(out)
 reject('wrong-digest',{'trusted_manifest_digest':'0'*64})
 reject('wrong-commit',{'source_commit':'0'*40})
 reject('missing-manifest',{'provenance_manifest':None})
 reject('missing-archive',{'source_archive':None})
 reject('inside',output=root/'inside')
-reject('train-locked',mode='train'); reject('evaluate-locked',mode='evaluate')
+reject('train-without-permit',mode='train'); reject('evaluate-locked',mode='evaluate')
 p=root/'configs/exercise3.yaml'; original=p.read_bytes()
 p.write_bytes(original+b'\\n# changed\\n'); reject('modified'); p.write_bytes(original)
 p.unlink(); reject('missing'); p.write_bytes(original)

@@ -13,7 +13,7 @@ import zipfile
 from contextlib import contextmanager
 from pathlib import Path
 
-FORMAL_RELEASED = False  # Only a reviewed B5.4 source change may enable this.
+FORMAL_RELEASED = True  # B5.4 readiness candidate 976f9e7 passed; formal training only.
 KEYS = [(c, s) for c in ('E3-DROPOUT', 'E3-AUG') for s in (42, 123, 2026)]
 
 
@@ -45,6 +45,7 @@ def hex_digest(value, length=64):
 def verify_permit(path, trusted, identity, condition, seed, mode):
     require(mode in ('train', 'preflight'), 'Invalid permit mode')
     require(mode != 'train' or FORMAL_RELEASED, 'Formal training locked pending B5.4')
+    require(mode!='train' or identity.get('formal_training_authorised') is True, 'Source release identity mismatch')
     require(hex_digest(trusted) and sha(path)==trusted, 'Untrusted permit')
     p=read(path)
     require(p['schema']==1 and p['mode']==mode and p['source_commit']==identity['commit'] and p['manifest_sha256']==identity['manifest_sha256'], 'Permit source or mode mismatch')
@@ -69,6 +70,7 @@ def check_transfer(archive, receipt, trusted, permit, permit_digest):
     r=read(receipt); c,s=permit['key']; mode=permit['mode']; rel=f'{c}/{s}/'
     require(r['schema']==1 and r['mode']==mode and [r['condition'],r['seed']]==[c,s] and r['formal_training']==(mode=='train') and r['official_test_access'] is False, 'Wrong receipt run')
     require(r['identity']['commit']==permit['source_commit'] and r['identity']['manifest_sha256']==permit['manifest_sha256'] and r.get('permit_sha256')==permit_digest, 'Wrong receipt provenance or permit')
+    require(type(r['identity']['formal_training_authorised']) is bool and (mode!='train' or r['identity']['formal_training_authorised'] is True), 'Source release identity mismatch')
     expected={'configuration.json','environment.json','source_provenance.json','progress.json','epoch_metrics.csv','selected_metrics.csv','selection_manifest.json','run_summary.json','sha256_manifest.json'} | {rel+n for n in ('selected.pt','history.json','selected_metrics.json','epoch_rows.json')}
     require(set(r['files'])==expected and sha(archive)==r['archive_sha256'], 'Archive checksum or inventory mismatch')
     with zipfile.ZipFile(archive) as z:

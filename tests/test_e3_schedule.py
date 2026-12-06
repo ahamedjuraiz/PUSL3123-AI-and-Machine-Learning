@@ -14,7 +14,8 @@ from src.e3_provenance import export_committed
 ROOT=Path(__file__).resolve().parents[1]
 
 
-def test_release_lock(tmp_path):
+def test_release_lock(tmp_path, monkeypatch):
+    monkeypatch.setattr(schedule,'FORMAL_RELEASED',False)
     with pytest.raises(ValueError,match='locked'):
         schedule.issue(tmp_path/'formal','train','a'*40,'b'*64,'E3-DROPOUT',42)
     with pytest.raises(ValueError,match='locked'):
@@ -86,10 +87,12 @@ def test_formal_wiring_mocked(tmp_path, monkeypatch):
     from src.training import TrainingRun, EpochRecord, save_checkpoint
     from src.evaluation import ClassificationMetrics
     from src.utils import save_json
-    identity=dict(commit='a'*40,manifest_sha256='b'*64,formal_training_authorised=False)
+    identity=dict(commit='a'*40,manifest_sha256='b'*64,formal_training_authorised=True)
     monkeypatch.setattr(schedule,'FORMAL_RELEASED',True)  # test fixture only
     p,h=schedule.issue(tmp_path/'ledger','train',identity['commit'],identity['manifest_sha256'],'E3-DROPOUT',42)
     permit=schedule.read(p); out=tmp_path/permit['run_id']
+    with pytest.raises(ValueError,match='Source release identity mismatch'):
+        schedule.verify_permit(p,h,{**identity,'formal_training_authorised':False},'E3-DROPOUT',42,'train')
     args=dict(source_archive=tmp_path/'source.zip',provenance_manifest=tmp_path/'source.json',trusted_manifest_digest=identity['manifest_sha256'],source_commit=identity['commit'])
     monkeypatch.setattr(e3,'verify_run_source',lambda *a,**k: identity)
     monkeypatch.setattr(e3,'environment',lambda: {'mock':True})

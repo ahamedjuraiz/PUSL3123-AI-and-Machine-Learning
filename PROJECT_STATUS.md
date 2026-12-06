@@ -181,3 +181,8 @@ Task branch `fix-shamha-reproducibility-audit`: shared release guard strengthene
 
 ### E3 B5.4 readiness preparation
 - B5.3 final commit e588db2; member confirmation received. B5.4 readiness and formal execution notebooks prepared; GPU execution and reviewed release pending. ML-007C In progress. Official test evaluation remains locked.
+
+### E3 B5.4 readiness verification and release candidate
+- Candidate `976f9e7`: T4 readiness notebook completed; Jedi 0.19.2 resolved the sole dependency conflict; 5/5 evidence hashes matched; deterministic synthetic optimiser checks passed. Release candidate enables formal training only, corrects release provenance and repeats the narrow dependency repair in new runtimes. Commit and final source review pending. ML-007C remains In progress; no formal results or official test access.
+
+- Release candidate CPU regression suite: 69 passed in 18.40s. Evidence: `validation/evidence/E3_B5_4_RELEASE_LOCAL/`. Actual formal GPU training remains unexecuted; final committed provenance review required.

@@ -35,7 +35,7 @@ def validate(root, expected_identity, condition, seed, *, mode="preflight", perm
     require(set(observed)==names, 'Incomplete or unexpected run inventory')
     require(read(root/'sha256_manifest.json')=={k:v for k,v in observed.items() if k!='sha256_manifest.json'}, 'Run manifest mismatch')
     identity = read(root/'source_provenance.json')
-    require(identity==expected_identity and identity['formal_training_authorised'] is False, 'Source identity mismatch')
+    require(identity==expected_identity and type(identity['formal_training_authorised']) is bool and (mode!='train' or identity['formal_training_authorised'] is True), 'Source identity mismatch')
     binding = digest_json(identity)
     cfg, sel, summary, progress = [read(root/n) for n in ('configuration.json','selection_manifest.json','run_summary.json','progress.json')]
     require(all(x['source_provenance_sha256']==binding for x in (cfg,sel,summary)), 'Provenance binding mismatch')
