@@ -52,3 +52,5 @@ Evaluate with model.eval() and no gradients; weight loss and accuracy by sample 
 
 ## 2026-12-06 amendment — prospective release
 The group approval reported by Juraiz authorises remaining original E1/E2 checkpoint-only test evaluation upon integration of the decision and release record, subject to original checkpoint checks. See `docs/HELD_OUT_GROUP_DECISION_2026-12-06.md` and `configs/heldout_group_release_2026-12-06.json`. This dated amendment supersedes prior NOT RELEASED statements for E1/E2 only after integration; no retroactive authorisation or repeat E3 test evaluation, no E4 test evaluation, no tuning or reselection. E3 final reporting acceptance remains conditional on verification.
+
+- 2026-12-06 E1 official inference completed using corrected merged release and matched T4 environment. Verification: `results/test/E1_MLP/20261203T191855404613Z/VERIFICATION.md`. Original frozen protocol and development artefacts unchanged. No repetition or test-driven model choices permitted.
