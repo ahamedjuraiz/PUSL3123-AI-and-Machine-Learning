@@ -69,3 +69,6 @@ E1/E2/E4 original formal numerical checks (292 across 24 runs and 240 epochs) pa
 
 ### 2026-12-06 — held-out results dependencies
 Group approval for remaining original E1/E2 test evaluations reported by Juraiz; integration and execution pending. E3 formal six-run training completed according to PR #36 verification; E3 test export preserved but original release check failed, and final acceptance awaits full-precision restoration evidence and no-test-driven-change confirmation. Shamha supplies verified original E2 per-seed/aggregate test accuracy and clean train–test gaps to Amandi; Juraiz supplies E1. No hypothetical or substituted test results.
+
+### 2026-12-06 — verified E1 held-out findings
+E1 test accuracy 52.47 ± 0.31%, clean training accuracy 73.46 ± 3.84%, paired train–test gap 21.00 ± 4.10 pp, test loss 1.518 ± 0.074 (mean ± sample SD, n=3). Verified full-precision CSVs in `results/test/E1_MLP/20261203T191855404613Z/`. Replace E1 pending test fields and paragraph in report; validation remains distinct. E2/E3 and final report integration and approval remain open. No further E1 evaluation required.
