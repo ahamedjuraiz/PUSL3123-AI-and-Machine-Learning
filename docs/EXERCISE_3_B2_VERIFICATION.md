@@ -19,3 +19,6 @@ All eight comparisons passed; maximum absolute loss and accuracy differences wer
 - `validation/evidence/E3_B2/` — restoration_metrics.csv, summary.json, environment.json, sha256_manifest.json.
 - No retraining or official test access recorded. Synthetic metrics are not formal CIFAR-10 results; do not add to experiment register.
 - B2 execution passed; commit and post-commit integrity pending. B3 deterministic repeat and source provenance, B4 matched GPU and actual training-only preprocessing, B5 readiness approval remain outstanding. Formal training and held-out evaluation stay locked.
+
+## Subsequent committed integrity check
+B2 commit `37896823ff2432ecc9879fa0629e4c94ffc952d7` confirmed by Git screenshot and committed archive review. All 36 cumulative evidence manifest entries matched exactly in the prior audit. B1/B2 contribution entries subsequently confirmed by Amandi. This closes B2, not formal readiness.

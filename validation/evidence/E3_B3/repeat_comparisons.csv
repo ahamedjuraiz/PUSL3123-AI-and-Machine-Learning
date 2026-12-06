@@ -1,0 +1,7 @@
+condition,seed,selected_epoch,history_equal,metrics_equal,model_equal,optimizer_equal,metadata_equal,checkpoint_epoch_equal,checkpoint_validation_equal,passed
+E3-DROPOUT,42,1,True,True,True,True,True,True,True,True
+E3-DROPOUT,123,1,True,True,True,True,True,True,True,True
+E3-DROPOUT,2026,1,True,True,True,True,True,True,True,True
+E3-AUG,42,1,True,True,True,True,True,True,True,True
+E3-AUG,123,1,True,True,True,True,True,True,True,True
+E3-AUG,2026,1,True,True,True,True,True,True,True,True

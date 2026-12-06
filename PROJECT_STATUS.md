@@ -114,3 +114,8 @@ Task branch `fix-shamha-reproducibility-audit`: shared release guard strengthene
 - ML-007C remains In progress. B1 committed as `1074caf`: 55/55 regression tests passed, two synthetic fits completed, 15/15 B1 evidence hashes and 33/33 current source hashes verified from the committed archive.
 - B2 saved Colab execution and evidence reviewed: four historical synthetic checkpoints, eight evaluation views, exact saved loss and accuracy matches; 3/3 exported evidence hashes verified. B2 commit and committed evidence check pending. See `docs/EXERCISE_3_B2_VERIFICATION.md`.
 - Next: B3 deterministic repeats and source provenance, B4 GPU and real training-only preprocessing, B5 readiness decision. Formal training and official test evaluation remain locked; no new formal results. Report access blocker remains open unless group resolves it.
+
+### E3 B2/B3A verification — 2026-12-05 UTC
+- B2 committed as `3789682`; 36/36 cumulative evidence checksums verified in committed snapshot (prior audit). Member confirmed B1/B2 contribution entries.
+- ML-007C remains In progress. B3A Colab execution reviewed: 63/63 tests, 12 synthetic fits, 24 epoch rows, six exact repeat comparisons, 42/42 evidence hashes, 35/35 source hashes and three overlay hashes verified. All six checkpoint pairs have identical file bytes. See `docs/EXERCISE_3_B3_VERIFICATION.md`.
+- B3A integration and post-commit verification pending; B3B real committed-source export and independent manifest pinning, formal runner integration, B4 GPU/data preparation and B5 readiness remain open. Formal training and held-out evaluation remain locked. No formal results added; report access blocker remains unless resolved by group.

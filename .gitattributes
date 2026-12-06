@@ -10,3 +10,9 @@ validation/evidence/E3_B1/** -text
 
 validation/evidence/E3_B2/** -text
 validation/Exercise_3_B2_Checkpoint_Verification.ipynb -text
+
+# B3 provenance and verification evidence
+src/e3_provenance.py -text
+tests/test_e3_provenance.py -text
+validation/Exercise_3_B3_Determinism_Check.ipynb -text
+validation/evidence/E3_B3/** -text

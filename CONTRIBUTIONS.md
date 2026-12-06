@@ -54,3 +54,7 @@ No formal E3 CIFAR-10 training, held-out evaluation, assessed findings, report i
 - Amandi (integration / validation): applied B1 runner update, executed Colab preflight, preserved regression and synthetic run evidence, committed and exported snapshot `1074caf`; 55 tests and two synthetic fits recorded.
 - Amandi (validation / reproducibility): executed independent B2 restoration notebook in Colab and exported evidence; four checkpoints and eight views reproduced exactly, without retraining. Evidence: `validation/Exercise_3_B2_Checkpoint_Verification.ipynb` and `validation/evidence/E3_B2/` (commit pending).
 - New contribution entries require member confirmation. No formal training, held-out evaluation, peer review or assessed report writing claimed.
+
+### E3 B3A verification — 2026-12-05 UTC
+- Amandi confirmed the B1/B2 contribution entries accurately reflect her actual work.
+- Amandi (integration / validation): applied the provenance helper/test update, checked protected files and historical snapshot hash, executed the B3 Colab notebook and exported deterministic verification evidence. Recorded 63 passing tests, 12 synthetic fits and six passing repeat pairs. Evidence: `validation/Exercise_3_B3_Determinism_Check.ipynb`, `validation/evidence/E3_B3/` (commit pending). New entry requires member confirmation. No formal training, official test evaluation, peer review or assessed report writing claimed.

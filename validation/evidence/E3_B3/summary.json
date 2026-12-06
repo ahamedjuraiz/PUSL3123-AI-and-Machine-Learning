@@ -1,0 +1,14 @@
+{
+  "mode": "synthetic_determinism_only",
+  "completed": true,
+  "pairs": 6,
+  "fits": 12,
+  "epoch_rows": 24,
+  "passed_pairs": 6,
+  "official_test_access": false,
+  "formal_training": false,
+  "base_commit": "37896823ff2432ecc9879fa0629e4c94ffc952d7",
+  "base_sha256": "94853cdbaaf147d3bb302ae582d7f0522b34a613c6c64f3e8853157d1a14dd09",
+  "utc": "2026-12-05T20:40:25.844139+00:00",
+  "threads": 1
+}
