@@ -159,3 +159,8 @@ Task branch `fix-shamha-reproducibility-audit`: shared release guard strengthene
 ### E3 B5.1 committed-source audit — 2026-12-06 UTC
 - Candidate commit `688b52d`; Windows export succeeded with matching exporter and CertUtil manifest digests. Independent review verified 315/315 source file hashes, 14 frozen identities (prior audit), and 127 cumulative evidence hashes (prior audit). Final Colab CPU execution recorded 64 tests passed in 32.33 s and provenance-only completion with 315 source files and 14 frozen files verified. Independent review verified 8/8 compact and 2/2 nested runner evidence hashes, original manifest bytes and all three non-empty notebook code cells. Final integration and committed-byte audit pending.
 - ML-007C remains In progress; B5.2 durable per-run export, B5.3 safeguard regression and B5.4 readiness/dependency review remain outstanding. No formal training or official test evaluation authorised.
+
+### E3 B5.1 closure / B5.2 durable export — 2026-12-06 UTC
+- B5.1 final commit `5a52ed8`; 135/135 cumulative E3 evidence hashes matched in current snapshot. Amandi confirmed her B5.1 contribution.
+- B5.2 candidate adds provenance-required single-run synthetic execution and receipt-bound export/recovery with strict inventory, completed-run, checkpoint and metrics checks. Local full regression: 65 passed. Windows transfer and fresh-runtime verification of the next committed candidate remain pending.
+- ML-007C remains In progress; B5.3 safeguard regression, B5.4 readiness/dependency review, formal single-run release and report access remain outstanding. Formal training and official test evaluation remain locked.

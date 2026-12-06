@@ -168,12 +168,19 @@ def verify_run_source(root, *, source_archive, provenance_manifest, trusted_mani
 
 
 def execute(root, output, *, mode='preflight', archive=None, source_commit=None,
-            source_archive=None, provenance_manifest=None, trusted_manifest_digest=None):
+            source_archive=None, provenance_manifest=None, trusted_manifest_digest=None,
+            single_run=None):
     root,output=Path(root).resolve(),Path(output).resolve()
     require(mode in ('preflight','train','provenance'),'Unsupported mode; held-out evaluation is locked in this revision')
     # B1 deliberately disables formal execution at the runner boundary.
     # A notebook Boolean or a syntactically valid SHA is not provenance.
     require(mode != 'train', 'Formal training locked pending Stage B acceptance and provenance verification')
+    if single_run is not None:
+        require(mode == "preflight" and isinstance(single_run, tuple) and len(single_run)==2
+                and single_run[0] in CONDITIONS and type(single_run[1]) is int
+                and single_run[1] in SEEDS, "Invalid single-run selection")
+        require(all(x is not None for x in (source_archive, provenance_manifest, trusted_manifest_digest, source_commit)),
+                "Single-run provenance required")
     provenance = None
     if mode in ('train','provenance') or any(x is not None for x in (source_archive, provenance_manifest, trusted_manifest_digest)):
         require(not output.is_relative_to(root), 'Provenance output must be outside source tree')
@@ -198,6 +205,8 @@ def execute(root, output, *, mode='preflight', archive=None, source_commit=None,
     source_paths += [root/'experiment_results.csv', root/'notebooks/Exercise_3_Regularisation.ipynb']
     sources={p.relative_to(root).as_posix():digest_file(p) for p in sorted(source_paths)}
     configuration = dict(mode=mode,e3=cfg,common=common,source_commit=source_commit,source_hashes=sources)
+    if single_run is not None:
+        configuration["single_run"] = list(single_run)
     if provenance is not None:
         configuration['source_provenance_sha256'] = digest_json(provenance)
         save_json(output/'source_provenance.json', provenance)
@@ -210,7 +219,7 @@ def execute(root, output, *, mode='preflight', archive=None, source_commit=None,
         if mode=='train':
             data_root=output.parent/(run_id+'_training_data')
             extract_training(Path(archive),data_root)
-        for condition in CONDITIONS:
+        for condition in ((single_run[0],) if single_run is not None else CONDITIONS):
             if mode=='train':
                 data=prepare_cifar10(data_root,root/'configs/splits/cifar10_split.json',download=False,augmentation=build_augmentation(condition))
                 require(data.split.split_id==SPLIT_ID and np.allclose(data.mean,MEAN,rtol=0,atol=1e-9) and np.allclose(data.std,STD,rtol=0,atol=1e-9),'Preprocessing mismatch')
@@ -219,7 +228,7 @@ def execute(root, output, *, mode='preflight', archive=None, source_commit=None,
             else:
                 views=synthetic_views(condition)
                 prep=dict(mean=(.5,)*3,std=(.25,)*3,split_id='synthetic-only')
-            for seed in (SEEDS if mode=='train' else (42,)):
+            for seed in ((single_run[1],) if single_run is not None else (SEEDS if mode=='train' else (42,))):
                 relative=Path(condition)/str(seed)
                 active=dict(condition=condition,seed=seed)
                 save_json(output/'progress.json',dict(completed_runs=entries,active_run=active))

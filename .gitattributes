@@ -47,3 +47,11 @@ tests/test_e3_runner_provenance.py -text
 validation/Exercise_3_B5_1_Provenance_Audit.ipynb -text
 validation/evidence/E3_B5_1_LOCAL/** -text
 validation/evidence/E3_B5_1/** -text
+
+# B5.2 per-run durable export verification
+src/e3_durable.py -text
+tests/test_e3_durable.py -text
+validation/Exercise_3_B5_2_Durable_Write_Check.ipynb -text
+validation/Exercise_3_B5_2_Durable_Recovery_Check.ipynb -text
+validation/evidence/E3_B5_2_LOCAL/** -text
+validation/evidence/E3_B5_2/** -text

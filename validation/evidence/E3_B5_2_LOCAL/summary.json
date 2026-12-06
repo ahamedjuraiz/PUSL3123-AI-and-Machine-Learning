@@ -1,0 +1,15 @@
+{
+  "base_commit": "5a52ed8d55c1736f250a3bcebbca87a5835cdcaa",
+  "base_archive_sha256": "48dff8c599bb027118719fa2d40f4867ecbc3845c2ef3f0b404d49aae736d926",
+  "tests_passed": 65,
+  "synthetic_git_fixture": true,
+  "formal_training": false,
+  "official_test_access": false,
+  "source_hashes": {
+    "src/e3_experiment.py": "a3718c738ce1ba0413656cbc8151772048026b7d8942dbd1f636224483e63e18",
+    "src/e3_durable.py": "0854cf3f797d5bf8edeab4710f54efecc1e47a12659fb6e554d262c7e4051118",
+    "tests/test_e3_durable.py": "78a2e88aac7e7bf56960eb0bb3b89f7a2199287d6cdf853e78a4c261254c2818",
+    "validation/Exercise_3_B5_2_Durable_Write_Check.ipynb": "8559f8cece56d019d09adfa5342474e2a8e1ff407a5c603a252d0f83b7215dc1",
+    "validation/Exercise_3_B5_2_Durable_Recovery_Check.ipynb": "b5570ab804c4d2a189f379bb427127193fef02b704581990ac17c6915bdfde6b"
+  }
+}
