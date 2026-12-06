@@ -1,0 +1,26 @@
+{
+  "status": "RELEASED",
+  "approved_by": [
+    "Juraiz",
+    "Shamha",
+    "Amandi"
+  ],
+  "decision_reference": "docs/HELD_OUT_GROUP_DECISION_2026-12-06.md",
+  "condition_config_reference": "docs/E3_E4_CONFIGURATION_FREEZE.md",
+  "all_condition_choices_frozen": true,
+  "regularisation_selections": {
+    "E3-DROPOUT": {
+      "run_id": "E3-combined-selection-ec827bb6ce16b6e01dc31d1c15ebd6130bb539d5",
+      "selection_sha256": "5782da754e8d9fc667c56b2c0fde47c918e72dba0d40bb0730d75e5bd8ca25ce"
+    },
+    "E3-AUG": {
+      "run_id": "E3-combined-selection-ec827bb6ce16b6e01dc31d1c15ebd6130bb539d5",
+      "selection_sha256": "5782da754e8d9fc667c56b2c0fde47c918e72dba0d40bb0730d75e5bd8ca25ce"
+    }
+  },
+  "approved_runs": {
+    "20261203T191855404613Z": "7f46804645b74de5970e4fb4254e6c705dbbafc09417f0dfd5fac31aa6cb9f82",
+    "20261203T192959262391Z": "639f4d398bc859c8609351d238e6338473a03b6d60ff8e38bb3ee3fa149e8af6",
+    "E3-combined-selection-ec827bb6ce16b6e01dc31d1c15ebd6130bb539d5": "5782da754e8d9fc667c56b2c0fde47c918e72dba0d40bb0730d75e5bd8ca25ce"
+  }
+}

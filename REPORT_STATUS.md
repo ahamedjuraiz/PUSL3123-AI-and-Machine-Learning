@@ -66,3 +66,6 @@ E2 original MLP/CNN comparison reproduced (250 cells checked); original results 
 
 ### Corrective audit — 2026-12-04
 E1/E2/E4 original formal numerical checks (292 across 24 runs and 240 epochs) passed. E2 draft 511 inclusive tokens against 550 provisional words (working placeholders included, separate notes excluded). E1 705/700, combined E4 596/600 by same provisional counting convention. Reduce duplicated shared settings and figures during integration; retain room for verified test interpretation and actual captions. No new findings or references claimed. E3 and released test data remain pending.
+
+### 2026-12-06 — held-out results dependencies
+Group approval for remaining original E1/E2 test evaluations reported by Juraiz; integration and execution pending. E3 formal six-run training completed according to PR #36 verification; E3 test export preserved but original release check failed, and final acceptance awaits full-precision restoration evidence and no-test-driven-change confirmation. Shamha supplies verified original E2 per-seed/aggregate test accuracy and clean train–test gaps to Amandi; Juraiz supplies E1. No hypothetical or substituted test results.
