@@ -1,5 +1,7 @@
 # PUSL3123 — pre-release submission candidate
 
+> **Integration update (6 December 2026):** PR #41 merged at `c1dfd1d4da61333d72d113668f15bc0a778c0d0a`; the original E2 official results are complete. This document preserves the historical pre-release candidate scope. Do not repeat E2 evaluation. The pre-release builder intentionally refuses the populated official-results registry on current main; a separate final builder and clean extracted-package audit are required. E1 official results and E3 acceptance remain pending verification.
+
 **NOT FOR SUBMISSION.** This staging package reproduces development results only. E3 integration and acceptance of its existing test results, the separate group release, official E1/E2 test evaluation, final report/ZIP validation and team approval remain open. This package neither authorises nor contains official test results. Do not rename it to a final submission without completing the gates below.
 
 ## Four coursework notebooks

@@ -1,5 +1,7 @@
 # Shamha — E3 integration and packaging handover, 6 December 2026
 
+> **Integration update (6 December 2026):** PR #41 merged at `c1dfd1d4da61333d72d113668f15bc0a778c0d0a`; the original E2 official results are complete. This document preserves the historical pre-release candidate scope. Do not repeat E2 evaluation. The pre-release builder intentionally refuses the populated official-results registry on current main; a separate final builder and clean extracted-package audit are required. E1 official results and E3 acceptance remain pending verification.
+
 Status: **Tested development candidate; NOT a final submission or E3 acceptance.** Review scope: `main` at `e5d5592946fdbeb5cb52a18051ae537234708a9b`; draft PR #36 at `a8a4e538376f29668eefc58db6c3d2880cb37eb2`. No official test images or original E3 test-export metrics accessed, no release issued and no model retraining. Original formal evidence and frozen files unchanged.
 
 ## Independent E3 integration/reproducibility
