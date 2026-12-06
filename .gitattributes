@@ -20,3 +20,7 @@ validation/evidence/E3_B3/** -text
 # B3B committed-source verification evidence
 validation/evidence/E3_B3B/** -text
 validation/Exercise_3_B3B_Provenance_Check.ipynb -text
+
+# B4.1 GPU environment evidence
+validation/evidence/E3_B4_1/** -text
+validation/Exercise_3_B4_1_GPU_Environment_Check.ipynb -text

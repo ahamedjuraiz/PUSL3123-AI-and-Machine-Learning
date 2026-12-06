@@ -1,0 +1,35 @@
+{
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "numpy": "2.4.6",
+    "PyYAML": "6.0.4",
+    "pytest": "8.4.2",
+    "matplotlib": "3.10.0",
+    "pandas": "2.2.3",
+    "Pillow": "11.3.0"
+  },
+  "cuda": "13.0",
+  "cudnn": 92801,
+  "cuda_available": true,
+  "gpu": "Tesla T4",
+  "settings": {
+    "deterministic_algorithms": true,
+    "warn_only": false,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": false,
+    "cublas_workspace_config": ":4096:8",
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": true
+  },
+  "pip_check_returncode": 1,
+  "pip_freeze_returncode": 0,
+  "nvidia_smi_returncode": 0,
+  "compute_capability": [
+    7,
+    5
+  ],
+  "gpu_memory_bytes": 15637086208
+}

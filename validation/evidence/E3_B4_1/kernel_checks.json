@@ -1,0 +1,14 @@
+[
+  {
+    "model": "BaselineCNN",
+    "parameters": 60362,
+    "synthetic_loss": 2.412503957748413,
+    "exact_repeat": true
+  },
+  {
+    "model": "DropoutCNN",
+    "parameters": 60362,
+    "synthetic_loss": 2.5347342491149902,
+    "exact_repeat": true
+  }
+]

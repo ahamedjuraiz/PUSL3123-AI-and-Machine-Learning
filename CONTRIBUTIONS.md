@@ -62,3 +62,7 @@ No formal E3 CIFAR-10 training, held-out evaluation, assessed findings, report i
 ### E3 B3B verification — 2026-12-06 UTC
 - Amandi confirmed the B3A contribution entry accurately reflects her actual work.
 - Amandi (validation / reproducibility): executed local provenance export, preserved failed attempt, checked Git configuration and retried with temporary line-ending settings; executed independent Colab provenance notebook and exported verification evidence. Evidence: `validation/Exercise_3_B3B_Provenance_Check.ipynb`, `validation/evidence/E3_B3B/`. Recorded 248 verified files and six rejection checks. New entry requires member confirmation. No formal training, official evaluation, peer review or assessed writing claimed.
+
+### E3 B4.1 verification — 2026-12-06 UTC
+- Amandi confirmed her B3B contribution entry accurately reflects her actual work.
+- Amandi (validation / reproducibility): checked feature branch and committed archive digest, executed B4.1 GPU environment notebook in Colab, recorded package inventory and dependency issue, and exported synthetic CUDA compatibility evidence. Evidence: `validation/Exercise_3_B4_1_GPU_Environment_Check.ipynb`, `validation/evidence/E3_B4_1/`. New entry requires member confirmation. No formal training, official evaluation, peer review or assessed writing claimed.

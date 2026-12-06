@@ -26,3 +26,6 @@ First local export failed with `Archive differs from committed blobs`; retry usi
 - Independent review recomputed 248/248 archive file hashes, archive digest and 4/4 evidence checksums; original manifest bytes match exactly. Evidence ZIP SHA-256: `cec416c3352edb9a6dd9ead10d3c1854ba9e50b8754dd175a492700ce5cb486c`. Evidence: `validation/Exercise_3_B3B_Provenance_Check.ipynb`, `validation/evidence/E3_B3B/`.
 
 This review verifies saved execution and bytes, not a fresh Colab rerun or direct access to GitHub. The provenance binds the historical B3A revision only; subsequent executable changes require fresh review and pinning. Group approval, formal runner integration, GPU/data preparation and readiness remain separate gates. No formal training or official test access recorded. B3B committed evidence verification pending.
+
+## B3B committed closure
+Commit `cab9fb1eab26588ae7c710a3391873a9132d1344` contains ten intended changes. All 82 cumulative E3 evidence checksums match in the committed archive (rechecked during B4.1). Member confirmed B3B contribution. The historical B3A provenance does not authenticate subsequent revisions; formal runner integration and fresh final-source verification remain required.
