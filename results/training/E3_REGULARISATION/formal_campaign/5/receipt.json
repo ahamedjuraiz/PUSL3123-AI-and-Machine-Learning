@@ -1,0 +1,34 @@
+{
+  "archive_sha256": "0af190d74d3850f25c16a7c1cff36a7bf39bafb338eddf975d09c23ce66e9744",
+  "condition": "E3-AUG",
+  "files": {
+    "E3-AUG/2026/epoch_rows.json": "7372aa25a1ccd78ae6a8e445fac70a3bea8386737c98dabe4cc195341481ff7e",
+    "E3-AUG/2026/history.json": "f795b7cf81e973f6e3c7b58f265fd599753d12cfaafe49c7b33f79ebf7e6a4e1",
+    "E3-AUG/2026/selected.pt": "313df64d9b966b617ca1122d62a07215525d19bd2c0183fffc8076197f1d770c",
+    "E3-AUG/2026/selected_metrics.json": "365b997b7cdcdee535c43dbed96196c6cb01a6771de7b735172ef360655851a6",
+    "configuration.json": "3557bfb0da392bf0332916e14ad18a3ba59318983758f86020b098daa7ebcebb",
+    "environment.json": "a36adcbf885a6cb472535ad04196cf91c16a56617a7be8ec40110820d8ee26b0",
+    "epoch_metrics.csv": "c8b1707fb7ba8c62f47b5464e5ff8200ec0b1cc4e001ab8e0e7997a80a09d156",
+    "progress.json": "a3cec0171c119d95a17b1b8937c22a74aa56379ed6fea73003ada99ae7c146c7",
+    "run_summary.json": "00228483c2db0ee724c18eb18638de931f85b8e332209f0641d5baaf48dd4c0b",
+    "selected_metrics.csv": "0001bb6b5b860a6d16df639db81414932891d48fe377a336346995bc9a08c6ca",
+    "selection_manifest.json": "eb0fcd1fb83ae567222f83998dc6cef5e514cfdc973cba747b9ce153d8e6c51a",
+    "sha256_manifest.json": "bb119ce181210ee8b91716ca0d527b27ed18109e9730fd16027152e3e2df2192",
+    "source_provenance.json": "49177ffc19c5e9decf1df45d6d8065811c7e4f45ba608c9c345cd4d8111f4c0d"
+  },
+  "formal_training": true,
+  "identity": {
+    "archive_sha256": "c6f52f308a0405a068081d30e4eef70036360b1c97035ec1efa9b29333831a1b",
+    "commit": "15100b17e610491a8c33b8bc1ede9293ef45a7fc",
+    "files_verified": 363,
+    "formal_training_authorised": true,
+    "frozen_files_verified": 14,
+    "manifest_sha256": "e993f1a57822e277ced8ea953e73d80e06e4e1059a8db1093894497a9925e32d",
+    "tree": "0ad98c595d1b2fed150a1848ec3adc1c74ab6b79"
+  },
+  "mode": "train",
+  "official_test_access": false,
+  "permit_sha256": "75cf2c77b5d3d9f5bc7efe615f4b07ccc1ab5ab3164a3b6ab8ef13ce556ce88d",
+  "schema": 1,
+  "seed": 2026
+}

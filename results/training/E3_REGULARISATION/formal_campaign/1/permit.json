@@ -1,0 +1,13 @@
+{
+  "index": 1,
+  "key": [
+    "E3-DROPOUT",
+    123
+  ],
+  "manifest_sha256": "e993f1a57822e277ced8ea953e73d80e06e4e1059a8db1093894497a9925e32d",
+  "mode": "train",
+  "previous_ack_sha256": "11ad40da89f3eff888639ebf45ccb270ff65fb24e2855eb48e87a5b1b866a5c3",
+  "run_id": "27ad35b0a5754140ad3a98d9b1d782b4",
+  "schema": 1,
+  "source_commit": "15100b17e610491a8c33b8bc1ede9293ef45a7fc"
+}
