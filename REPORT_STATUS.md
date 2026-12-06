@@ -6,7 +6,7 @@
 | Individual contributions | All | Excluded | Evidence recorded — member confirmation and final prose pending |
 | Introduction | All | 100 | Provisional draft in `docs/JURAIZ_REPORT_HANDOVER.md` — group review pending |
 | E1 MLP | Juraiz | 700 | Development draft reviewed; original results independently rechecked; portable notebook results/preflight merged; actual held-out paragraph pending release |
-| E2 CNN | Shamha | 550 | Draft — development comparison, figures and regeneration verified; evaluation-only verification passed; actual test results, final word count and review pending |
+| E2 CNN | Shamha | 550 | Draft — development comparison, figures and regeneration verified; evaluation-only verification passed; CNN official test results verified; matched E1 test comparison, final word count and review pending |
 | E3 regularisation | Amandi | 900 | Planned — conditions frozen; implementation and results pending |
 | E4 width | Juraiz | 300 | Reviewed and integrated into combined E4 draft; verified table and matched figures available; group approval pending |
 | E4 depth | Shamha | 300 | Verified and included in combined E4 draft for owner/group review; matched figures available |
@@ -69,3 +69,6 @@ E1/E2/E4 original formal numerical checks (292 across 24 runs and 240 epochs) pa
 
 ### 2026-12-06 — held-out results dependencies
 Group approval for remaining original E1/E2 test evaluations reported by Juraiz; integration and execution pending. E3 formal six-run training completed according to PR #36 verification; E3 test export preserved but original release check failed, and final acceptance awaits full-precision restoration evidence and no-test-driven-change confirmation. Shamha supplies verified original E2 per-seed/aggregate test accuracy and clean train–test gaps to Amandi; Juraiz supplies E1. No hypothetical or substituted test results.
+
+### E2 official-results update — 2026-12-06
+E2 mean test accuracy 71.33 ± 0.48%, clean train–test gap 12.05 ± 2.45 pp and test loss 0.8821 ± 0.0096 verified; report draft updated with actual CNN results. Amandi reuses the per-seed results in E3. E1 official metrics and E3 separate acceptance remain pending; no final comparison or conclusion claimed. See `docs/EXERCISE_2_OFFICIAL_RESULTS_HANDOVER.md`.
