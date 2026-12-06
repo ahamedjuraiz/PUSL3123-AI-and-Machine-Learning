@@ -109,3 +109,14 @@ No formal E3 CIFAR-10 training, held-out evaluation, assessed findings, report i
 
 ### E3 B5.4 readiness verification — 2026-12-06 UTC
 - Amandi integrated and committed the readiness candidate, exported provenance, checked Windows digests, executed the three-cell T4 readiness notebook, saved the executed notebook and verified the downloaded evidence checksum. Entry requires member confirmation. No formal training, official evaluation or peer review claimed.
+
+### E3 formal experiments and correction work — 2026-12-06
+
+| Member | Category | Recorded activity | Evidence / confirmation |
+|---|---|---|---|
+| Amandi | Experiments / integration | Executed six formal training runs in Colab, exported evidence and acknowledged Windows ledger; training archive snapshot supplied | Six original ZIPs, receipts, permits and acknowledgements under `results/training/E3_REGULARISATION/formal_campaign/`; archive integrity verified |
+| Amandi | Evaluation / evidence preservation | Executed six selected-model official test evaluations, preserved original export and recovered executed notebook | `Exercise_3_test_evaluation.ipynb`, `E3_TEST_RESULTS_wv3tzaex.zip`; formal group release not verified, acceptance pending |
+| Amandi | Validation | Reported independent restoration and matching rounded clean-training and validation accuracies | Colab output and reported values; full metric verification ZIP pending |
+| Amandi | Analysis / integration | Coordinating comparative validation analysis, portable notebook and draft PR #36 | Prepared aggregate, figures and notebook available; member to confirm actual review, integration and understanding before attributing final writing or verification |
+
+Historical B5.4 contribution confirmed by Amandi as recorded in conversation; newer entries require member confirmation for final declaration. No unsupported personal authorship, completed report integration, peer review or post-test decision certification claimed. No further formal training or repeated official evaluation authorised.

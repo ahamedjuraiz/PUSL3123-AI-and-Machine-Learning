@@ -1,5 +1,5 @@
 # Project status — PUSL3123
-Updated: 2026-12-05
+Updated: 2026-12-06
 Target: 90%+; internal quality target 95%, not a predicted grade.
 
 ## Approved ownership
@@ -23,10 +23,21 @@ Indicative exercise responsibility: 18/50, 15/50, 17/50 assuming equal E4 split;
 | ML-006B | E2 portable notebook and evidence | Shamha | Tested | Original development/restoration verified; portable results and fresh CPU preflight passed (23 tests, 36 output hashes); original 25 artefact hashes and three strict checkpoint loads verified. Portable notebook merged through PR #32 on 4 December 2026. Official held-out release/evaluation and final package approval pending. |
 | ML-007A | E4 width | Juraiz | Reviewed | Nine formal runs and independent matched-T4 restorations verified (PR #20); all five original width CSVs match combined notebook; nine register checkpoint links rechecked against selection hashes. Integration review passed and PR #27 merged. Final submission approval pending. |
 | ML-007B | E4 depth | Shamha | Reviewed | Nine formal runs (90 epochs), 50/50 artefact hashes, 677 numerical checks, nine strict CPU checkpoint loads and three figures verified (PR #22). Combined notebook merged (PR #27); final submission approval pending. |
-| ML-007C | E3 regularisation | Amandi | In progress | Dropout/augmentation, 48/48 CPU regression tests and two synthetic fits verified on feature branch; 18/18 evidence hashes and both 30-entry source manifests match. Full preflight, six formal runs, independent restoration, release and integration pending. |
+| ML-007C | E3 regularisation | Amandi | In progress | Six formal runs and archive integrity verified; validation comparisons and portable candidate prepared. Independent full-precision audit, held-out deviation review, integration and group approval pending; PR #36 draft. |
 | ML-007D | Combined E4 notebook | Shamha; Juraiz reviews | Reviewed | PR #27 merged; results and fresh CPU preflight verified (36 tests, six smoke checks, 12 synthetic runs, 15/15 and 52/52 output hashes). Width integration review PASS. Final ZIP and group decision on full integrated GPU reproduction remain pending. |
-| ML-008 | Report | All; Amandi integrates | In progress | E1/E2 development drafts, provisional introduction and combined E4 draft/table/captions ready for group integration. E3 findings, actual E1–E3 held-out results, conclusion and final report review pending. |
-| ML-009 | Final code and reproduction audit | All | In progress | E1, E2 and E4 integrated; strengthened E1/E2 release safeguards merged (PR #34), post-merge static review passed; E3, group-authorised held-out evaluation, final extracted ZIP and PDF audit pending. |
+| ML-008 | Report | All; Amandi integrates | In progress | E3 validation tables/figures and notebook discussion prepared; baseline tests and E3 test acceptance pending, final writing and review outstanding. |
+| ML-009 | Final code and reproduction audit | All | In progress | E3 portable saved results/preflight pass; independent metric audit and held-out protocol deviation unresolved; E1/E2 evaluation and final ZIP/PDF audit pending. |
+
+## Current E3 closure status — 2026-12-06
+
+**ML-007C: In progress; PR #36 remains draft.** Six formal training runs are complete (three seeds per independent condition, ten epochs each). Archive integrity: 6/6 archive hashes, 78/78 payload hashes, 60 epoch records and six selected checkpoint hashes rechecked against the supplied branch snapshot. Formal release commit `15100b17e610491a8c33b8bc1ede9293ef45a7fc` authorises training only. Original training evidence: `results/training/E3_REGULARISATION/formal_campaign/0`–`5`.
+
+- Independent restoration: Amandi reported six restored models and matching clean-training/validation accuracies to two decimal places. Full-precision accuracy/loss audit ZIP and environment evidence not supplied for review; gate remains NOT CHECKED for full metric reproduction.
+- Combined manifest, 60 epoch rows, six selected rows and aggregate results prepared in `results/training/E3_REGULARISATION/aggregated_training/` (local deliverable; remote integration unverified).
+- Portable coursework notebook `notebooks/Exercise_3_Regularisation.ipynb`: saved results reproduction and synthetic preflight outputs inspected, no recorded cell errors. Fresh CPU kernel execution reported; fresh Colab provisioning and approved training/evaluation paths not checked. Default uses validation-only results. Synthetic preflight is not formal experiment evidence.
+- Original executed test notebook `validation/Exercise_3_test_evaluation.ipynb` recovered; original export `results/test/E3_REGULARISATION/E3_TEST_RESULTS_wv3tzaex.zip` preserved. Export SHA-256 `34ab66ead82541b996ba6c04778feaf3c29b504a69d2efa8e3ed648ba4249683` matches saved notebook. The evaluation occurred after E3 selection but without verified repository-wide release (`group_approval_verified: false`). Group approval was reported by Amandi in chat; this does not satisfy the formal release guard. Acceptance remains pending; do not rerun, retrain, delete or modify original evidence. E1/E2 official test results pending; group-wide release NOT_RELEASED. The deviation is not by itself proof of test-driven tuning.
+- No post-test experimental changes have been reported; retain explicit member confirmation as a separate review requirement. Do not infer personal contributions from generated files.
+- Next: Amandi supplies Task 3 audit ZIP, confirms post-test decisions, integrates updated notebook/analysis/records; group reviews deviation and decides whether to accept existing test results and authorise remaining baseline evaluations. Final report, extracted submission audit and merge approval remain pending.
 
 ## Decisions and blockers
 Historical dated entries record the state at the time; later entries and the current task table supersede earlier pending statuses. Do not interpret historical pilot blockers as current defects.

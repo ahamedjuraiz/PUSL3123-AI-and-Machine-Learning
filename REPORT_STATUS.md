@@ -7,7 +7,7 @@
 | Introduction | All | 100 | Provisional draft in `docs/JURAIZ_REPORT_HANDOVER.md` — group review pending |
 | E1 MLP | Juraiz | 700 | Development draft reviewed; original results independently rechecked; portable notebook results/preflight merged; actual held-out paragraph pending release |
 | E2 CNN | Shamha | 550 | Draft — development comparison, figures and regeneration verified; evaluation-only verification passed; actual test results, final word count and review pending |
-| E3 regularisation | Amandi | 900 | In progress — component and synthetic workflow checks passed; full preflight, formal findings and held-out results pending |
+| E3 regularisation | Amandi | 900 | In progress — formal training and validation comparison verified; notebook discussion prepared; final test comparison, group acceptance and report integration pending |
 | E4 width | Juraiz | 300 | Reviewed and integrated into combined E4 draft; verified table and matched figures available; group approval pending |
 | E4 depth | Shamha | 300 | Verified and included in combined E4 draft for owner/group review; matched figures available |
 | Conclusion | All | 150 | Planned |
@@ -72,3 +72,13 @@ E1/E2/E4 original formal numerical checks (292 across 24 runs and 240 epochs) pa
 - Provisional 900 words: method 250, results 250, critical discussion 400. Compare unchanged E2 baseline with independent dropout and augmentation. Use selected-checkpoint clean training and released test accuracy (mean ± sample SD, n=3), train–test gap in percentage points, paired seed changes and matched learning curves. Explain limited benefits or reduced training accuracy where supported; do not infer statistical significance from three seeds.
 - Formal E3 results and figures are not yet available. Do not use synthetic metrics, substitute validation for test accuracy, or draft empirical conclusions in advance. Existing E3-S01/E3-S02 literature ledger entries retained; broader claims and bibliographic details require source verification during report research.
 - Shared Google Docs report access reported unavailable by Amandi. Group to confirm document location and edit permissions. Do not create a competing report. Existing owner drafts and word allocations retained. No assessed E3 draft or completed report integration claimed.
+
+## E3 current report evidence — 2026-12-06
+
+| Condition | Clean training mean (%) | Validation mean (%) | Train–validation gap (pp) | Validation loss |
+|---|---:|---:|---:|---:|
+| Baseline CNN | 83.38 | 71.68 | 11.70 | 0.8586 |
+| Dropout | 79.17 | 73.14 | 6.03 | 0.7825 |
+| Augmentation | 74.01 | 71.93 | 2.07 | 0.8001 |
+
+Three seeds per condition; all 60,362 trainable parameters. Use `results/analysis/E3_REGULARISATION/validation_comparison/` (prepared, remote placement unverified) and the updated notebook figures. Report mean and sample SD, distinguish clean training from online training and validation from test. Dropout validation gain +1.46 pp; augmentation +0.25 pp. Smaller gap alone does not prove better generalisation; fixed training budget is a plausible limitation, not established causation. Official test comparison remains pending group acceptance of the preserved E3 evaluation and actual E2 test results. Do not publish pending test values as approved findings. Amandi to finalise 900-word section, confirm shared report access, check citations, captions and word count, and obtain group review.
