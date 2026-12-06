@@ -42,7 +42,7 @@ def export_committed(root, archive, manifest_path):
     require(not archive.exists() and not manifest_path.exists(), 'Output already exists')
     commit = git('rev-parse','HEAD').decode().strip()
     tree = git('rev-parse','HEAD^{tree}').decode().strip()
-    git('archive','--format=zip',f'--output={archive}',commit)
+    git('-c','core.autocrlf=false','-c','core.eol=lf','archive','--format=zip',f'--output={archive}',commit)
     record = inspect_archive(archive)
     require(record['commit']==commit, 'Archive commit mismatch')
     expected = {}

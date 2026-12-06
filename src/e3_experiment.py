@@ -18,6 +18,7 @@ from src.regularisation import build_augmentation
 from src.training import fit, make_optimizer, load_checkpoint
 from src.utils import load_config, seed_everything, save_json, count_trainable_parameters
 from src.heldout_baseline import digest_file, digest_json
+from src.e3_provenance import verify_archive, verify_extracted
 
 CONDITIONS = ('E3-DROPOUT', 'E3-AUG')
 SEEDS = (42, 123, 2026)
@@ -27,6 +28,22 @@ MEAN = (0.4916557226, 0.4823340591, 0.4466792410)
 STD = (0.2470811603, 0.2435086963, 0.2615806649)
 BASELINE = 'results/training/E2_CNN/20261203T192959262391Z'
 
+
+# Byte identities from reviewed B4.5 commit 97b6bfe; changes require explicit review.
+FROZEN_SOURCE_HASHES = {'EXPERIMENT_PROTOCOL.md': '78a8cec004d291b18252c952cb2b35d4c8815e88da1c7d4aaf5ea0679301509f',
+ 'configs/baseline.yaml': '84a18f347d2917f2a225b7c0fa18ab7fa89390072ab7cfc8353acd1bf2a22f68',
+ 'configs/exercise3.yaml': '867fc889ad0197ee509a567cd469ca3b76330555fdfeefd4c848092232c5937c',
+ 'configs/splits/cifar10_split.json': '57fdef99314328a153b0ffc76c0c51e69a9215f4870c19a8e9a55b5f39dd905e',
+ 'results/training/E2_CNN/20261203T192959262391Z/aggregate_metrics.csv': 'd1fdcc2d8e02444d0bf6351fe7282653e86ede4fd699fdbd8a6783ecd8c54f68',
+ 'results/training/E2_CNN/20261203T192959262391Z/epoch_metrics.csv': 'c8ab15836c3637b3ea9b0acebbe56c64871600d022a88ec9ebfb1267babddf0a',
+ 'results/training/E2_CNN/20261203T192959262391Z/selected_metrics.csv': '9b7b33fecca6a50d008117b3e19aa49705a2632ba5cc74c4f18b9c42f7493b64',
+ 'src/dataset.py': '5bc60f45fe3b922c808e5c04687a28fa06fb64400a42ca9e11bca60add1192ef',
+ 'src/evaluation.py': '99d81356908a75561362a90c503ec15a68df60c706bbdd25e567ba6242d8b6a8',
+ 'src/models/cnn.py': 'f8c2bbe20be37dd425b214a85c50556ade09fc609de47172d9658ac648508f10',
+ 'src/models/regularised_cnn.py': '25633f72b3c519625d651a45f95f38467c9ed12735b8352023deddb6bd94c7e7',
+ 'src/regularisation.py': 'da26aa72fc71a6e2fb73361dfbc72636924452b0971777bfd37910fc707ea55c',
+ 'src/training.py': '5ae29e45eb7b3835d29d5117606ac663bc8863be9993ee4e77df9695750f8fda',
+ 'src/utils.py': '0c84b7ea641dcd579d97ce20eb6ed09ef455f5ba079d801fb27595f5176a579d'}
 
 def require(ok, message):
     if not ok:
@@ -125,12 +142,49 @@ def manifest(folder):
     return {p.relative_to(folder).as_posix():digest_file(p) for p in sorted(folder.rglob('*')) if p.is_file() and p.name!='sha256_manifest.json'}
 
 
-def execute(root, output, *, mode='preflight', archive=None, source_commit=None):
+def verify_run_source(root, *, source_archive, provenance_manifest, trusted_manifest_digest, source_commit):
+    """Verify an isolated extracted commit; trust anchors must be independently reviewed.
+
+    Use a fresh process with bytecode writes disabled (-B). This verifies files
+    and module origins, not a hostile interpreter or in-memory monkeypatches.
+    """
+    root = Path(root).resolve()
+    require(all(x is not None for x in (source_archive, provenance_manifest, trusted_manifest_digest, source_commit)),
+            'Independent provenance inputs required')
+    record = verify_archive(source_archive, provenance_manifest, trusted_manifest_digest, source_commit)
+    verify_extracted(root, record)
+    for name, module in list(sys.modules.items()):
+        if name == 'src' or name.startswith('src.'):
+            origin = getattr(module, '__file__', None)
+            require(origin is not None, 'Unverifiable source module origin: '+name)
+            path = Path(origin).resolve()
+            require(path.is_relative_to(root), 'Foreign source module: '+name)
+            require(path.relative_to(root).as_posix() in record['files'], 'Unmanifested source module: '+name)
+    require(all(record['files'].get(p)==h for p,h in FROZEN_SOURCE_HASHES.items()), 'Frozen source bytes mismatch')
+    check_config(root)
+    return dict(commit=record['commit'], tree=record['tree'], archive_sha256=record['archive_sha256'],
+                manifest_sha256=trusted_manifest_digest, files_verified=len(record['files']),
+                frozen_files_verified=len(FROZEN_SOURCE_HASHES), formal_training_authorised=False)
+
+
+def execute(root, output, *, mode='preflight', archive=None, source_commit=None,
+            source_archive=None, provenance_manifest=None, trusted_manifest_digest=None):
     root,output=Path(root).resolve(),Path(output).resolve()
-    require(mode in ('preflight','train'),'Unsupported mode; held-out evaluation is locked in this revision')
+    require(mode in ('preflight','train','provenance'),'Unsupported mode; held-out evaluation is locked in this revision')
     # B1 deliberately disables formal execution at the runner boundary.
     # A notebook Boolean or a syntactically valid SHA is not provenance.
     require(mode != 'train', 'Formal training locked pending Stage B acceptance and provenance verification')
+    provenance = None
+    if mode in ('train','provenance') or any(x is not None for x in (source_archive, provenance_manifest, trusted_manifest_digest)):
+        require(not output.is_relative_to(root), 'Provenance output must be outside source tree')
+        provenance = verify_run_source(root, source_archive=source_archive, provenance_manifest=provenance_manifest,
+                                       trusted_manifest_digest=trusted_manifest_digest, source_commit=source_commit)
+    if mode == 'provenance':
+        output.mkdir(parents=True, exist_ok=False)
+        save_json(output/'source_provenance.json', provenance)
+        save_json(output/'run_summary.json', dict(mode=mode, completed=True, formal_training=False, official_test_access=False))
+        save_json(output/'sha256_manifest.json', manifest(output))
+        return output
     cfg,common=check_config(root)
     env=environment()
     if mode=='train':
@@ -143,7 +197,11 @@ def execute(root, output, *, mode='preflight', archive=None, source_commit=None)
     source_paths=[p for base in ('src','configs','tests') for p in (root/base).rglob('*') if p.is_file() and p.suffix in ('.py','.json','.yaml')]
     source_paths += [root/'experiment_results.csv', root/'notebooks/Exercise_3_Regularisation.ipynb']
     sources={p.relative_to(root).as_posix():digest_file(p) for p in sorted(source_paths)}
-    save_json(output/'configuration.json',dict(mode=mode,e3=cfg,common=common,source_commit=source_commit,source_hashes=sources))
+    configuration = dict(mode=mode,e3=cfg,common=common,source_commit=source_commit,source_hashes=sources)
+    if provenance is not None:
+        configuration['source_provenance_sha256'] = digest_json(provenance)
+        save_json(output/'source_provenance.json', provenance)
+    save_json(output/'configuration.json',configuration)
     save_json(output/'environment.json',env)
     all_rows=[]; selected=[]; entries=[]
     active=None
@@ -166,6 +224,8 @@ def execute(root, output, *, mode='preflight', archive=None, source_commit=None)
                 active=dict(condition=condition,seed=seed)
                 save_json(output/'progress.json',dict(completed_runs=entries,active_run=active))
                 metadata=dict(mode=mode,condition=condition,seed=seed,run_id=run_id,source_commit=source_commit,preprocessing=prep)
+                if provenance is not None:
+                    metadata['source_provenance'] = provenance
                 # JSON-compatible metadata keeps strict restore comparisons stable.
                 metadata=json.loads(json.dumps(metadata))
                 rows,metrics=run_one(condition,seed,views,device,10 if mode=='train' else 2,128 if mode=='train' else 8,output/relative,metadata)
@@ -177,11 +237,20 @@ def execute(root, output, *, mode='preflight', archive=None, source_commit=None)
                 save_json(output/'progress.json',dict(completed_runs=entries,active_run=None))
                 print(condition,seed,'selected epoch',metrics['selected_epoch'],flush=True)
         require(all(digest_file(root/p)==h for p,h in sources.items()),'Source changed during run')
+        if provenance is not None:
+            require(verify_run_source(root, source_archive=source_archive, provenance_manifest=provenance_manifest,
+                                      trusted_manifest_digest=trusted_manifest_digest, source_commit=source_commit)==provenance,
+                    'Source provenance changed during run')
         write_csv(output/'epoch_metrics.csv',all_rows)
         write_csv(output/'selected_metrics.csv',selected)
         selection=dict(run_id=run_id,mode=mode,entries=entries)
+        if provenance is not None:
+            selection['source_provenance_sha256'] = digest_json(provenance)
         save_json(output/'selection_manifest.json',selection)
-        save_json(output/'run_summary.json',dict(run_id=run_id,mode=mode,completed=True,run_count=len(selected),epoch_rows=len(all_rows),selection_sha256=digest_json(selection),official_test_access=False))
+        summary = dict(run_id=run_id,mode=mode,completed=True,run_count=len(selected),epoch_rows=len(all_rows),selection_sha256=digest_json(selection),official_test_access=False)
+        if provenance is not None:
+            summary['source_provenance_sha256'] = digest_json(provenance)
+        save_json(output/'run_summary.json',summary)
     except (Exception, KeyboardInterrupt) as error:
         save_json(output/'failure.json',dict(type=type(error).__name__,message=str(error),active_run=active,completed_runs=len(entries)))
         raise
