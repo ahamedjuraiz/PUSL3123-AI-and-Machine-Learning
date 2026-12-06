@@ -36,3 +36,5 @@ Categories: implementation, experiments, validation, analysis, writing, integrat
 
 ### E2 portable task evidence — member confirmation pending
 Shamha's allocated E2 work now has a tested portable candidate, original checkpoint bundle and verification handover (`docs/EXERCISE_2_PORTABLE_HANDOVER.md`). These records establish task outputs, not personal execution or individual contribution claims. Each member must confirm their actual implementation, experimental, analytical, writing and review contributions before the final declaration.
+
+- 2026-12-06 — Juraiz: executed approved original-checkpoint E1 held-out evaluation in matched T4 Colab and saved executed notebook and result ZIP. Evidence: `validation/Exercise_1_Heldout_Executed.ipynb` (blob `154c8371894bf4f951b3189493420545e4e0e1dc`), `results/test/E1_MLP/20261203T191855404613Z/VERIFICATION.md`; downloaded export and numerical verification passed. Member confirmation required for final contribution declaration.
