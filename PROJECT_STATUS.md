@@ -135,3 +135,8 @@ Task branch `fix-shamha-reproducibility-audit`: shared release guard strengthene
 - B4.1 committed as `ebf1694`; prior review recorded 89/89 cumulative evidence hashes. Amandi confirmed her B4.1 contribution. Missing Jedi remains a recorded non-blocking issue for B4.1 only.
 - B4.2 saved Colab execution passed seven required checks: official archive digest matched, six permitted files extracted, 50,000 training images loaded with 5,000 per class, sample tensor validated and source unchanged. Independent evidence review verified 6/6 evidence hashes, 264/264 source hashes and all four non-empty notebook code cells. Integration and post-commit audit pending.
 - ML-007C remains In progress. B4.3 split/preprocessing, B4.4 GPU smoke, B4.5 persistent storage, final provenance integration and B5 readiness remain open. No formal training or official test extraction/evaluation recorded. Report access remains unresolved unless group confirms otherwise.
+
+### E3 B4.2 closure / B4.3 preprocessing — 2026-12-06 UTC
+- B4.2 commit `838164b`; prior review recorded 95/95 cumulative committed evidence hashes. Amandi confirmed her B4.2 contribution.
+- B4.3 corrected saved Colab execution passed 14/14 checks and 18/18 loader combinations. Verified frozen disjoint split, training-only normalisation and independent augmentation conditions. Independent review confirmed 10/10 evidence hashes and 272/272 source hashes. Integration and committed-byte audit pending.
+- ML-007C remains In progress. B4.4 GPU smoke, B4.5 persistent storage, dependency reassessment, formal runner provenance and B5 readiness remain open. No formal training or official test access recorded. Report access remains unresolved unless group confirms otherwise.

@@ -1,0 +1,12 @@
+{
+  "split_verification.json": "a3328afc1a30ef72a680b8954bac607dc272410ac6e7e0fac12a53ff896b9eb9",
+  "environment.json": "7d08b7a603dc752942294f83caf909d7cf46ca159cc8b0a4bb31c43af0b66b9e",
+  "summary.json": "83ac34acebc2b4e2cabb73d31a977642939386b21d40f2e47f9c015a7662e4ec",
+  "archive_verification.json": "cf27ff3fbac5ada0521e0c27c953b64548334c2f481080f71588f497033684dd",
+  "transform_checks.json": "eed10c4ae9cf8254beb835c8a63a8387858e52132d5435a586c8a7a553543197",
+  "normalisation.json": "f0021a6087f579ee571af26d589926b039bcedb3f813f71d6413ed7aa33df8a7",
+  "training_file_inventory.json": "02eca0155447f5a1227c2f42ba062ab2c2e02884b442115509ffba7d56e1078c",
+  "dataset_summary.json": "40c0a33b0c86f6a8799c92336f140e2240710fcbbd581b6f1df0661a9d83f125",
+  "loader_checks.json": "35547469f3fe2024f836f9142dac5e219c9d3d938125264425bcaaa1d36b1d82",
+  "source_identity.json": "4fea5ddb2e45dec045aadfed8cd134190a900034f829eae9fd9d13263751e430"
+}

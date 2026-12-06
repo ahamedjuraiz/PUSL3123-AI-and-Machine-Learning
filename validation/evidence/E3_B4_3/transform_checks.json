@@ -1,0 +1,16 @@
+{
+  "E3-DROPOUT": {
+    "train_transform": "Compose(\n    ToTensor()\n    Normalize(mean=(0.49165572255588375, 0.4823340590957845, 0.4466792409572851), std=(0.2470811602785194, 0.24350869632987013, 0.26158066485723697))\n)",
+    "evaluation_transform": "Compose(\n    ToTensor()\n    Normalize(mean=(0.49165572255588375, 0.4823340590957845, 0.4466792409572851), std=(0.2470811602785194, 0.24350869632987013, 0.26158066485723697))\n)",
+    "distinct_training_samples": 1,
+    "repeat_exact": true,
+    "clean_checks_passed": true
+  },
+  "E3-AUG": {
+    "train_transform": "Compose(\n    Compose(\n    RandomCrop(size=(32, 32), padding=4)\n    RandomHorizontalFlip(p=0.5)\n)\n    ToTensor()\n    Normalize(mean=(0.49165572255588375, 0.4823340590957845, 0.4466792409572851), std=(0.2470811602785194, 0.24350869632987013, 0.26158066485723697))\n)",
+    "evaluation_transform": "Compose(\n    ToTensor()\n    Normalize(mean=(0.49165572255588375, 0.4823340590957845, 0.4466792409572851), std=(0.2470811602785194, 0.24350869632987013, 0.26158066485723697))\n)",
+    "distinct_training_samples": 12,
+    "repeat_exact": true,
+    "clean_checks_passed": true
+  }
+}

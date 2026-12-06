@@ -70,3 +70,7 @@ No formal E3 CIFAR-10 training, held-out evaluation, assessed findings, report i
 ### E3 B4.2 verification — 2026-12-06 UTC
 - Amandi confirmed her B4.1 contribution entry accurately reflects her actual work.
 - Amandi (validation / reproducibility): verified feature branch and committed source archive digest, executed the B4.2 Colab training-only dataset preparation notebook and exported dataset inventory and verification evidence. Evidence: `validation/Exercise_3_B4_2_Data_Preparation_Check.ipynb`, `validation/evidence/E3_B4_2/`. New entry requires member confirmation. No formal training, official evaluation, peer review or assessed report writing claimed.
+
+### E3 B4.3 verification — 2026-12-06 UTC
+- Amandi confirmed her B4.2 contribution entry accurately reflects her actual work.
+- Amandi (validation / reproducibility): checked feature branch and source snapshot digest, executed preprocessing verification in Colab, reported the initial Cell 3 assertion failure, executed the corrected notebook and exported evidence. Evidence: `validation/Exercise_3_B4_3_Preprocessing_Check.ipynb`, `validation/evidence/E3_B4_3/`. New entry requires member confirmation. No formal training, official evaluation, peer review or assessed report writing claimed.

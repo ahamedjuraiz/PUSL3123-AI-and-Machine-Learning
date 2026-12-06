@@ -28,3 +28,7 @@ validation/Exercise_3_B4_1_GPU_Environment_Check.ipynb -text
 # B4.2 training-only dataset verification evidence
 validation/evidence/E3_B4_2/** -text
 validation/Exercise_3_B4_2_Data_Preparation_Check.ipynb -text
+
+# B4.3 preprocessing verification evidence
+validation/evidence/E3_B4_3/** -text
+validation/Exercise_3_B4_3_Preprocessing_Check.ipynb -text
