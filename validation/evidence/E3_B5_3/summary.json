@@ -1,0 +1,16 @@
+{
+  "mode": "preflight",
+  "source_commit": "96b1954f0f572147584a39745a190959cec9f9f3",
+  "completed": true,
+  "regression_tests_passed": 69,
+  "regression_seconds": 42.87,
+  "run_files_verified": 13,
+  "duplicate_reservation_rejected": true,
+  "premature_reservation_rejected": true,
+  "windows_acknowledgement_verified": true,
+  "next_permit_chain_verified": true,
+  "formal_training": false,
+  "official_test_access": false,
+  "second_run_executed": false,
+  "archive_sha256": "523c47ecd96f2bbe356eaf654a7bb9b520a6388fd36db83597ecbee1a8862bc8"
+}

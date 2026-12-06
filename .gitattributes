@@ -61,3 +61,6 @@ src/e3_schedule.py -text
 tests/test_e3_schedule.py -text
 validation/Exercise_3_B5_3_Safeguards_Check.ipynb -text
 validation/evidence/E3_B5_3_LOCAL/** -text
+
+# B5.3 operational verification evidence
+validation/evidence/E3_B5_3/** -text
