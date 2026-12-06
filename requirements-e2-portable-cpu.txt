@@ -2,7 +2,8 @@
 # Python 3.13.5. Install a compatible CPU PyTorch/torchvision pair first.
 # Observed pair: torch==2.10.0+cpu, torchvision==0.25.0+cpu.
 # Use the official PyTorch CPU wheel index or an already compatible installed pair.
-# Exact package installation from scratch has not been tested.
+# Shared portable CPU candidate for E1–E4; E3 requires pandas.
+# Exact expanded package installation from scratch has not been tested.
 numpy==2.3.5
 PyYAML==6.0.3
 pytest==9.0.2
@@ -11,3 +12,4 @@ ipython==9.14.0
 nbclient==0.10.4
 nbformat==5.10.4
 ipykernel==7.2.0
+pandas==2.2.3
