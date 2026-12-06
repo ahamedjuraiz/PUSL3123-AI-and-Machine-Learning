@@ -36,3 +36,5 @@ Categories: implementation, experiments, validation, analysis, writing, integrat
 
 ### E2 portable task evidence — member confirmation pending
 Shamha's allocated E2 work now has a tested portable candidate, original checkpoint bundle and verification handover (`docs/EXERCISE_2_PORTABLE_HANDOVER.md`). These records establish task outputs, not personal execution or individual contribution claims. Each member must confirm their actual implementation, experimental, analytical, writing and review contributions before the final declaration.
+
+- 2026-12-06 — Juraiz executed approved original-checkpoint E1 official test evaluation in matched T4 Colab, saved eight-cell execution and result ZIP; independently verified export and numeric checks recorded in `results/test/E1_MLP/20261203T191855404613Z/VERIFICATION.md`. Confirm actual contribution statement before submission.
