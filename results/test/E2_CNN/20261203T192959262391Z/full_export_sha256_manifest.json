@@ -1,0 +1,23 @@
+{
+  "heldout/aggregate_metrics.csv": "a761cdf45829645601c68d77571777440dece535125c8a580360cef6ae8c75cc",
+  "heldout/artifact_manifest.json": "ee11d1f42b0651b876b80850ffea166f188fd49d07cef313cf560a3a35a3460c",
+  "heldout/environment.json": "5e10d5cc503139b5a122edab26813de2559c17ccdc8a59399643621a66933709",
+  "heldout/evaluation_revision.json": "c74461acc8e2e7f986530ded6929b67809f3c6d4ec173785047f93895da4a9d6",
+  "heldout/experiment_results_e2.csv": "a87ccc265eac3b147143b87c5be942eb5e879bf4e19d6d373dea41ed43e9bbae",
+  "heldout/held_out_complete.json": "565550ac1f1d416f27f9b44a0a5db3101b98827623029f730a5cb144cc15d9da",
+  "heldout/held_out_started.json": "507a45cf312074a9faf58575ddc210169a807a602e447a49297463cccfb2898a",
+  "heldout/release.json": "4bf717d4e57638f4a1e17ecc27538aee0766e1fcd7028ba7d013a33b31054851",
+  "heldout/seed_123_test.json": "86f745837a5ac037e9f73d625b2b3120323522ab174fa6d12ca64eade1879c12",
+  "heldout/seed_2026_test.json": "5617fa245f52cd090c7892a0eeff801719dd6b75dbca21bfa8ae252c64fa9fb6",
+  "heldout/seed_42_test.json": "9ffa045266c35d772eb78e623d61d2e5f8465a36026abbc19b380a51871ad6fa",
+  "heldout/selected_metrics.csv": "30910867ad1fea010485491cebece5a90f19e8f50b3a5241fc9e15009aa33b20",
+  "original_development_comparison/epoch_comparison.csv": "c12d441d4859c733899fa897f6530386e88b40f704d50e62983004a9b620f3b3",
+  "original_development_comparison/matched_accuracy.png": "5d104cde856957ba94e0ae6548350b467e97a17b9659ea3432c73cd6dc70c39c",
+  "original_development_comparison/matched_accuracy.svg": "97210df6550043a843f054e73c7d40acefb06f081f3c86eca7370635a0a42c1b",
+  "original_development_comparison/matched_loss.png": "d68b005616e92d1827b0ff8edb031d320411249aa6680a446ef94abcffe43db8",
+  "original_development_comparison/matched_loss.svg": "e135dff83f70d4a2e6c8d2557adfc79f85447166ac5e8968bc63cf6c1eee847f",
+  "original_development_comparison/selected_comparison.csv": "2c956c98d953cbec3bee14d4f05cd09e32b21444aaa9ca3040ff1d64abf532ee",
+  "portable_environment.json": "4407d500a45becfd25d64a5cb99034001030d6634a22ba51b54d483ed8a4d204",
+  "provenance.json": "90d888e22f7bb1a13882e10f92c76a2d72c76831abc309107d4771a152393086",
+  "run_status.json": "61b83c6276feade4f48e34786a506fb054bdec534c3e6538293199976237a970"
+}
