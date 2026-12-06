@@ -44,3 +44,5 @@ Use the updated portable E1/E2 notebooks, not the archival evaluation-only noteb
 
 ## 2026-12-06 decision update
 See `docs/HELD_OUT_GROUP_DECISION_2026-12-06.md` and `configs/heldout_group_release_2026-12-06.json` for reported unanimous group approval and prospective E1/E2-only release after integration. The combined E3 selection index binding and remaining E3 evidence limitations are explained there. Earlier NOT RELEASED status above is historical. No retrospective authorisation, E3 repeat evaluation or E4 test access.
+
+- 2026-12-06 correction: E3 canonical selection identity excludes the descriptive top-level note, matching the portable E3 notebook. Use corrected release JSON after review/merge; its raw file SHA-256 must be recomputed for E3 trust/acceptance fields. Do not repeat official test inference. No E3 acceptance or runtime execution is claimed by the correction.
