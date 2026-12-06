@@ -72,3 +72,8 @@ validation/evidence/E3_B5_4/** -text
 
 # B5.4 release candidate regression evidence
 validation/evidence/E3_B5_4_RELEASE_LOCAL/** -text
+
+# E3 derived aggregate evidence: canonical LF across checkout platforms.
+results/training/E3_REGULARISATION/aggregated_training/*.csv text eol=lf
+results/training/E3_REGULARISATION/aggregated_training/*.json text eol=lf
+results/training/E3_REGULARISATION/aggregated_training/README.md text eol=lf
