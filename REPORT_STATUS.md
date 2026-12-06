@@ -72,3 +72,6 @@ Group approval for remaining original E1/E2 test evaluations reported by Juraiz;
 
 ### E2 official-results update — 2026-12-06
 E2 mean test accuracy 71.33 ± 0.48%, clean train–test gap 12.05 ± 2.45 pp and test loss 0.8821 ± 0.0096 verified; report draft updated with actual CNN results. Amandi reuses the per-seed results in E3. E1 official metrics and E3 separate acceptance remain pending; no final comparison or conclusion claimed. See `docs/EXERCISE_2_OFFICIAL_RESULTS_HANDOVER.md`.
+
+### 2026-12-06 — E1 report finalised
+`docs/EXERCISE_1_REPORT_DRAFT.md` now contains verified training 73.46 ± 3.84%, validation 52.83 ± 0.48%, test 52.47 ± 0.31%, test loss 1.518 ± 0.074 and paired train–test gap 21.00 ± 4.10 pp. Approximately 591 whitespace-delimited words inclusive of table and headings, plus caption (~622 total by this provisional convention). Ready for Amandi's integration; references and final PDF word count/layout remain to be audited. Do not repeat test inference.
