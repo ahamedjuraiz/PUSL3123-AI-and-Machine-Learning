@@ -32,3 +32,7 @@ validation/Exercise_3_B4_2_Data_Preparation_Check.ipynb -text
 # B4.3 preprocessing verification evidence
 validation/evidence/E3_B4_3/** -text
 validation/Exercise_3_B4_3_Preprocessing_Check.ipynb -text
+
+# B4.4 real-data GPU smoke evidence
+validation/evidence/E3_B4_4/** -text
+validation/Exercise_3_B4_4_GPU_Smoke_Check.ipynb -text

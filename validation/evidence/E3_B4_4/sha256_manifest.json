@@ -1,0 +1,16 @@
+{
+  "E3-AUG/metrics.json": "8b04c2083ebd5e37cb2ae7bccaf22cc934bc1d7c6464e2c9c8090cf78bfe5065",
+  "E3-AUG/smoke.pt": "dbebfcbeea5270685e007cf5b5b1dade8a37d6a06649c73c6bb220ba685588e1",
+  "E3-DROPOUT/metrics.json": "296db08125c98cd586868d71e46dfe089a6adebe1fe9b37232a20a6c6aac9a81",
+  "E3-DROPOUT/smoke.pt": "144c229103e094969255bdd772638ca4bb93acc0397fbf81e12f2cfa197a2ead",
+  "archive_verification.json": "cf27ff3fbac5ada0521e0c27c953b64548334c2f481080f71588f497033684dd",
+  "dataset_summary.json": "40c0a33b0c86f6a8799c92336f140e2240710fcbbd581b6f1df0661a9d83f125",
+  "environment.json": "644037079a55afb772e2a69efb05b65e3b0ca2e00930f3fd9eb071199bc4f625",
+  "environment_deviations.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+  "nvidia_smi.txt": "807f6518c74c2f756e35cfd0e14fd774578cce6c38355f285d1e76a5ceeb1c65",
+  "pip_check.txt": "0b309beb54aeed99626410b15e965c43f45f0d3a82d89e24d9a162251c81926e",
+  "pip_freeze.txt": "9354110e36c52c3053f0171c51f269561e9d4061a3f5ec1785ea4714e55ceb30",
+  "source_identity.json": "54fb3f6f729c91d1e76dc39798ab0ba29759dfa6bf0b198c9a102530d0952587",
+  "summary.json": "981a23a92b0fe99ac97c2f5767538dfeafc89cfab211b25ba12d047b86b062f7",
+  "training_file_inventory.json": "02eca0155447f5a1227c2f42ba062ab2c2e02884b442115509ffba7d56e1078c"
+}

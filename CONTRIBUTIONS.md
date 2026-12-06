@@ -74,3 +74,7 @@ No formal E3 CIFAR-10 training, held-out evaluation, assessed findings, report i
 ### E3 B4.3 verification — 2026-12-06 UTC
 - Amandi confirmed her B4.2 contribution entry accurately reflects her actual work.
 - Amandi (validation / reproducibility): checked feature branch and source snapshot digest, executed preprocessing verification in Colab, reported the initial Cell 3 assertion failure, executed the corrected notebook and exported evidence. Evidence: `validation/Exercise_3_B4_3_Preprocessing_Check.ipynb`, `validation/evidence/E3_B4_3/`. New entry requires member confirmation. No formal training, official evaluation, peer review or assessed report writing claimed.
+
+### E3 B4.4 verification — 2026-12-06 UTC
+- Amandi confirmed her B4.3 contribution entry accurately reflects her actual work.
+- Amandi (validation / reproducibility): checked feature branch and committed snapshot digest, executed B4.4 real-data GPU smoke notebook in Colab, and exported optimisation, evaluation, checkpoint and dependency evidence. Evidence: `validation/Exercise_3_B4_4_GPU_Smoke_Check.ipynb`, `validation/evidence/E3_B4_4/`. New entry requires member confirmation. No formal training, official evaluation, peer review or assessed report writing claimed.

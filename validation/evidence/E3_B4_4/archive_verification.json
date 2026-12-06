@@ -1,0 +1,6 @@
+{
+  "url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+  "expected_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+  "actual_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+  "bytes": 170498071
+}

@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "mode": "real_gpu_smoke_only",
+    "condition": "E3-DROPOUT",
+    "seed": 42,
+    "updates": 2,
+    "source_commit": "e709d481a12208e589f9483adb632330b35f1ff6",
+    "split_id": "6fd889f2901d0ca1d45469f1aab24ea01030a95213bbf77fcffde299f9573f2f",
+    "formal_training": false,
+    "official_test_access": false
+  },
+  "train": {
+    "loss": 2.3264784812927246,
+    "accuracy": 0.11328125,
+    "samples": 256
+  },
+  "validation": {
+    "loss": 2.2992008924484253,
+    "accuracy": 0.16015625,
+    "samples": 256
+  },
+  "clean_train": {
+    "loss": 2.2827563285827637,
+    "accuracy": 0.171875,
+    "samples": 128
+  },
+  "steps": [
+    {
+      "gradient_l2": 2.0196058321948738,
+      "changed_tensors": 6
+    },
+    {
+      "gradient_l2": 2.44028304901738,
+      "changed_tensors": 6
+    }
+  ],
+  "trainable_parameters": 60362,
+  "checkpoint_sha256": "144c229103e094969255bdd772638ca4bb93acc0397fbf81e12f2cfa197a2ead",
+  "model_state_exact": true,
+  "optimizer_state_exact": true,
+  "restored_logits_exact": true,
+  "restored_validation_exact": true
+}
