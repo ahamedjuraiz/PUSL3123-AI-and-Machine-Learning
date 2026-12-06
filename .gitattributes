@@ -36,3 +36,8 @@ validation/Exercise_3_B4_3_Preprocessing_Check.ipynb -text
 # B4.4 real-data GPU smoke evidence
 validation/evidence/E3_B4_4/** -text
 validation/Exercise_3_B4_4_GPU_Smoke_Check.ipynb -text
+
+# B4.5 local storage and recovery evidence
+validation/evidence/E3_B4_5/** -text
+validation/Exercise_3_B4_5_Storage_Write_Check.ipynb -text
+validation/Exercise_3_B4_5_Storage_Recovery_Check.ipynb -text

@@ -1,0 +1,15 @@
+{
+  "completed_runs": [
+    {
+      "condition": "E3-DROPOUT",
+      "seed": 42,
+      "selected_epoch": 1,
+      "checkpoint": "E3-DROPOUT/42/selected.pt",
+      "sha256": "32aa8f633cf9a1be898948d3bad72a8166afa23dc2ede177400131b6869b14a7"
+    }
+  ],
+  "active_run": {
+    "condition": "E3-AUG",
+    "seed": 42
+  }
+}

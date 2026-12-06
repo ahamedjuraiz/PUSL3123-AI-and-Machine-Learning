@@ -78,3 +78,7 @@ No formal E3 CIFAR-10 training, held-out evaluation, assessed findings, report i
 ### E3 B4.4 verification — 2026-12-06 UTC
 - Amandi confirmed her B4.3 contribution entry accurately reflects her actual work.
 - Amandi (validation / reproducibility): checked feature branch and committed snapshot digest, executed B4.4 real-data GPU smoke notebook in Colab, and exported optimisation, evaluation, checkpoint and dependency evidence. Evidence: `validation/Exercise_3_B4_4_GPU_Smoke_Check.ipynb`, `validation/evidence/E3_B4_4/`. New entry requires member confirmation. No formal training, official evaluation, peer review or assessed report writing claimed.
+
+### E3 B4.5 verification — 2026-12-06 UTC
+- Amandi confirmed her B4.4 contribution entry accurately reflects her actual work.
+- Amandi (validation / reproducibility): reported the Drive authentication failure and repeated the isolated authentication check; executed revised local-storage write notebook, downloaded the payload and receipt, verified both SHA-256 values on Windows, executed recovery notebook and exported compact recovery evidence. Evidence: `validation/Exercise_3_B4_5_Storage_Write_Check.ipynb`, `validation/Exercise_3_B4_5_Storage_Recovery_Check.ipynb`, `validation/evidence/E3_B4_5/`. New entry requires member confirmation. No formal training, official test evaluation, peer review or assessed report writing claimed.
