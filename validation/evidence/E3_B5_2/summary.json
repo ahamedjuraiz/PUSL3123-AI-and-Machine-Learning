@@ -1,0 +1,17 @@
+{
+  "completed": true,
+  "mode": "synthetic_storage_verification",
+  "condition": "E3-DROPOUT",
+  "seed": 42,
+  "source_commit": "014451451c24d858bce6cf8a5ece6b10362da6e0",
+  "source_manifest_sha256": "0b6f78fda659126c9a7840eb6f26dd5553a1a4439bd9c4fa9e9a4c8b08b45717",
+  "receipt_sha256": "485f86b1aaa360c9a54fd3558ac538ac1b7ac6c3b8d90ab8ff12d1f0c8725e9b",
+  "archive_sha256": "dc84ccb38fc616f73db452c305465a5c1a4d03d28c6b16bb62adc08f9a469ab3",
+  "files_verified": 13,
+  "restored_validation_accuracy": 8.333333333333332,
+  "restored_validation_loss": 2.4414726893107095,
+  "formal_training": false,
+  "official_test_access": false,
+  "continuous_backup_verified": false,
+  "exact_training_resume_verified": false
+}
