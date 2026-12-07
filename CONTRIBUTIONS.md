@@ -124,3 +124,5 @@ Historical B5.4 contribution confirmed by Amandi as recorded in conversation; ne
 
 - 2026-12-06 — Shamha executed the authorised original CNN checkpoint official evaluation, saved execution and exported evidence; PR #41 merged, audit documented in `docs/EXERCISE_2_OFFICIAL_RESULTS_HANDOVER.md`. Member confirmation required.
 - 2026-12-07 — Shamha executed and saved E2 matched official replay and synthetic preflight on PR #43; 15 code cells each, 23 tests, no new held-out inference. Saved execution review documented in `docs/SHAMHA_E2_E4_CLOSURE_AUDIT.md`. Member confirmation required; no claim of final ZIP approval.
+
+- 2026-12-07 — Shamha executed the six-case isolated CPU V4 E1/E2/E4 partial reproducibility audit; uploaded evidence independently verified (170/170 outer, 139/139 inner hashes; 56 code cells; 82 test executions). Final packaging preparation and guarded builder work recorded in `docs/SHAMHA_FINAL_PACKAGING_PREPARATION.md`. Member confirmation of final contribution statement remains required. No claim of final approval.
