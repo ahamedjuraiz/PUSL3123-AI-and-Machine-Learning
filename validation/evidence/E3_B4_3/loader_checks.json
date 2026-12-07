@@ -1,0 +1,290 @@
+[
+  {
+    "condition": "E3-DROPOUT",
+    "seed": 42,
+    "view": "train",
+    "samples": 45000,
+    "batches": 352,
+    "last_batch": 72,
+    "first_shape": [
+      128,
+      3,
+      32,
+      32
+    ],
+    "labels_verified": true,
+    "order_sha256": "1b00f92a79ffc8f1046391bfde66223bec9684ebd114bafe4481004c4d266903"
+  },
+  {
+    "condition": "E3-DROPOUT",
+    "seed": 42,
+    "view": "validation",
+    "samples": 5000,
+    "batches": 40,
+    "last_batch": 8,
+    "first_shape": [
+      128,
+      3,
+      32,
+      32
+    ],
+    "labels_verified": true,
+    "order_sha256": "3e8f48e7d9536834f2639f089a0aebb21b208ad02805a0d92dcb7bb93174aeac"
+  },
+  {
+    "condition": "E3-DROPOUT",
+    "seed": 42,
+    "view": "clean_train",
+    "samples": 45000,
+    "batches": 352,
+    "last_batch": 72,
+    "first_shape": [
+      128,
+      3,
+      32,
+      32
+    ],
+    "labels_verified": true,
+    "order_sha256": "ca9df34e29686a40d06d3746e66aa8d70743f4bf812cd97a52431b183b80831e"
+  },
+  {
+    "condition": "E3-DROPOUT",
+    "seed": 123,
+    "view": "train",
+    "samples": 45000,
+    "batches": 352,
+    "last_batch": 72,
+    "first_shape": [
+      128,
+      3,
+      32,
+      32
+    ],
+    "labels_verified": true,
+    "order_sha256": "4e0efb4e92ff934809ad80d75ecc0dd87571994ba7cd829fffab98435af058fc"
+  },
+  {
+    "condition": "E3-DROPOUT",
+    "seed": 123,
+    "view": "validation",
+    "samples": 5000,
+    "batches": 40,
+    "last_batch": 8,
+    "first_shape": [
+      128,
+      3,
+      32,
+      32
+    ],
+    "labels_verified": true,
+    "order_sha256": "3e8f48e7d9536834f2639f089a0aebb21b208ad02805a0d92dcb7bb93174aeac"
+  },
+  {
+    "condition": "E3-DROPOUT",
+    "seed": 123,
+    "view": "clean_train",
+    "samples": 45000,
+    "batches": 352,
+    "last_batch": 72,
+    "first_shape": [
+      128,
+      3,
+      32,
+      32
+    ],
+    "labels_verified": true,
+    "order_sha256": "ca9df34e29686a40d06d3746e66aa8d70743f4bf812cd97a52431b183b80831e"
+  },
+  {
+    "condition": "E3-DROPOUT",
+    "seed": 2026,
+    "view": "train",
+    "samples": 45000,
+    "batches": 352,
+    "last_batch": 72,
+    "first_shape": [
+      128,
+      3,
+      32,
+      32
+    ],
+    "labels_verified": true,
+    "order_sha256": "714c0a6dbe18db8d4feedbb2a6b2d327a9db26bee2bbece336269ea1db7bcd93"
+  },
+  {
+    "condition": "E3-DROPOUT",
+    "seed": 2026,
+    "view": "validation",
+    "samples": 5000,
+    "batches": 40,
+    "last_batch": 8,
+    "first_shape": [
+      128,
+      3,
+      32,
+      32
+    ],
+    "labels_verified": true,
+    "order_sha256": "3e8f48e7d9536834f2639f089a0aebb21b208ad02805a0d92dcb7bb93174aeac"
+  },
+  {
+    "condition": "E3-DROPOUT",
+    "seed": 2026,
+    "view": "clean_train",
+    "samples": 45000,
+    "batches": 352,
+    "last_batch": 72,
+    "first_shape": [
+      128,
+      3,
+      32,
+      32
+    ],
+    "labels_verified": true,
+    "order_sha256": "ca9df34e29686a40d06d3746e66aa8d70743f4bf812cd97a52431b183b80831e"
+  },
+  {
+    "condition": "E3-AUG",
+    "seed": 42,
+    "view": "train",
+    "samples": 45000,
+    "batches": 352,
+    "last_batch": 72,
+    "first_shape": [
+      128,
+      3,
+      32,
+      32
+    ],
+    "labels_verified": true,
+    "order_sha256": "1b00f92a79ffc8f1046391bfde66223bec9684ebd114bafe4481004c4d266903"
+  },
+  {
+    "condition": "E3-AUG",
+    "seed": 42,
+    "view": "validation",
+    "samples": 5000,
+    "batches": 40,
+    "last_batch": 8,
+    "first_shape": [
+      128,
+      3,
+      32,
+      32
+    ],
+    "labels_verified": true,
+    "order_sha256": "3e8f48e7d9536834f2639f089a0aebb21b208ad02805a0d92dcb7bb93174aeac"
+  },
+  {
+    "condition": "E3-AUG",
+    "seed": 42,
+    "view": "clean_train",
+    "samples": 45000,
+    "batches": 352,
+    "last_batch": 72,
+    "first_shape": [
+      128,
+      3,
+      32,
+      32
+    ],
+    "labels_verified": true,
+    "order_sha256": "ca9df34e29686a40d06d3746e66aa8d70743f4bf812cd97a52431b183b80831e"
+  },
+  {
+    "condition": "E3-AUG",
+    "seed": 123,
+    "view": "train",
+    "samples": 45000,
+    "batches": 352,
+    "last_batch": 72,
+    "first_shape": [
+      128,
+      3,
+      32,
+      32
+    ],
+    "labels_verified": true,
+    "order_sha256": "4e0efb4e92ff934809ad80d75ecc0dd87571994ba7cd829fffab98435af058fc"
+  },
+  {
+    "condition": "E3-AUG",
+    "seed": 123,
+    "view": "validation",
+    "samples": 5000,
+    "batches": 40,
+    "last_batch": 8,
+    "first_shape": [
+      128,
+      3,
+      32,
+      32
+    ],
+    "labels_verified": true,
+    "order_sha256": "3e8f48e7d9536834f2639f089a0aebb21b208ad02805a0d92dcb7bb93174aeac"
+  },
+  {
+    "condition": "E3-AUG",
+    "seed": 123,
+    "view": "clean_train",
+    "samples": 45000,
+    "batches": 352,
+    "last_batch": 72,
+    "first_shape": [
+      128,
+      3,
+      32,
+      32
+    ],
+    "labels_verified": true,
+    "order_sha256": "ca9df34e29686a40d06d3746e66aa8d70743f4bf812cd97a52431b183b80831e"
+  },
+  {
+    "condition": "E3-AUG",
+    "seed": 2026,
+    "view": "train",
+    "samples": 45000,
+    "batches": 352,
+    "last_batch": 72,
+    "first_shape": [
+      128,
+      3,
+      32,
+      32
+    ],
+    "labels_verified": true,
+    "order_sha256": "714c0a6dbe18db8d4feedbb2a6b2d327a9db26bee2bbece336269ea1db7bcd93"
+  },
+  {
+    "condition": "E3-AUG",
+    "seed": 2026,
+    "view": "validation",
+    "samples": 5000,
+    "batches": 40,
+    "last_batch": 8,
+    "first_shape": [
+      128,
+      3,
+      32,
+      32
+    ],
+    "labels_verified": true,
+    "order_sha256": "3e8f48e7d9536834f2639f089a0aebb21b208ad02805a0d92dcb7bb93174aeac"
+  },
+  {
+    "condition": "E3-AUG",
+    "seed": 2026,
+    "view": "clean_train",
+    "samples": 45000,
+    "batches": 352,
+    "last_batch": 72,
+    "first_shape": [
+      128,
+      3,
+      32,
+      32
+    ],
+    "labels_verified": true,
+    "order_sha256": "ca9df34e29686a40d06d3746e66aa8d70743f4bf812cd97a52431b183b80831e"
+  }
+]

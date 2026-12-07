@@ -1,0 +1,41 @@
+{
+  "samples": 50000,
+  "shape": [
+    50000,
+    32,
+    32,
+    3
+  ],
+  "dtype": "uint8",
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "class_counts": {
+    "0": 5000,
+    "1": 5000,
+    "2": 5000,
+    "3": 5000,
+    "4": 5000,
+    "5": 5000,
+    "6": 5000,
+    "7": 5000,
+    "8": 5000,
+    "9": 5000
+  },
+  "sample_tensor_shape": [
+    3,
+    32,
+    32
+  ],
+  "split_id": "6fd889f2901d0ca1d45469f1aab24ea01030a95213bbf77fcffde299f9573f2f",
+  "split_preprocessing_verified": false
+}

@@ -1,0 +1,9 @@
+{
+  "run_id": "20261205T154806363027Z_E3_preflight",
+  "mode": "preflight",
+  "completed": true,
+  "run_count": 2,
+  "epoch_rows": 4,
+  "selection_sha256": "3b962054a4b41532f212dfc0336d7cc7a8b06de6b0b3385f05667c2ab5772ec1",
+  "official_test_access": false
+}

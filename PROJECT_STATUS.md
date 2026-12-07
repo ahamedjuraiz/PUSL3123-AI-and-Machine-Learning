@@ -1,4 +1,5 @@
 # Project status — PUSL3123
+Updated: 2026-12-06
 Updated: 2026-12-07
 Target: 90%+; internal quality target 95%, not a predicted grade.
 
@@ -15,7 +16,7 @@ Indicative exercise responsibility: 18/50, 15/50, 17/50 assuming equal E4 split;
 | ID | Task | Owner | Status | Dependency / acceptance |
 |---|---|---|---|---|
 | ML-001 | Private repository | Juraiz | Complete | Repository and main verified |
-| ML-002 | Member repository access | All | In progress | Juraiz and Shamha access verified; Amandi still to verify own access |
+| ML-002 | Member repository access | All | Complete | Prior Juraiz/Shamha checks retained; Amandi cloned, fetched and published/pushed feature branch; local Git evidence confirmed 2026-12-05. |
 | ML-003 | Repository foundation | Juraiz | Complete | Merged through PR #1; foundation records verified on main. |
 | ML-004 | Shared protocol | All; Juraiz coordinates | Complete | Shared settings and E1–E4 condition definitions frozen by reported group agreement; separate held-out release pending under ML-009. |
 | ML-005 | Shared data/training framework | Juraiz | Tested | Real data validated; loss guard merged in PR #5; 17/17 tests and post-fix T4 smoke passed in E1 pilot. Exact split artifact preserved; common baseline settings frozen. |
@@ -23,10 +24,21 @@ Indicative exercise responsibility: 18/50, 15/50, 17/50 assuming equal E4 split;
 | ML-006B | E2 portable notebook and evidence | Shamha | Tested | Original development/restoration verified; portable results and fresh CPU preflight passed (23 tests, 36 output hashes); original 25 artefact hashes and three strict checkpoint loads verified. Portable notebook merged through PR #32 on 4 December 2026. Official E2 test evaluation completed and verified; results integrated through PR #41. Updated official-results replay and synthetic preflight saved and verified on PR #43 (15 code cells each; 23 tests; notebook reports 15/27 checked output hashes); final extracted ZIP and package approval pending. |
 | ML-007A | E4 width | Juraiz | Reviewed | Nine formal runs and independent matched-T4 restorations verified (PR #20); all five original width CSVs match combined notebook; nine register checkpoint links rechecked against selection hashes. Integration review passed and PR #27 merged. Final submission approval pending. |
 | ML-007B | E4 depth | Shamha | Reviewed | Nine formal runs (90 epochs), 50/50 artefact hashes, 677 numerical checks, nine strict CPU checkpoint loads and three figures verified (PR #22). Combined notebook merged (PR #27); final submission approval pending. |
-| ML-007C | E3 regularisation | Amandi | Planned | Frozen independent dropout and augmentation conditions; access confirmation, implementation and preflight pending. |
+| ML-007C | E3 regularisation | Amandi | In progress | Six formal runs and archive integrity verified; validation comparisons and portable candidate prepared. Independent full-precision audit, held-out deviation review, integration and group approval pending; PR #36 draft. |
 | ML-007D | Combined E4 notebook | Shamha; Juraiz reviews | Reviewed | PR #27 merged; results and fresh CPU preflight verified (36 tests, six smoke checks, 12 synthetic runs, 15/15 and 52/52 output hashes). Width integration review PASS. Final ZIP and group decision on full integrated GPU reproduction remain pending. |
-| ML-008 | Report | All; Amandi integrates | In progress | E1/E2 development drafts, provisional introduction and combined E4 draft/table/captions ready for group integration. E3 findings, actual E1–E3 held-out results, conclusion and final report review pending. |
-| ML-009 | Final code and reproduction audit | All | In progress | E1, E2 and E4 integrated; strengthened E1/E2 release safeguards merged (PR #34), post-merge static review passed; E3, group-authorised held-out evaluation, final extracted ZIP and PDF audit pending. |
+| ML-008 | Report | All; Amandi integrates | In progress | E3 validation tables/figures and notebook discussion prepared; baseline tests and E3 test acceptance pending, final writing and review outstanding. |
+| ML-009 | Final code and reproduction audit | All | In progress | E3 portable saved results/preflight pass; independent metric audit and held-out protocol deviation unresolved; E1/E2 evaluation and final ZIP/PDF audit pending. |
+
+## Current E3 closure status — 2026-12-06
+
+**ML-007C: In progress; PR #36 remains draft.** Six formal training runs are complete (three seeds per independent condition, ten epochs each). Archive integrity: 6/6 archive hashes, 78/78 payload hashes, 60 epoch records and six selected checkpoint hashes rechecked against the supplied branch snapshot. Formal release commit `15100b17e610491a8c33b8bc1ede9293ef45a7fc` authorises training only. Original training evidence: `results/training/E3_REGULARISATION/formal_campaign/0`–`5`.
+
+- Independent restoration: Amandi reported six restored models and matching clean-training/validation accuracies to two decimal places. Full-precision accuracy/loss audit ZIP and environment evidence not supplied for review; gate remains NOT CHECKED for full metric reproduction.
+- Combined manifest, 60 epoch rows, six selected rows and aggregate results prepared in `results/training/E3_REGULARISATION/aggregated_training/` (local deliverable; remote integration unverified).
+- Portable coursework notebook `notebooks/Exercise_3_Regularisation.ipynb`: saved results reproduction and synthetic preflight outputs inspected, no recorded cell errors. Fresh CPU kernel execution reported; fresh Colab provisioning and approved training/evaluation paths not checked. Default uses validation-only results. Synthetic preflight is not formal experiment evidence.
+- Original executed test notebook `validation/Exercise_3_test_evaluation.ipynb` recovered; original export `results/test/E3_REGULARISATION/E3_TEST_RESULTS_wv3tzaex.zip` preserved. Export SHA-256 `34ab66ead82541b996ba6c04778feaf3c29b504a69d2efa8e3ed648ba4249683` matches saved notebook. The evaluation occurred after E3 selection but without verified repository-wide release (`group_approval_verified: false`). Group approval was reported by Amandi in chat; this does not satisfy the formal release guard. Acceptance remains pending; do not rerun, retrain, delete or modify original evidence. E1/E2 official test results pending; group-wide release NOT_RELEASED. The deviation is not by itself proof of test-driven tuning.
+- No post-test experimental changes have been reported; retain explicit member confirmation as a separate review requirement. Do not infer personal contributions from generated files.
+- Next: Amandi supplies Task 3 audit ZIP, confirms post-test decisions, integrates updated notebook/analysis/records; group reviews deviation and decides whether to accept existing test results and authorise remaining baseline evaluations. Final report, extracted submission audit and merge approval remain pending.
 
 ## Decisions and blockers
 Historical dated entries record the state at the time; later entries and the current task table supersede earlier pending statuses. Do not interpret historical pilot blockers as current defects.
@@ -104,6 +116,88 @@ Task branch `fix-shamha-reproducibility-audit`: shared release guard strengthene
 
 - PR #34 merged at `99d0f3edeb2c1f2b89cb3e4593fe9c98edb85cd1` (reviewed head `d928850fa7c8bb945ce6ef1b2173218a0634ba9c`). Post-merge static review: both notebook blobs on main match the reviewed head, six E1 cells/14 E2 cells; E1 only changes embedded evaluation revision/helper/tests; E2 additionally removes unpinned installation and uses SHA-256 archive check. Both original embedded source/evidence payloads unchanged. Both embedded helper/test blobs match merged shared files exactly; safe defaults and release-before-test-extraction confirmed. Owner-reported 36 full synthetic tests, four fresh notebook executions and 63 independent output hashes recorded in PR #34; these runtime checks were not independently rerun during this review. The strengthened schema checks structure and original baseline digests, not the authenticity of actual approvals or E3 evidence. Official test evaluation remains blocked. Use updated portable notebooks only; archived evaluation-only and historical final notebooks are evidence, not alternative execution routes.
 
+### E3 development milestone — 2026-12-05
+- Amandi's feature branch `feature-amandi-e3-regularisation` has five confirmed development commits through `8d06771`; committed tree `c50a8aa690a90fa0ccac661a8bab3f8045b74e0c` matches the supplied staged archive. No merge into main claimed.
+- See [E3 development record](docs/EXERCISE_3_DEVELOPMENT.md) for evidence, correction history and remaining gates. The initial regression archive omitted the experiment register; corrected execution passed 12 E3 and 48 total tests. The subsequent CPU notebook run produced two synthetic selected checkpoints and four epoch rows. These are not formal experiments.
+- ML-008: E3 method preparation may proceed; findings remain pending. Amandi reports shared report access unavailable; group to confirm document location and editing rights. ML-009 remains in progress; group held-out release remains NOT_RELEASED.
+- Next: Amandi completes full preflight, strengthens source provenance, failure evidence and release binding, then obtains appropriate approval before formal training. No test access or new formal records.
+
+### E3 B1/B2 verification — 2026-12-05 UTC
+- ML-007C remains In progress. B1 committed as `1074caf`: 55/55 regression tests passed, two synthetic fits completed, 15/15 B1 evidence hashes and 33/33 current source hashes verified from the committed archive.
+- B2 saved Colab execution and evidence reviewed: four historical synthetic checkpoints, eight evaluation views, exact saved loss and accuracy matches; 3/3 exported evidence hashes verified. B2 commit and committed evidence check pending. See `docs/EXERCISE_3_B2_VERIFICATION.md`.
+- Next: B3 deterministic repeats and source provenance, B4 GPU and real training-only preprocessing, B5 readiness decision. Formal training and official test evaluation remain locked; no new formal results. Report access blocker remains open unless group resolves it.
+
+### E3 B2/B3A verification — 2026-12-05 UTC
+- B2 committed as `3789682`; 36/36 cumulative evidence checksums verified in committed snapshot (prior audit). Member confirmed B1/B2 contribution entries.
+- ML-007C remains In progress. B3A Colab execution reviewed: 63/63 tests, 12 synthetic fits, 24 epoch rows, six exact repeat comparisons, 42/42 evidence hashes, 35/35 source hashes and three overlay hashes verified. All six checkpoint pairs have identical file bytes. See `docs/EXERCISE_3_B3_VERIFICATION.md`.
+- B3A integration and post-commit verification pending; B3B real committed-source export and independent manifest pinning, formal runner integration, B4 GPU/data preparation and B5 readiness remain open. Formal training and held-out evaluation remain locked. No formal results added; report access blocker remains unless resolved by group.
+
+### E3 B3A closure / B3B provenance verification — 2026-12-06 UTC
+- B3A committed as `8a8d47c`; prior audit recorded 78/78 cumulative evidence hashes and 35/35 executable source hashes. Member confirmed B3A contribution. Historical overlay `.gitattributes` differs in committed/exported byte representation; local original SHA-256 matched overlay and Git-filtered blob matched HEAD. Preserve the historical exception.
+- B3B local export initially failed raw Git blob comparison under Windows `core.autocrlf=true`; retry with process-only `core.autocrlf=false` and `core.eol=lf` succeeded without repository changes. Corrected committed tree `5bdce89eabdcaeabe21719e3f4bcde5e746960aa`. Earlier tree `7d6d6f268a93afd8a8a4785a21086972415a0641` represented the converted archive, not the committed tree.
+- B3B Colab saved execution: 248/248 extracted files, reconstructed tree, six negative checks and final source integrity passed; independent review matched all 248 source file hashes and 4/4 evidence hashes, original manifest bytes and notebook executable code. See `docs/EXERCISE_3_B3_VERIFICATION.md`. Integration and committed-byte verification pending.
+- ML-007C remains In progress. B4 real training-only preprocessing/GPU checks, formal runner provenance integration, persistent storage, B5 readiness and separate held-out release remain outstanding. No formal training or official test access. Report access blocker remains unresolved unless group confirms otherwise.
+
+### E3 B3B closure / B4.1 GPU verification — 2026-12-06 UTC
+- B3B commit `cab9fb1` contains ten intended changes; 82/82 cumulative committed E3 evidence hashes verified. Amandi confirmed her B3B contribution. Historical provenance remains tied to B3A.
+- ML-007C remains In progress. B4.1 saved Colab execution passed 11 required checks; all nine recorded E2 comparison fields match, including Tesla T4 and CUDA 13.0. Both CNNs passed exact synthetic CUDA forward/backward repeat checks; 7/7 evidence hashes verified. Global pip check failed because IPython requires missing Jedi; reviewed as non-blocking for this probe only, to be rechecked before formal training. See `docs/EXERCISE_3_B4_VERIFICATION.md`.
+- B4.1 integration and committed-byte audit pending. B4.2 training-only dataset preparation, B4.3 split/preprocessing, B4.4 GPU smoke, B4.5 persistent storage, formal runner provenance/release safeguards and B5 readiness remain open. No formal training or test access. Report access remains unresolved unless group confirms otherwise.
+
+### E3 B4.1 closure / B4.2 training-only preparation — 2026-12-06 UTC
+- B4.1 committed as `ebf1694`; prior review recorded 89/89 cumulative evidence hashes. Amandi confirmed her B4.1 contribution. Missing Jedi remains a recorded non-blocking issue for B4.1 only.
+- B4.2 saved Colab execution passed seven required checks: official archive digest matched, six permitted files extracted, 50,000 training images loaded with 5,000 per class, sample tensor validated and source unchanged. Independent evidence review verified 6/6 evidence hashes, 264/264 source hashes and all four non-empty notebook code cells. Integration and post-commit audit pending.
+- ML-007C remains In progress. B4.3 split/preprocessing, B4.4 GPU smoke, B4.5 persistent storage, final provenance integration and B5 readiness remain open. No formal training or official test extraction/evaluation recorded. Report access remains unresolved unless group confirms otherwise.
+
+### E3 B4.2 closure / B4.3 preprocessing — 2026-12-06 UTC
+- B4.2 commit `838164b`; prior review recorded 95/95 cumulative committed evidence hashes. Amandi confirmed her B4.2 contribution.
+- B4.3 corrected saved Colab execution passed 14/14 checks and 18/18 loader combinations. Verified frozen disjoint split, training-only normalisation and independent augmentation conditions. Independent review confirmed 10/10 evidence hashes and 272/272 source hashes. Integration and committed-byte audit pending.
+- ML-007C remains In progress. B4.4 GPU smoke, B4.5 persistent storage, dependency reassessment, formal runner provenance and B5 readiness remain open. No formal training or official test access recorded. Report access remains unresolved unless group confirms otherwise.
+
+### E3 B4.3 closure / B4.4 GPU smoke — 2026-12-06 UTC
+- B4.3 commit `e709d48`; 105/105 cumulative committed evidence hashes verified. Amandi confirmed her B4.3 contribution.
+- B4.4 saved Colab execution passed 13/13 required checks on Tesla T4; no recorded environment deviations from B4.1. Two Adam updates per condition, finite positive gradient norms, six changed parameter tensors per update, clean evaluation and exact model/Adam/logit/validation restoration recorded. Independent review verified 14/14 evidence hashes and 284/284 source hashes; five non-empty notebook code cells match prepared version. Global pip check still fails for missing Jedi; non-blocking for smoke verification only.
+- ML-007C remains In progress. B4.4 integration and committed-byte audit pending; B4.5 durable storage, final runner provenance, dependency review and B5 readiness remain open. No formal training or official test access recorded; no formal metrics added. Report access remains unresolved unless group confirms otherwise.
+
+### E3 B4.4 closure / B4.5 storage recovery — 2026-12-06 UTC
+- B4.4 commit `28ec7a0`; previous review verified 119/119 cumulative evidence hashes. Amandi confirmed her B4.4 contribution.
+- B4.5 original Drive mount failed with credential propagation error; local Windows ZIP/receipt alternative executed instead. Windows SHA-256 values matched Phase A outputs. Saved Phase B execution records 39/39 recovered payload files, 50,000 training images, two restored smoke checkpoints and one recovered synthetic run, including handled and simulated abrupt interruption evidence. Independent review verified 5/5 compact evidence hashes, matching receipt bytes and four non-empty executable cells in each notebook against prepared versions. Integration and committed-byte audit pending.
+- ML-007C remains In progress. B5 must address per-run durable export, formal runner provenance, dependency review and release safeguards. Continuous backup and exact interrupted-training resumption not verified; no formal training or official test access recorded. Report access remains unresolved unless group confirms otherwise.
+
+### E3 B4.5 closure / B5.1 provenance — 2026-12-06 UTC
+- B4.5 commit `97b6bfe`; 124/124 cumulative E3 committed evidence hashes independently matched. Amandi confirmed her B4.5 contribution.
+- B5.1 candidate implementation integrates a provenance-only mode and optional provenance-bound synthetic preflight; strict independent manifest/commit, extracted inventory, imported module origins and 14 frozen-file byte hashes. Local CPU regression passed 64 tests using Git fixtures. Actual new committed-source audit pending; no formal training or official test evaluation authorised.
+- ML-007C remains In progress. Per-run durable export, final safeguard verification, dependency reconciliation and readiness approval remain outstanding. Report access remains unresolved unless confirmed by group.
+
+### E3 B5.1 committed-source audit — 2026-12-06 UTC
+- Candidate commit `688b52d`; Windows export succeeded with matching exporter and CertUtil manifest digests. Independent review verified 315/315 source file hashes, 14 frozen identities (prior audit), and 127 cumulative evidence hashes (prior audit). Final Colab CPU execution recorded 64 tests passed in 32.33 s and provenance-only completion with 315 source files and 14 frozen files verified. Independent review verified 8/8 compact and 2/2 nested runner evidence hashes, original manifest bytes and all three non-empty notebook code cells. Final integration and committed-byte audit pending.
+- ML-007C remains In progress; B5.2 durable per-run export, B5.3 safeguard regression and B5.4 readiness/dependency review remain outstanding. No formal training or official test evaluation authorised.
+
+### E3 B5.1 closure / B5.2 durable export — 2026-12-06 UTC
+- B5.1 final commit `5a52ed8`; 135/135 cumulative E3 evidence hashes matched in current snapshot. Amandi confirmed her B5.1 contribution.
+- B5.2 candidate adds provenance-required single-run synthetic execution and receipt-bound export/recovery with strict inventory, completed-run, checkpoint and metrics checks. Local full regression: 65 passed. Windows transfer and fresh-runtime verification of the next committed candidate remain pending.
+- ML-007C remains In progress; B5.3 safeguard regression, B5.4 readiness/dependency review, formal single-run release and report access remain outstanding. Formal training and official test evaluation remain locked.
+
+### E3 B5.2 durable export and recovery verification — 2026-12-06 UTC
+- Candidate `0144514`; prior committed-source review verified 333 source files, 14 frozen identities and 138 cumulative evidence hashes. Synthetic dropout seed 42 (two epochs) exported 13 run files; Windows ZIP and receipt digests matched Colab. Fresh-runtime recovery notebook records 13 recovered files and identical validation accuracy (8.333333333333332%) and loss (2.4414726893107095), without retraining. Compact evidence checksum review: 2/2 matched; original receipt bytes preserved.
+- Initial recovery Cell 2 failed due to an embedded-script newline escaping defect. Corrected summary write uses chr(10) and explicit UTF-8; executable assertions and settings preserved. Both executed notebooks and compact evidence integrated; final commit byte audit and contribution confirmation pending.
+- ML-007C remains In progress. B5.3/B5.4 must address formal-mode integration, duplicate condition/seed protection, Windows export acknowledgement, dependency review and readiness approval. No formal training or official test access; no synthetic metrics entered into formal results.
+
+### E3 B5.2 closure / B5.3 safeguards — 2026-12-06 UTC
+- B5.2 final commit `ac23bf2`; current snapshot independently matched all 140 cumulative E3 evidence hashes. Amandi confirmed her B5.2 contribution.
+- B5.3 candidate: single-run formal-mode integration behind an unchanged fail-closed release lock; canonical Windows ledger reserves one condition/seed, validates local run ZIP/receipt and issues the next permit only after acknowledgement. Local synthetic six-run campaign and mocked formal control flow tested; real Windows/Colab candidate verification pending.
+- ML-007C remains In progress. B5.4 must reconcile the recorded missing Jedi dependency, verify actual matched GPU/runtime, approve the source release and provide formal execution entry point. Held-out release remains separate and unavailable. No formal CIFAR-10 training or official test evaluation conducted.
+
+### E3 B5.3 operational verification — 2026-12-06 UTC
+- Candidate `96b1954`: recorded Colab regression 69 passed in 42.87 s; permit-bound synthetic dropout seed 42 export and recovery passed. Windows duplicate and premature reservation attempts rejected; download digests matched; acknowledgement and next seed 123 permit issued. Independent review matched archive/receipt/permit/acknowledgement digests and predecessor chain; 13/13 run file checksums. Second permit is reservation-only, not executed.
+- Final evidence integration and committed integrity review pending. ML-007C remains In progress; B5.4 GPU dependency reconciliation and formal release remain outstanding. No formal training or official test access.
+
+### E3 B5.4 readiness preparation
+- B5.3 final commit e588db2; member confirmation received. B5.4 readiness and formal execution notebooks prepared; GPU execution and reviewed release pending. ML-007C In progress. Official test evaluation remains locked.
+
+### E3 B5.4 readiness verification and release candidate
+- Candidate `976f9e7`: T4 readiness notebook completed; Jedi 0.19.2 resolved the sole dependency conflict; 5/5 evidence hashes matched; deterministic synthetic optimiser checks passed. Release candidate enables formal training only, corrects release provenance and repeats the narrow dependency repair in new runtimes. Commit and final source review pending. ML-007C remains In progress; no formal results or official test access.
+
+- Release candidate CPU regression suite: 69 passed in 18.40s. Evidence: `validation/evidence/E3_B5_4_RELEASE_LOCAL/`. Actual formal GPU training remains unexecuted; final committed provenance review required.
 ### 2026-12-06 — group held-out release decision
 Juraiz reports unanimous approval of prospective original E1/E2 checkpoint-only test evaluation and E3 deviation handling. See `docs/HELD_OUT_GROUP_DECISION_2026-12-06.md` and `configs/heldout_group_release_2026-12-06.json`. Release integration/review and original checkpoint checks precede execution. E3 six formal runs and receipt bindings verified at index level; earlier test access lacked verified release. E3 final acceptance still requires full-precision restoration evidence and explicit no-test-driven-change confirmation. E1/E2 test metrics remain pending; no E3 rerun or E4 test evaluation.
 

@@ -1,0 +1,25 @@
+{
+  "mode": "gpu_environment_only",
+  "completed": true,
+  "formal_training": false,
+  "official_test_access": false,
+  "cifar10_access": false,
+  "source_commit": "cab9fb1eab26588ae7c710a3391873a9132d1344",
+  "source_archive_sha256": "c22668b7180f0f2c90ff43543e8b656451193bf4879ebf11241d0d0b81acd9a6",
+  "checks": {
+    "archive_digest": true,
+    "archive_integrity": true,
+    "frozen_config_and_split": true,
+    "cuda_available": true,
+    "nvidia_smi": true,
+    "deterministic_settings": true,
+    "dependency_inventory": true,
+    "pip_check_clean": false,
+    "torchvision_cuda_operator": true,
+    "BaselineCNN_cuda_forward_backward_repeat": true,
+    "DropoutCNN_cuda_forward_backward_repeat": true,
+    "source_unchanged": true
+  },
+  "finished_utc": "2026-12-06T02:21:24.662317+00:00",
+  "review_required": true
+}

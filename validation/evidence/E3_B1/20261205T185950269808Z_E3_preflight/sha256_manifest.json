@@ -1,0 +1,17 @@
+{
+  "E3-AUG/42/epoch_rows.json": "f154d52fd249dfb5aa2d4444c5db684b96169d765904a1d64a797aaf0358d158",
+  "E3-AUG/42/history.json": "a9deaa883022486e40c6afd667dc9d89942d93548aeae1e2899da2c34f119c8d",
+  "E3-AUG/42/selected.pt": "3094d7b90602d1d41cdf5ba2d414ee0a30ca998f1b5ce606c1a5e1d39640296a",
+  "E3-AUG/42/selected_metrics.json": "a84f8e26ef7a44732c7359ecb9b248596f036d9b8a9a03dfa059d54f22b5a2f1",
+  "E3-DROPOUT/42/epoch_rows.json": "014e0662606004bce681e0bd29373765e41a284795d73fdf7df5288c48cdb3b9",
+  "E3-DROPOUT/42/history.json": "3e307c73cb33942b77f2fbc91e4cb5d65a39ee03fc5ccd946674a759ad12e135",
+  "E3-DROPOUT/42/selected.pt": "9fdd07ca0f1ded3708bd7e6ba1a2c2396cc2892e2a7838639b9c2079fb64ddfc",
+  "E3-DROPOUT/42/selected_metrics.json": "84992b674b0261845cb8425dd4e6824748f64c98c26e4d428adae137c55fd083",
+  "configuration.json": "f8d6d8e6c2a93156fd2eb8962f8d56c59d2420c3a3633e653501555e783e8e35",
+  "environment.json": "4ab0e9e9a9289d282cabf2b5a78a3253e9bc009985091bac8b014c5dc7120be7",
+  "epoch_metrics.csv": "776ca670759b9ddf5e7b70ffb64a20a418bb4a83380f2e67d0fc6c0385c3d2ba",
+  "progress.json": "73e5fe84471acc247f67fee7c37177dba3e0e966b2fe9841c580fa910ff672fe",
+  "run_summary.json": "8a81f85df109e50113a32306924396e74f8b15112868ff5513a4a59b9a7d16ab",
+  "selected_metrics.csv": "e794379c89711f4f24fe6a1207870ceb4d97a0743ad3a66a9b8753991a4089f6",
+  "selection_manifest.json": "e964418d048582072b06abb823462abcd035118eeb83b98ab770d43cac7c13af"
+}

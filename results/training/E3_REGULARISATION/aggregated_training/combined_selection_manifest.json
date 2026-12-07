@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "kind": "combined_training_selection_index",
+  "mode": "train",
+  "official_test_access": false,
+  "source_identity": {
+    "archive_sha256": "c6f52f308a0405a068081d30e4eef70036360b1c97035ec1efa9b29333831a1b",
+    "commit": "15100b17e610491a8c33b8bc1ede9293ef45a7fc",
+    "files_verified": 363,
+    "formal_training_authorised": true,
+    "frozen_files_verified": 14,
+    "manifest_sha256": "e993f1a57822e277ced8ea953e73d80e06e4e1059a8db1093894497a9925e32d",
+    "tree": "0ad98c595d1b2fed150a1848ec3adc1c74ab6b79"
+  },
+  "entries": [
+    {
+      "condition": "E3-DROPOUT",
+      "seed": 42,
+      "selected_epoch": 10,
+      "checkpoint": "E3-DROPOUT/42/selected.pt",
+      "sha256": "ec794c5b64ac359afa82731281849b3a7103e14436cb2afd4ad708321598e715",
+      "run_id": "9ee3ebf37bf7495eba348213149362a2",
+      "archive_path": "results/training/E3_REGULARISATION/formal_campaign/0/run.zip",
+      "archive_sha256": "4d664f14dc9998fe85584bdd40573eaf3744934d5693b2921821c9d595ec6cfb",
+      "receipt_sha256": "e804d22827b3d70f3d66f61cf612f093b692764addf0366dbaed4652f3f2e483",
+      "original_selection_manifest_sha256": "599fd371bcaa1e15606ca11db077c0bb7124f5d48dcb6ad3ba8b1ab9af66a855",
+      "permit_sha256": "56b3bff26ee86955a76c200c4c069b8c9bae9a08d4f077b8e49e3d9a4e01c906"
+    },
+    {
+      "condition": "E3-DROPOUT",
+      "seed": 123,
+      "selected_epoch": 9,
+      "checkpoint": "E3-DROPOUT/123/selected.pt",
+      "sha256": "8df8d5ebb60b8fd1461d8f66f978c9af049ea336dd5bca5a5f1c43fd757c42e9",
+      "run_id": "27ad35b0a5754140ad3a98d9b1d782b4",
+      "archive_path": "results/training/E3_REGULARISATION/formal_campaign/1/run.zip",
+      "archive_sha256": "c0361f79067f25aadb67199217bc47949bdfdff42ec382297cd0aae50ec7fffd",
+      "receipt_sha256": "0a3de47987fd89a50618e636fe180d98c5d0addc2dff0b7e914cc84dd47681e9",
+      "original_selection_manifest_sha256": "3a8ff213446b23d0b5db284874e3641ab74b91bfcc8317fe1556a2bfca3f41e6",
+      "permit_sha256": "b218c86473b37850026d8acbf1c3d18174e5e4169db7954372682f629af8cbeb"
+    },
+    {
+      "condition": "E3-DROPOUT",
+      "seed": 2026,
+      "selected_epoch": 10,
+      "checkpoint": "E3-DROPOUT/2026/selected.pt",
+      "sha256": "05e376196103c6ae57cb74fe8abea65c689eb7f644f0faf46d9cb3375bf5c7f1",
+      "run_id": "e3cc8e1973994d7580a679defc0d75b1",
+      "archive_path": "results/training/E3_REGULARISATION/formal_campaign/2/run.zip",
+      "archive_sha256": "72023f926bdfbf9a501977eaef5e23a0f00dc6bc6d206ed91031f441db1430e4",
+      "receipt_sha256": "e51e6ef147e0189b204f4c6376ae77055e5ae9f138dc4d4b742fd90ab31a8674",
+      "original_selection_manifest_sha256": "765cdc03d3795910cd04040f1c13ef117890b3e43e1612fdd263c6c17d5afa7c",
+      "permit_sha256": "3dc9f1b481cdb473e54866aadbbd6237db0ff7b7c44416b99984ab9c5409ee0c"
+    },
+    {
+      "condition": "E3-AUG",
+      "seed": 42,
+      "selected_epoch": 10,
+      "checkpoint": "E3-AUG/42/selected.pt",
+      "sha256": "a4c564ce7c60119bff1b40606da0c9b33c1940035eb82a3eed231541497f6475",
+      "run_id": "210c02be58a948e99ddd7ecef157cc2e",
+      "archive_path": "results/training/E3_REGULARISATION/formal_campaign/3/run.zip",
+      "archive_sha256": "26f25476143f089e8266049b94f02e17281a62ed8993668f7d1bbfedb741d28b",
+      "receipt_sha256": "669f8d59fd178e30003acf631289197375e01395edfb6e124b2a1c6b5305f9e5",
+      "original_selection_manifest_sha256": "ce118bdef4b112fa7ca0ffe281e7c9b7e545650ce96677ced65645cae42497b9",
+      "permit_sha256": "608ab1d0b97b87dbc174cb5a730b95f9753e7548b658f514986b5877c1834a74"
+    },
+    {
+      "condition": "E3-AUG",
+      "seed": 123,
+      "selected_epoch": 10,
+      "checkpoint": "E3-AUG/123/selected.pt",
+      "sha256": "fcb95080efac0a7a9e56f221abd6234828cce8449c7f092fef44c116517f2cef",
+      "run_id": "1fa5473a49c041d4908af51e23dc7deb",
+      "archive_path": "results/training/E3_REGULARISATION/formal_campaign/4/run.zip",
+      "archive_sha256": "db1a5eea7de73d5c5a6b256c1ad8bb5ed0190d4751f91e6b3069d8cff3b4e971",
+      "receipt_sha256": "64c3a53cf7c9f3e2f38cd0f9c773b1be86b023ac538e32d13fcf52960ffaeed5",
+      "original_selection_manifest_sha256": "097d756e31d6735cb3c26bce81d7b4fa4c646e3f62ef85e7238597e7ea373173",
+      "permit_sha256": "27bc83d697b05261c3a850c71f08184dbd43bef7eed6debb1cb174510600ea17"
+    },
+    {
+      "condition": "E3-AUG",
+      "seed": 2026,
+      "selected_epoch": 9,
+      "checkpoint": "E3-AUG/2026/selected.pt",
+      "sha256": "313df64d9b966b617ca1122d62a07215525d19bd2c0183fffc8076197f1d770c",
+      "run_id": "14c08428af0f4caaba940049d2ac345b",
+      "archive_path": "results/training/E3_REGULARISATION/formal_campaign/5/run.zip",
+      "archive_sha256": "0af190d74d3850f25c16a7c1cff36a7bf39bafb338eddf975d09c23ce66e9744",
+      "receipt_sha256": "cf3e273d4a48ab077f0c2edcdc0dfc98f848d58743a02de70957ad0cb71c3803",
+      "original_selection_manifest_sha256": "eb0fcd1fb83ae567222f83998dc6cef5e514cfdc973cba747b9ce153d8e6c51a",
+      "permit_sha256": "75cf2c77b5d3d9f5bc7efe615f4b07ccc1ab5ab3164a3b6ab8ef13ce556ce88d"
+    }
+  ],
+  "note": "Index of six original independent selections; not a group held-out release or a new training run."
+}

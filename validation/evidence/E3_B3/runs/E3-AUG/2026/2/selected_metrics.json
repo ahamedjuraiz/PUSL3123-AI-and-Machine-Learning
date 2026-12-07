@@ -1,0 +1,16 @@
+{
+  "condition": "E3-AUG",
+  "seed": 2026,
+  "selected_epoch": 1,
+  "train_loss": 2.7903261184692383,
+  "validation_loss": 2.4526501496632895,
+  "validation_accuracy": 8.333333333333332,
+  "clean_train_loss": 2.38828714688619,
+  "clean_train_accuracy": 12.5,
+  "test_accuracy": null,
+  "test_loss": null,
+  "generalisation_gap_pp": null,
+  "trainable_parameters": 60362,
+  "training_seconds": 0.17060014699995918,
+  "checkpoint_sha256": "10139492fd9e4abd9a3a17d12f85b10021d5b29ee903a11beb95f5dd1430d770"
+}

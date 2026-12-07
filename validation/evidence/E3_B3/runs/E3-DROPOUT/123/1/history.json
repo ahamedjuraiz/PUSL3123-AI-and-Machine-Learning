@@ -1,0 +1,38 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "train": {
+        "loss": 2.710702578226725,
+        "accuracy": 0.041666666666666664,
+        "samples": 24
+      },
+      "validation": {
+        "loss": 2.487795829772949,
+        "accuracy": 0.08333333333333333,
+        "samples": 12
+      }
+    },
+    {
+      "epoch": 2,
+      "train": {
+        "loss": 2.2048938274383545,
+        "accuracy": 0.16666666666666666,
+        "samples": 24
+      },
+      "validation": {
+        "loss": 2.339643398920695,
+        "accuracy": 0.08333333333333333,
+        "samples": 12
+      }
+    }
+  ],
+  "selected_epoch": 1,
+  "trainable_parameters": 60362,
+  "training_seconds": 0.14125854700000673,
+  "metadata": {
+    "mode": "synthetic_determinism",
+    "condition": "E3-DROPOUT",
+    "seed": 123
+  }
+}

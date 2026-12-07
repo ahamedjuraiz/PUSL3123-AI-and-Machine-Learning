@@ -1,0 +1,16 @@
+{
+  "base_commit": "97b6bfe615f3d9544a976879af8f2c22a71e0c2b",
+  "base_archive_sha256": "b3aa28d554e367456d9fc08ea25137f0ca7226d12cd055214d0ad98fdde11da6",
+  "tests_passed": 64,
+  "tests_failed": 0,
+  "synthetic_git_fixture": true,
+  "actual_new_commit_verified": false,
+  "formal_training": false,
+  "official_test_access": false,
+  "source_hashes": {
+    "src/e3_experiment.py": "a067b7c86ca72f5b4c3caf4b7016a2c64c1a793032f82c1f12ff26fedba1695b",
+    "src/e3_provenance.py": "103f5ee34e60b4802de43f868862f3a5a7081e6607dadc17088515e15e621e42",
+    "tests/test_e3_runner_provenance.py": "dac2c09655ad4612c0ca002acd615e887ece272ada3e72f270775834f7a0a326",
+    "validation/Exercise_3_B5_1_Provenance_Audit.ipynb": "4765e2e4bad28452c6e6087a4f21c28347c07e2382f4395d944b6ff256666172"
+  }
+}

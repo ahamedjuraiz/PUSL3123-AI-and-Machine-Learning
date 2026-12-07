@@ -1,0 +1,8 @@
+{
+  "missing_source": "Extracted source inventory or bytes mismatch",
+  "modified_manifest": "Untrusted provenance manifest",
+  "modified_source": "Extracted source inventory or bytes mismatch",
+  "unexpected_source": "Extracted source inventory or bytes mismatch",
+  "wrong_commit": "Commit or schema mismatch",
+  "wrong_digest": "Untrusted provenance manifest"
+}

@@ -1,0 +1,3 @@
+# E3 consolidated formal training evidence
+
+Derived from the six original acknowledged run archives in the uploaded feature branch ZIP. Six archive digests, 78 internal file digests, six checkpoint digests, permit digests, selected epoch rule and 60 epoch rows checked. No training or test data accessed. Original archives remain authoritative; this index does not replace them or authorise held-out evaluation. Task 3 full precision reproduction evidence not supplied for this aggregation. Test fields remain empty. Sample standard deviations use n-1. Archive paths relative to repository root; checkpoint paths relative to the corresponding run ZIP. The combined manifest is a new index schema, not the baseline held-out release schema.

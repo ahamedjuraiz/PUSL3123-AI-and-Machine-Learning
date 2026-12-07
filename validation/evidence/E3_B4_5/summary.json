@@ -1,0 +1,24 @@
+{
+  "mode": "persistent_storage_verification_only",
+  "completed": true,
+  "attempt_id": "c86faeee788b47f9883e2aee4c373704",
+  "source_commit": "28ec7a0c348734d27f4684911f62a431adb3385d",
+  "receipt_sha256": "61c93d1d5130725f735396473d662978e0565298df13a5380a2e7f703b03d205",
+  "storage_mode": "windows_local_bundle",
+  "bundle_sha256": "4ea8432aafa9a55a3c6430000428fd59c678c6927b2c2d9d31fc514a1291b3ba",
+  "write_marker_absent": true,
+  "payload_files_verified": 39,
+  "training_images": 50000,
+  "smoke_checkpoints_restored": [
+    "E3-DROPOUT",
+    "E3-AUG"
+  ],
+  "completed_synthetic_runs": 1,
+  "handled_interruption_verified": true,
+  "simulated_abrupt_snapshot_verified": true,
+  "fresh_runtime_recovery_reported": true,
+  "continuous_backup_verified": false,
+  "exact_training_resume_verified": false,
+  "formal_training": false,
+  "official_test_access": false
+}

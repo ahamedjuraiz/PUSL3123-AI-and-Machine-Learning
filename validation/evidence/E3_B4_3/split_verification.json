@@ -1,0 +1,47 @@
+{
+  "split_id": "6fd889f2901d0ca1d45469f1aab24ea01030a95213bbf77fcffde299f9573f2f",
+  "file_sha256": "57fdef99314328a153b0ffc76c0c51e69a9215f4870c19a8e9a55b5f39dd905e",
+  "seed": 42,
+  "train_size": 45000,
+  "validation_size": 5000,
+  "overlap": 0,
+  "coverage": 50000,
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "class_counts": {
+    "train": [
+      4512,
+      4488,
+      4468,
+      4529,
+      4529,
+      4486,
+      4493,
+      4500,
+      4496,
+      4499
+    ],
+    "validation": [
+      488,
+      512,
+      532,
+      471,
+      471,
+      514,
+      507,
+      500,
+      504,
+      501
+    ]
+  }
+}

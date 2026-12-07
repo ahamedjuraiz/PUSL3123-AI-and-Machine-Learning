@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "key": [
+    "E3-DROPOUT",
+    42
+  ],
+  "manifest_sha256": "5ddd25a40a00b812c71809c4d901a8d7b546dbe34bd498587039069ec2c84f46",
+  "mode": "preflight",
+  "previous_ack_sha256": null,
+  "run_id": "08c9810e44dd4120a5020eb256efa0a2",
+  "schema": 1,
+  "source_commit": "96b1954f0f572147584a39745a190959cec9f9f3"
+}

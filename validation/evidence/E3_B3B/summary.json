@@ -1,0 +1,13 @@
+{
+  "archive_sha256": "674489bed2789cbe3458bd0ce4b9926d93cdd3e8b9c475ed20d5ad4bf3dd0893",
+  "commit": "8a8d47c898d0fef61dc1768882f3360a59c2cca1",
+  "completed": true,
+  "formal_training": false,
+  "manifest_sha256": "745a517b896839b5a107b624a45520bc0c8581b4c100c246ba2b9ad4b730a6c3",
+  "mode": "committed_source_verification_only",
+  "negative_checks_passed": 6,
+  "official_test_access": false,
+  "tree": "5bdce89eabdcaeabe21719e3f4bcde5e746960aa",
+  "utc": "2026-12-06T01:56:29.665856+00:00",
+  "verified_files": 248
+}

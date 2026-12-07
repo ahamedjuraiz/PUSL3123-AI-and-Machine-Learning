@@ -1,0 +1,13 @@
+{
+  "index": 3,
+  "key": [
+    "E3-AUG",
+    42
+  ],
+  "manifest_sha256": "e993f1a57822e277ced8ea953e73d80e06e4e1059a8db1093894497a9925e32d",
+  "mode": "train",
+  "previous_ack_sha256": "ec84094bb7245284fc0115a3b4e6a8f4350559cd078bc878e4265b6caa7d92ab",
+  "run_id": "210c02be58a948e99ddd7ecef157cc2e",
+  "schema": 1,
+  "source_commit": "15100b17e610491a8c33b8bc1ede9293ef45a7fc"
+}

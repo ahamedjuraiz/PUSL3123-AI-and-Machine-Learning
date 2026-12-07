@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /content/e3_regression__q0gluel
+plugins: platformdirs-4.14.8, anyio-4.16.0, typeguard-4.6.1, langsmith-0.16.1
+collecting ... collected 12 items
+
+tests/test_regularisation.py::test_frozen_settings PASSED                [  8%]
+tests/test_regularisation.py::test_architecture[E3-BASE-BaselineCNN] PASSED [ 16%]
+tests/test_regularisation.py::test_architecture[E3-DROPOUT-DropoutCNN] PASSED [ 25%]
+tests/test_regularisation.py::test_architecture[E3-AUG-BaselineCNN] PASSED [ 33%]
+tests/test_regularisation.py::test_dropout_modes_and_placement PASSED    [ 41%]
+tests/test_regularisation.py::test_eval_baseline_equivalence PASSED      [ 50%]
+tests/test_regularisation.py::test_finite_gradients_and_optimizer_updates[DropoutCNN] PASSED [ 58%]
+tests/test_regularisation.py::test_finite_gradients_and_optimizer_updates[BaselineCNN] PASSED [ 66%]
+tests/test_regularisation.py::test_augmentation_settings PASSED          [ 75%]
+tests/test_regularisation.py::test_transform_order_and_seed PASSED       [ 83%]
+tests/test_regularisation.py::test_saved_split PASSED                    [ 91%]
+tests/test_regularisation.py::test_actual_augmentation_isolated PASSED   [100%]
+
+- generated xml file: /content/e3_regression_evidence_h480i4_q/e3_regression.xml -
+============================= 12 passed in 10.15s ==============================

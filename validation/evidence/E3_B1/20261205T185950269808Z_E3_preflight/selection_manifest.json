@@ -1,0 +1,20 @@
+{
+  "run_id": "20261205T185950269808Z_E3_preflight",
+  "mode": "preflight",
+  "entries": [
+    {
+      "condition": "E3-DROPOUT",
+      "seed": 42,
+      "selected_epoch": 1,
+      "checkpoint": "E3-DROPOUT/42/selected.pt",
+      "sha256": "9fdd07ca0f1ded3708bd7e6ba1a2c2396cc2892e2a7838639b9c2079fb64ddfc"
+    },
+    {
+      "condition": "E3-AUG",
+      "seed": 42,
+      "selected_epoch": 1,
+      "checkpoint": "E3-AUG/42/selected.pt",
+      "sha256": "3094d7b90602d1d41cdf5ba2d414ee0a30ca998f1b5ce606c1a5e1d39640296a"
+    }
+  ]
+}

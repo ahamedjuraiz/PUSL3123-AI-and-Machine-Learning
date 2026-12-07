@@ -1,0 +1,22 @@
+{
+  "base_archive_sha256": "4d477493e59f88879c07fb8cdcb413c6e2ceb1baaef034de5fbae7698d6fe894",
+  "base_commit": "ac23bf21ac2f12491e89cf389c646ef48b4008d6",
+  "colab_verified": false,
+  "dependency_reconciliation_verified": false,
+  "formal_release": false,
+  "formal_training": false,
+  "frozen_files": 14,
+  "mocked_formal_control_flow": true,
+  "official_test_access": false,
+  "prior_evidence_hashes": 140,
+  "source_hashes": {
+    "src/e3_durable.py": "b205b1fdabb261d3ea71c8b613396fb62fe31e01590e3bbeac9f3400c858eb2f",
+    "src/e3_experiment.py": "53a595bcdc1487a91f7577450d0626ffe9d831e90d3f57e614c661093cdd810f",
+    "src/e3_schedule.py": "7aee969152a213743c100d6f1817e256f93c059b1b7f332e44928df2bd47deb8",
+    "tests/test_e3_schedule.py": "57c0d2671033a838eb5c1146c70f4f61be6a2f255d073ddf0fe7155766586a12",
+    "validation/Exercise_3_B5_3_Safeguards_Check.ipynb": "6db5cee9fd598a465719528c623b29ae7a630d12e4aa47b78589ae083e38d0f5"
+  },
+  "synthetic_campaign_runs": 6,
+  "tests_passed": 69,
+  "windows_verified": false
+}
