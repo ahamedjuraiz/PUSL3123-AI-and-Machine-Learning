@@ -95,3 +95,6 @@ E2 mean test accuracy 71.33 ± 0.48%, clean train–test gap 12.05 ± 2.45 pp an
 
 ### 2026-12-07 — E2 matched official comparison ready
 PR #43 reproduces the verified E1/E2 official CSV evidence: test accuracy 52.47 ± 0.31% versus 71.33 ± 0.48%, paired CNN advantage 18.87 ± 0.19 pp; clean train–test gaps 21.00 ± 4.10 versus 12.05 ± 2.45 pp. All ± sample SD, n=3. Use original full-precision CSVs and paired results, not synthetic outputs. E4 depth report evidence unchanged; owner review and final PDF remain pending.
+
+### 2026-12-07 — E3 integration status
+PR #36 merged source and evidence, not approval of the original early E3 test evaluation. E3 comparative tables and graphs are available in the repository, but E3 held-out register fields remain blank. Keep master report E3 test findings pending until the documented acceptance and restoration review are complete. Final report and ZIP approval remain open.
