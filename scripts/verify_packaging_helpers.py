@@ -1,4 +1,5 @@
-import importlib.util, sys, types, tempfile, json, hashlib, unittest
+import importlib.util, sys, types, tempfile, json, hashlib, unittest, zipfile
+from unittest.mock import patch
 from pathlib import Path, PurePosixPath
 legacy=types.ModuleType('prepare_submission_candidate')
 legacy.NOTEBOOKS=('Exercise_1_MLP_Submission.ipynb','Exercise_2_CNN_Portable.ipynb','Exercise_3_Regularisation.ipynb','Exercise_4_Width_and_Depth.ipynb')
@@ -31,8 +32,17 @@ class Checks(unittest.TestCase):
         with self.assertRaises(ValueError): m.build(self.root,self.root/'x.zip',None,None,None,'0'*40)
         self.assertFalse((self.root/'x.zip').exists())
     def test_acceptance(self):
-        release=self.root/m.RELEASE;release.parent.mkdir();release.write_text('{}');decision=self.root/'docs/decision.md';decision.parent.mkdir();decision.write_text('synthetic fixture only');a=self.root/m.ACCEPTANCE;a.write_text(json.dumps({'status':'ACCEPTED_EXISTING_E3_TEST_RESULTS','approved_by':list(m.MEMBERS),'no_test_driven_changes':True,'historical_release_deviation_acknowledged':True,'release_sha256':m.digest(release),'selection_sha256':m.SELECTION_SHA,'test_zip_sha256':m.TEST_SHA,'restoration_sha256':m.F1_SHA,'decision_reference':'docs/decision.md'}));self.assertEqual(m.check_acceptance(self.root,m.digest(a)),Path('docs/decision.md'))
+        release=self.root/m.RELEASE;release.parent.mkdir();release.write_text('{}');self.addCleanup(setattr,m,'RELEASE_SHA',m.RELEASE_SHA);m.RELEASE_SHA=m.digest(release);decision=self.root/'docs/decision.md';decision.parent.mkdir();decision.write_text('synthetic fixture only');a=self.root/m.ACCEPTANCE;a.write_text(json.dumps({'status':'ACCEPTED_EXISTING_E3_TEST_RESULTS','approved_by':list(m.MEMBERS),'no_test_driven_changes':True,'historical_release_deviation_acknowledged':True,'release_sha256':m.digest(release),'selection_sha256':m.SELECTION_SHA,'test_zip_sha256':m.TEST_SHA,'restoration_sha256':m.F1_SHA,'decision_reference':'docs/decision.md'}));self.assertEqual(m.check_acceptance(self.root,m.digest(a)),Path('docs/decision.md'))
         with self.assertRaises(ValueError): m.check_acceptance(self.root,'0'*64)
         x=json.loads(a.read_text());x['no_test_driven_changes']=False;a.write_text(json.dumps(x))
         with self.assertRaises(ValueError): m.check_acceptance(self.root,m.digest(a))
+    def test_e1_repack(self):
+        payload=b'original data'; expected={'a.txt':hashlib.sha256(payload).hexdigest()};bundle=self.root/'e1.zip'
+        with zipfile.ZipFile(bundle,'w') as z: z.writestr(m.E1+'/a.txt',payload)
+        stage=self.root/'stage';stage.mkdir()
+        with patch.object(m,'E1_BUNDLE_SHAS',{m.digest(bundle)}):
+            m.add_verified_e1_bundle(bundle,stage,expected)
+            self.assertEqual((stage/'checkpoints'/m.E1/'a.txt').read_bytes(),payload)
+            with self.assertRaises(ValueError): m.add_verified_e1_bundle(bundle,self.root/'bad',{'a.txt':'0'*64})
+        with self.assertRaises(ValueError): m.add_verified_e1_bundle(bundle,self.root/'untrusted',expected)
 if __name__=='__main__': unittest.main(verbosity=2)

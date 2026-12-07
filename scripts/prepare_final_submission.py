@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Build a gated four-notebook audit candidate; never grant submission approval."""
 import argparse
+import ast
 import csv
 import hashlib
 import json
 import re
 import shutil
+import stat
 import tempfile
 import zipfile
 from pathlib import Path
@@ -22,6 +24,11 @@ ACCEPTANCE = Path('configs/e3_existing_test_acceptance.json')
 SELECTION_SHA = 'c3326355960e891302f5b612be414f5f6077d21ec7ec6e8b28d4a4fabdb62be0'
 TEST_SHA = '34ab66ead82541b996ba6c04778feaf3c29b504a69d2efa8e3ed648ba4249683'
 F1_SHA = 'ed02d9f403ca890c9709d8a2f5a3da32fa7841362c8db0d6046efab73a696121'
+RELEASE_SHA = '4bf717d4e57638f4a1e17ecc27538aee0766e1fcd7028ba7d013a33b31054851'
+E1_BUNDLE_SHAS = {
+    '3722dbb3e713a54571939ddc36b8e6900a59bb60b5f19fc92fbf66f0f1b9c4a8',
+    '68d0865a61c020e218b4465d9e69ca650ae23dabf467d6a985da8285ac47de9a',
+}
 MEMBERS = {'Juraiz', 'Shamha', 'Amandi'}
 SEEDS = {42, 123, 2026}
 
@@ -75,10 +82,42 @@ def verify_manifest(root, manifest_path):
     return len(entries)
 
 
+def e1_member_inventory(notebook):
+    nb = read(notebook)
+    lines = [line.strip() for cell in nb['cells'] if cell['cell_type'] == 'code'
+             for line in ''.join(cell['source']).splitlines()]
+    matches = [line for line in lines if line.startswith('original_hashes = json.loads(')]
+    require(len(matches) == 1, 'Pinned E1 member inventory missing or ambiguous')
+    literal = matches[0].removeprefix('original_hashes = json.loads(').removesuffix(')')
+    entries = json.loads(ast.literal_eval(literal))
+    require(len(entries) == 23 and all(re.fullmatch(r'[0-9a-f]{64}', h) for h in entries.values()), 'Invalid E1 member inventory')
+    for name in entries:
+        safe_name(name)
+    return entries
+
+
+def add_verified_e1_bundle(bundle, stage, expected):
+    require(digest(bundle) in E1_BUNDLE_SHAS, 'Unrecognised original E1 ZIP digest')
+    with zipfile.ZipFile(bundle) as z:
+        files = [i for i in z.infolist() if not i.is_dir()]
+        names = {E1+'/'+name for name in expected}
+        require(len(files) == len(expected) and {i.filename for i in files} == names and z.testzip() is None, 'E1 ZIP inventory/CRC mismatch')
+        for i in files:
+            safe_name(i.filename)
+            require(not stat.S_ISLNK(i.external_attr >> 16), 'E1 ZIP symlink forbidden')
+            payload = z.read(i)
+            require(hashlib.sha256(payload).hexdigest() == expected[i.filename.removeprefix(E1+'/')], f'E1 original member mismatch: {i.filename}')
+            dst = stage / 'checkpoints' / i.filename
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            with dst.open('xb') as f:
+                f.write(payload)
+
+
 def check_acceptance(root, trusted):
     p = safe_file(root, ACCEPTANCE)
     require(re.fullmatch(r'[0-9a-f]{64}', trusted or '') and digest(p) == trusted, 'Independent acceptance hash required')
     a = read(p)
+    require(digest(safe_file(root, RELEASE)) == RELEASE_SHA, 'Corrected release hash mismatch')
     require(a.get('status') == 'ACCEPTED_EXISTING_E3_TEST_RESULTS' and set(a.get('approved_by', [])) == MEMBERS, 'Explicit group acceptance missing')
     require(a.get('no_test_driven_changes') is True and a.get('historical_release_deviation_acknowledged') is True, 'Chronology/deviation confirmation missing')
     require(a.get('release_sha256') == digest(safe_file(root, RELEASE)) and a.get('selection_sha256') == SELECTION_SHA and a.get('test_zip_sha256') == TEST_SHA and a.get('restoration_sha256') == F1_SHA, 'Acceptance evidence binding mismatch')
@@ -157,10 +196,10 @@ def build(root, output, trusted, e1_bundle, e2_bundle, source_ref):
             before = digest(p)
             p.write_text(json.dumps(normalise_ids(check_notebook(p)), indent=1, ensure_ascii=False)+'\n', encoding='utf-8')
             identities[n] = {'source_sha256':before,'package_sha256':digest(p)}
-        add_bundle(e1_bundle, E1, stage)
+        add_verified_e1_bundle(e1_bundle, stage, e1_member_inventory(stage / 'notebooks' / NOTEBOOKS[0]))
         add_bundle(e2_bundle, E2, stage)
         shutil.copyfile(safe_file(root, 'docs/FINAL_SUBMISSION_README.md'), stage / 'README.md')
-        state = {'status':'AUDIT_CANDIDATE_NOT_FOR_SUBMISSION','source_ref_reported':source_ref,'notebooks':identities,'final_submission_approved':False,'acceptance_sha256':trusted,'clean_execution':'NOT CHECKED'}
+        state = {'status':'AUDIT_CANDIDATE_NOT_FOR_SUBMISSION','source_ref_reported':source_ref,'notebooks':identities,'final_submission_approved':False,'acceptance_sha256':trusted,'clean_execution':'NOT CHECKED','e1_original_bundle_sha256':digest(e1_bundle),'e2_original_bundle_sha256':digest(e2_bundle)}
         (stage / 'package_status.json').write_text(json.dumps(state, indent=2)+'\n')
         require(len(list(stage.rglob('*.ipynb'))) == 4, 'Exactly four notebooks required')
         manifest = {p.relative_to(stage).as_posix():digest(p) for p in sorted(stage.rglob('*')) if p.is_file()}
