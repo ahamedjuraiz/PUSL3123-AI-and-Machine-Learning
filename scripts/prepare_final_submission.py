@@ -20,7 +20,7 @@ FROZEN_PROTOCOL = Path('provenance/e3_frozen/EXPERIMENT_PROTOCOL.md')
 RELEASE = Path('configs/heldout_group_release_2026-12-06.json')
 E3_TEST = Path('results/test/E3_REGULARISATION/E3_TEST_RESULTS_wv3tzaex.zip')
 E3_F1 = Path('validation/evidence/E3_F1/E3_Independent_Metric_Verification.zip')
-ACCEPTANCE = Path('configs/e3_existing_test_acceptance.json')
+ACCEPTANCE = Path('configs/e3_existing_test_acceptance_2026-12-07.json')
 SELECTION_SHA = 'c3326355960e891302f5b612be414f5f6077d21ec7ec6e8b28d4a4fabdb62be0'
 TEST_SHA = '34ab66ead82541b996ba6c04778feaf3c29b504a69d2efa8e3ed648ba4249683'
 F1_SHA = 'ed02d9f403ca890c9709d8a2f5a3da32fa7841362c8db0d6046efab73a696121'
@@ -119,8 +119,9 @@ def check_acceptance(root, trusted):
     a = read(p)
     require(digest(safe_file(root, RELEASE)) == RELEASE_SHA, 'Corrected release hash mismatch')
     require(a.get('status') == 'ACCEPTED_EXISTING_E3_TEST_RESULTS' and set(a.get('approved_by', [])) == MEMBERS, 'Explicit group acceptance missing')
-    require(a.get('no_test_driven_changes') is True and a.get('historical_release_deviation_acknowledged') is True, 'Chronology/deviation confirmation missing')
-    require(a.get('release_sha256') == digest(safe_file(root, RELEASE)) and a.get('selection_sha256') == SELECTION_SHA and a.get('test_zip_sha256') == TEST_SHA and a.get('restoration_sha256') == F1_SHA, 'Acceptance evidence binding mismatch')
+    require(a.get('no_test_driven_changes_confirmed') is True and a.get('original_group_approval_verified') is False and a.get('repeat_evaluation_authorised') is False, 'Chronology/deviation confirmation missing')
+    require(len(a.get('approved_by', [])) == 3, 'Duplicate approval names')
+    require(a.get('release_sha256') == digest(safe_file(root, RELEASE)) and a.get('selection_sha256') == SELECTION_SHA and a.get('test_zip_sha256') == TEST_SHA and a.get('restoration_audit_sha256') == F1_SHA, 'Acceptance evidence binding mismatch')
     decision = Path(safe_file(root, a['decision_reference']).relative_to(root))
     require(decision.parts[0] == 'docs' and decision.suffix == '.md', 'Decision reference must be a committed Markdown record in docs/')
     return decision
