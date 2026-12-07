@@ -1,0 +1,4 @@
+condition,Training Accuracy (%),Validation Accuracy (%),Test Accuracy (%),Generalisation Gap (pp),Test Loss,Parameters
+Baseline CNN,83.38 ± 2.93,71.68 ± 0.72,71.33 ± 0.48,12.05 ± 2.45,0.8821 ± 0.0096,60362
+Dropout,79.17 ± 0.33,73.14 ± 0.75,72.98 ± 0.19,6.19 ± 0.19,0.7893 ± 0.0070,60362
+Augmentation,74.01 ± 0.67,71.93 ± 0.23,72.38 ± 0.51,1.63 ± 0.59,0.8015 ± 0.0156,60362

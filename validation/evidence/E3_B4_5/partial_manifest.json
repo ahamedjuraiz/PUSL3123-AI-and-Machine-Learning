@@ -1,0 +1,10 @@
+{
+  "E3-DROPOUT/42/epoch_rows.json": "014e0662606004bce681e0bd29373765e41a284795d73fdf7df5288c48cdb3b9",
+  "E3-DROPOUT/42/history.json": "9f78da64918a48511b0b7b574381d08182293455a69131d5e978f76aa38edbe8",
+  "E3-DROPOUT/42/selected.pt": "32aa8f633cf9a1be898948d3bad72a8166afa23dc2ede177400131b6869b14a7",
+  "E3-DROPOUT/42/selected_metrics.json": "a132fb681e9b5183998ac0bf81a6708d5373e034bd3db678b0c9846c4b4bb4db",
+  "configuration.json": "2c1fa4dc3a0c2a6e55471ca1fb885952fe1e258c9171763ee26848230d8176b1",
+  "environment.json": "4ab0e9e9a9289d282cabf2b5a78a3253e9bc009985091bac8b014c5dc7120be7",
+  "failure.json": "fcd6745e51415afb2da01f705b340381e20333066d90c23af925d2f5f78d5391",
+  "progress.json": "78c60f83f6daad6dd5b2cd10753a058485d566a7f9d79afd4443c3e4b2b7877f"
+}

@@ -1,0 +1,34 @@
+{
+  "archive_sha256": "72023f926bdfbf9a501977eaef5e23a0f00dc6bc6d206ed91031f441db1430e4",
+  "condition": "E3-DROPOUT",
+  "files": {
+    "E3-DROPOUT/2026/epoch_rows.json": "39e5db461d55a0d1fd6a901996e4d59fdeacac47231893442f3344add07225a3",
+    "E3-DROPOUT/2026/history.json": "56320bcc84ae0e535fc7da851df9c92ec4652037c49b95b203bad17eb10d183c",
+    "E3-DROPOUT/2026/selected.pt": "05e376196103c6ae57cb74fe8abea65c689eb7f644f0faf46d9cb3375bf5c7f1",
+    "E3-DROPOUT/2026/selected_metrics.json": "768adde7780227fa15fa6679508535d643f1346376be3b1968829ad28cd7d312",
+    "configuration.json": "4e1694032289a24c5b248aaa8fd2b7e16982fa5dfa1bdd6ea36beb452bf39dd6",
+    "environment.json": "a36adcbf885a6cb472535ad04196cf91c16a56617a7be8ec40110820d8ee26b0",
+    "epoch_metrics.csv": "df13caed9424a387e26eaad7eb1ea907aef97e975cf4c727428a9db6cf2df271",
+    "progress.json": "30120815c245edcfff591768aad72718cf5d5bae19694994cc90c35f8f5d058c",
+    "run_summary.json": "473785e476ab39adf3d863c6f9006dcb0689096067c6c4a7918df4905ca6189b",
+    "selected_metrics.csv": "31a358de73421f5e9568fd38da30c089bbdb7cf64a6aba9d02f6016629e46af5",
+    "selection_manifest.json": "765cdc03d3795910cd04040f1c13ef117890b3e43e1612fdd263c6c17d5afa7c",
+    "sha256_manifest.json": "1550b694a0e16bf67ea3f70cb87b7d3d4af8db52b3ee888180274f95f79dad2d",
+    "source_provenance.json": "49177ffc19c5e9decf1df45d6d8065811c7e4f45ba608c9c345cd4d8111f4c0d"
+  },
+  "formal_training": true,
+  "identity": {
+    "archive_sha256": "c6f52f308a0405a068081d30e4eef70036360b1c97035ec1efa9b29333831a1b",
+    "commit": "15100b17e610491a8c33b8bc1ede9293ef45a7fc",
+    "files_verified": 363,
+    "formal_training_authorised": true,
+    "frozen_files_verified": 14,
+    "manifest_sha256": "e993f1a57822e277ced8ea953e73d80e06e4e1059a8db1093894497a9925e32d",
+    "tree": "0ad98c595d1b2fed150a1848ec3adc1c74ab6b79"
+  },
+  "mode": "train",
+  "official_test_access": false,
+  "permit_sha256": "3dc9f1b481cdb473e54866aadbbd6237db0ff7b7c44416b99984ab9c5409ee0c",
+  "schema": 1,
+  "seed": 2026
+}

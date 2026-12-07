@@ -1,0 +1,20 @@
+[
+  {
+    "condition": "E3-DROPOUT",
+    "seed": 42,
+    "epoch": 1,
+    "training_loss": 2.9626214504241943,
+    "validation_loss": 2.4414726893107095,
+    "training_accuracy_pct": 4.166666666666666,
+    "validation_accuracy_pct": 8.333333333333332
+  },
+  {
+    "condition": "E3-DROPOUT",
+    "seed": 42,
+    "epoch": 2,
+    "training_loss": 2.202101786931356,
+    "validation_loss": 2.3670712312062583,
+    "training_accuracy_pct": 16.666666666666664,
+    "validation_accuracy_pct": 8.333333333333332
+  }
+]

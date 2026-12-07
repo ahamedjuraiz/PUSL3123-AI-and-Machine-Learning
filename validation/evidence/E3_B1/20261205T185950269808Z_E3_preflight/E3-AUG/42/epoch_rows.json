@@ -1,0 +1,20 @@
+[
+  {
+    "condition": "E3-AUG",
+    "seed": 42,
+    "epoch": 1,
+    "training_loss": 3.130476633707682,
+    "validation_loss": 2.413501262664795,
+    "training_accuracy_pct": 0.0,
+    "validation_accuracy_pct": 8.333333333333332
+  },
+  {
+    "condition": "E3-AUG",
+    "seed": 42,
+    "epoch": 2,
+    "training_loss": 2.285630941390991,
+    "validation_loss": 2.3390280405680337,
+    "training_accuracy_pct": 20.833333333333336,
+    "validation_accuracy_pct": 8.333333333333332
+  }
+]

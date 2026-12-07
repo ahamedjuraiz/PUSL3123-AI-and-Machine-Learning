@@ -1,0 +1,79 @@
+# Preserve byte-level E3 evidence and verified source files.
+validation/evidence/E3_REGRESSION/** -text
+validation/evidence/E3_NOTEBOOK_PREFLIGHT/** -text
+src/e3_experiment.py -text
+tests/test_regularisation.py -text
+notebooks/Exercise_3_Regularisation.ipynb -text
+
+tests/test_e3_experiment.py -text
+validation/evidence/E3_B1/** -text
+
+validation/evidence/E3_B2/** -text
+validation/Exercise_3_B2_Checkpoint_Verification.ipynb -text
+
+# B3 provenance and verification evidence
+src/e3_provenance.py -text
+tests/test_e3_provenance.py -text
+validation/Exercise_3_B3_Determinism_Check.ipynb -text
+validation/evidence/E3_B3/** -text
+
+# B3B committed-source verification evidence
+validation/evidence/E3_B3B/** -text
+validation/Exercise_3_B3B_Provenance_Check.ipynb -text
+
+# B4.1 GPU environment evidence
+validation/evidence/E3_B4_1/** -text
+validation/Exercise_3_B4_1_GPU_Environment_Check.ipynb -text
+
+# B4.2 training-only dataset verification evidence
+validation/evidence/E3_B4_2/** -text
+validation/Exercise_3_B4_2_Data_Preparation_Check.ipynb -text
+
+# B4.3 preprocessing verification evidence
+validation/evidence/E3_B4_3/** -text
+validation/Exercise_3_B4_3_Preprocessing_Check.ipynb -text
+
+# B4.4 real-data GPU smoke evidence
+validation/evidence/E3_B4_4/** -text
+validation/Exercise_3_B4_4_GPU_Smoke_Check.ipynb -text
+
+# B4.5 local storage and recovery evidence
+validation/evidence/E3_B4_5/** -text
+validation/Exercise_3_B4_5_Storage_Write_Check.ipynb -text
+validation/Exercise_3_B4_5_Storage_Recovery_Check.ipynb -text
+
+# B5.1 provenance gate and audit evidence
+tests/test_e3_runner_provenance.py -text
+validation/Exercise_3_B5_1_Provenance_Audit.ipynb -text
+validation/evidence/E3_B5_1_LOCAL/** -text
+validation/evidence/E3_B5_1/** -text
+
+# B5.2 per-run durable export verification
+src/e3_durable.py -text
+tests/test_e3_durable.py -text
+validation/Exercise_3_B5_2_Durable_Write_Check.ipynb -text
+validation/Exercise_3_B5_2_Durable_Recovery_Check.ipynb -text
+validation/evidence/E3_B5_2_LOCAL/** -text
+validation/evidence/E3_B5_2/** -text
+
+# B5.3 final safeguards and local regression evidence
+src/e3_schedule.py -text
+tests/test_e3_schedule.py -text
+validation/Exercise_3_B5_3_Safeguards_Check.ipynb -text
+validation/evidence/E3_B5_3_LOCAL/** -text
+
+# B5.3 operational verification evidence
+validation/evidence/E3_B5_3/** -text
+
+# B5.4 readiness and formal execution entry points
+validation/Exercise_3_B5_4_GPU_Readiness.ipynb -text
+validation/Exercise_3_Formal_Training_Run.ipynb -text
+validation/evidence/E3_B5_4/** -text
+
+# B5.4 release candidate regression evidence
+validation/evidence/E3_B5_4_RELEASE_LOCAL/** -text
+
+# E3 derived aggregate evidence: canonical LF across checkout platforms.
+results/training/E3_REGULARISATION/aggregated_training/*.csv text eol=lf
+results/training/E3_REGULARISATION/aggregated_training/*.json text eol=lf
+results/training/E3_REGULARISATION/aggregated_training/README.md text eol=lf

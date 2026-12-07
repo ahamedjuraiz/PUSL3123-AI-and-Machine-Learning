@@ -1,0 +1,42 @@
+{
+  "mode": "split_preprocessing_verification_only",
+  "completed": true,
+  "checks": {
+    "source_archive": true,
+    "frozen_config": true,
+    "official_archive_checksum": true,
+    "training_only_inventory": true,
+    "training_dataset": true,
+    "sample_tensor": true,
+    "prior_training_inventory": true,
+    "split": true,
+    "independent_normalisation": true,
+    "framework_normalisation": true,
+    "transforms": true,
+    "loaders": true,
+    "final_training_inventory": true,
+    "source_unchanged": true
+  },
+  "required_checks": [
+    "final_training_inventory",
+    "framework_normalisation",
+    "frozen_config",
+    "independent_normalisation",
+    "loaders",
+    "official_archive_checksum",
+    "prior_training_inventory",
+    "sample_tensor",
+    "source_archive",
+    "source_unchanged",
+    "split",
+    "training_dataset",
+    "training_only_inventory",
+    "transforms"
+  ],
+  "formal_training": false,
+  "official_test_access": false,
+  "official_test_extracted": false,
+  "official_test_deserialised": false,
+  "split_preprocessing_verified": true,
+  "utc": "2026-12-06T03:09:57.147491+00:00"
+}

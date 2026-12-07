@@ -1,0 +1,19 @@
+{
+  "starting_commit": "976f9e7f64019318e1808765db4c9801276eac9d",
+  "passed": 69,
+  "failed": 0,
+  "seconds": 18.4,
+  "command": "python -m pytest -q",
+  "formal_release_candidate": true,
+  "formal_training_executed": false,
+  "official_test_access": false,
+  "frozen_files_verified": 14,
+  "tested_implementation_sha256": {
+    "src/e3_durable.py": "a940afc58a18adf5b88a0d538fe7300c9c7a8d71826d46d1e4d61e817658053a",
+    "src/e3_experiment.py": "5b7ea9ab42863dcc518832114605bd1f237221d50e2ab9b86ebdb7585040ad7b",
+    "src/e3_schedule.py": "2b065de767debf7a256193106d16c86d087a3db97246a34d68e7a33080be886c",
+    "tests/test_e3_experiment.py": "356f4500949c8a842bab09618b899226e5764c26cc9b9564843d3cb37d0164a9",
+    "tests/test_e3_runner_provenance.py": "07e7b80b8348aab78df46ecc68091542080f9d1f99cd96f18abeeb0f4f02e734",
+    "tests/test_e3_schedule.py": "c707c55411faab966d4036f41de13a01257f3d56b8295e90fb096b413e7e2e84"
+  }
+}

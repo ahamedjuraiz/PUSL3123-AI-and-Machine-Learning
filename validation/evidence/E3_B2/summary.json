@@ -1,0 +1,15 @@
+{
+  "mode": "synthetic_restoration_only",
+  "snapshot_commit": "1074caf73235dbec0fcbff2a0f125dcbfdf900d2",
+  "snapshot_sha256": "fa28224c3c697932bf146ae4a6f1938b14a93c38bd201753ed631d15dc970c44",
+  "checkpoint_count": 4,
+  "view_count": 8,
+  "passed_views": 8,
+  "completed": true,
+  "loss_rtol": 1e-06,
+  "loss_atol": 1e-07,
+  "accuracy_atol_pp": 1e-10,
+  "official_test_access": false,
+  "retraining": false,
+  "utc": "2026-12-05T19:32:41.925054+00:00"
+}

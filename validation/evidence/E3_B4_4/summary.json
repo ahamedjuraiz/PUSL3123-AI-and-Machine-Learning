@@ -1,0 +1,40 @@
+{
+  "mode": "real_gpu_smoke_only",
+  "completed": true,
+  "checks": {
+    "source_archive": true,
+    "frozen_config": true,
+    "gpu_environment": true,
+    "dependency_review": true,
+    "official_archive_checksum": true,
+    "training_only_inventory": true,
+    "training_dataset": true,
+    "sample_tensor": true,
+    "prior_training_inventory": true,
+    "E3-DROPOUT": true,
+    "E3-AUG": true,
+    "source_unchanged": true,
+    "training_only_final": true
+  },
+  "required": [
+    "source_archive",
+    "frozen_config",
+    "gpu_environment",
+    "dependency_review",
+    "official_archive_checksum",
+    "training_only_inventory",
+    "training_dataset",
+    "sample_tensor",
+    "prior_training_inventory",
+    "E3-DROPOUT",
+    "E3-AUG",
+    "source_unchanged",
+    "training_only_final"
+  ],
+  "source_commit": "e709d481a12208e589f9483adb632330b35f1ff6",
+  "source_archive_sha256": "de81cc7f2b11409c007168fc06cf467eafd055e34b5206083c9c876aff0d18c4",
+  "formal_training": false,
+  "official_test_access": false,
+  "review_required": true,
+  "completed_utc": "2026-12-06T03:28:05.846085+00:00"
+}

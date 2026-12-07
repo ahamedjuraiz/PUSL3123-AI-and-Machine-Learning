@@ -1,0 +1,14 @@
+{
+  "E3-AUG/42/history.json": "0d080c9ad3a0e05f0d76025075cd15c95d76b0a25d4ecb61f703d30b4c385b3e",
+  "E3-AUG/42/selected.pt": "f452e980f645da1bfd3a3ba908975cbfefdf2f0fbd758380f56936d699194eee",
+  "E3-AUG/42/selected_metrics.json": "83c82f3a990635816c05dab629f293bdb7cbeb1cf54de62eb8977496e5f1886f",
+  "E3-DROPOUT/42/history.json": "209544bef9e3a9c83076d2d1d8a436b03b5279efdc8f255edd779be3b1e93216",
+  "E3-DROPOUT/42/selected.pt": "8d5bf5f4999c88dcc0013ae84b26d6056de05c3cb8f5cdffb750c3805d0e57a7",
+  "E3-DROPOUT/42/selected_metrics.json": "dd6d3830e348e2a9fd6643fa51c15609a369f70a6d38903143f7b6c386653c31",
+  "configuration.json": "5ae025bbc5586e2677add1b15bb8cdd616e582ced5782b74f51a7ebf311fd786",
+  "environment.json": "4ab0e9e9a9289d282cabf2b5a78a3253e9bc009985091bac8b014c5dc7120be7",
+  "epoch_metrics.csv": "776ca670759b9ddf5e7b70ffb64a20a418bb4a83380f2e67d0fc6c0385c3d2ba",
+  "run_summary.json": "a7ff63b888df6f14ddce84ca948dfed3d50a5ea82ad36395ffda371c28b25c31",
+  "selected_metrics.csv": "c716a2335485a036c4a5c01bdb8154590c24d82bdd9bc38e2308925734af4542",
+  "selection_manifest.json": "ab6b017e097aaf97b021944c7ff27dd68e553a6f8f7684f7d483b34e4843b22b"
+}

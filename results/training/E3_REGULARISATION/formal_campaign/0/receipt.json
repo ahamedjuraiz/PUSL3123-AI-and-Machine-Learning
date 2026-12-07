@@ -1,0 +1,34 @@
+{
+  "archive_sha256": "4d664f14dc9998fe85584bdd40573eaf3744934d5693b2921821c9d595ec6cfb",
+  "condition": "E3-DROPOUT",
+  "files": {
+    "E3-DROPOUT/42/epoch_rows.json": "aff7f3f013d57c3e94ed4fdc9c3ebda318d4d2ae3f5a5f69a4ae8eab50cdda74",
+    "E3-DROPOUT/42/history.json": "699aebdde1ae6872e761c5164c89055743eb29d06a2fc3f1c7f2f495e4876983",
+    "E3-DROPOUT/42/selected.pt": "ec794c5b64ac359afa82731281849b3a7103e14436cb2afd4ad708321598e715",
+    "E3-DROPOUT/42/selected_metrics.json": "0ce6a20c3715e629db89364ef6c9a4f44338bc814eadb758a1a525282bf0b2a7",
+    "configuration.json": "8475333fc4006d0d248dde7acedf208402c17cb0f0527b409b23cd00194d4dd6",
+    "environment.json": "a36adcbf885a6cb472535ad04196cf91c16a56617a7be8ec40110820d8ee26b0",
+    "epoch_metrics.csv": "46bdb92d693fdcfa378b01d527ee8207c48f6228a74377554d964db207cd1c71",
+    "progress.json": "fbdfb6a69638831d33731c6407b052a1d2d3b456d6fa9807e9c6df4f45744d96",
+    "run_summary.json": "ba956e832116648e73b78ac25f25e899ba997a9a102c73bd77044ded5553c194",
+    "selected_metrics.csv": "0172b715d03cde96913474736164c3dd2df74b87f0a83334f79a54100582bbcb",
+    "selection_manifest.json": "599fd371bcaa1e15606ca11db077c0bb7124f5d48dcb6ad3ba8b1ab9af66a855",
+    "sha256_manifest.json": "9999f31a0996620eb699c199815a6e58635db389b72fd654df8be3d9b1fc928a",
+    "source_provenance.json": "49177ffc19c5e9decf1df45d6d8065811c7e4f45ba608c9c345cd4d8111f4c0d"
+  },
+  "formal_training": true,
+  "identity": {
+    "archive_sha256": "c6f52f308a0405a068081d30e4eef70036360b1c97035ec1efa9b29333831a1b",
+    "commit": "15100b17e610491a8c33b8bc1ede9293ef45a7fc",
+    "files_verified": 363,
+    "formal_training_authorised": true,
+    "frozen_files_verified": 14,
+    "manifest_sha256": "e993f1a57822e277ced8ea953e73d80e06e4e1059a8db1093894497a9925e32d",
+    "tree": "0ad98c595d1b2fed150a1848ec3adc1c74ab6b79"
+  },
+  "mode": "train",
+  "official_test_access": false,
+  "permit_sha256": "56b3bff26ee86955a76c200c4c069b8c9bae9a08d4f077b8e49e3d9a4e01c906",
+  "schema": 1,
+  "seed": 42
+}

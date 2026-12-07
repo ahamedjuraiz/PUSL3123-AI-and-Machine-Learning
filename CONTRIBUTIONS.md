@@ -37,6 +37,89 @@ Categories: implementation, experiments, validation, analysis, writing, integrat
 ### E2 portable task evidence — member confirmation pending
 Shamha's allocated E2 work now has a tested portable candidate, original checkpoint bundle and verification handover (`docs/EXERCISE_2_PORTABLE_HANDOVER.md`). These records establish task outputs, not personal execution or individual contribution claims. Each member must confirm their actual implementation, experimental, analytical, writing and review contributions before the final declaration.
 
+### E3 development evidence — 2026-12-05 (member confirmation pending)
+
+| Date | Member | Category | Actual contribution | Evidence (commit / notebook) | Reviewer / verification |
+|---|---|---|---|---|---|
+| 2026-12-05 | Amandi | implementation / validation | Integrated dropout CNN and executed environment and synthetic model checks; saved outputs | `5bef025`; `validation/Amandi_E3_Environment_Check.ipynb`; `validation/Exercise_3_Dropout_Model_Check.ipynb` | Saved evidence and commit inventory; member confirmation required |
+| 2026-12-05 | Amandi | implementation / validation | Integrated training-only augmentation helper and executed synthetic isolation/configuration checks | `ca4c26f`; `validation/Exercise_3_Augmentation_Check.ipynb` | Saved evidence and commit inventory; member confirmation required |
+| 2026-12-05 | Amandi | validation / reproducibility | Executed regression notebook, corrected missing archive dependency, saved successful logs and XML reports | `731c0f2`; `validation/Exercise_3_Regression_Check.ipynb`; `validation/evidence/E3_REGRESSION/` | 12 E3 and 48 total passing tests recorded; member confirmation required |
+| 2026-12-05 | Amandi | implementation / validation | Integrated experiment runner and portable notebook; executed two synthetic fits and preserved outputs and checkpoints | `165c6c4`; `validation/Exercise_3_Notebook_Preflight.ipynb`; `validation/evidence/E3_NOTEBOOK_PREFLIGHT/` | Saved execution, four epoch rows, two selections; member confirmation required |
+| 2026-12-05 | Amandi | reproducibility | Applied scoped Git attributes, restaged evidence and verified committed tree against staged archive | `8d06771`; tree `c50a8aa690a90fa0ccac661a8bab3f8045b74e0c` | 18 evidence checksums and both 30-entry source manifests match; member confirmation required |
+
+No formal E3 CIFAR-10 training, held-out evaluation, assessed findings, report integration or peer review is claimed here. Confirm personal implementation decisions and understanding before final contribution declaration.
+
+### E3 B1/B2 verification — 2026-12-05 UTC
+- Amandi confirmed on 2026-12-05 that the five preceding E3 development contribution entries accurately reflect her actual work.
+- Amandi (integration / validation): applied B1 runner update, executed Colab preflight, preserved regression and synthetic run evidence, committed and exported snapshot `1074caf`; 55 tests and two synthetic fits recorded.
+- Amandi (validation / reproducibility): executed independent B2 restoration notebook in Colab and exported evidence; four checkpoints and eight views reproduced exactly, without retraining. Evidence: `validation/Exercise_3_B2_Checkpoint_Verification.ipynb` and `validation/evidence/E3_B2/` (commit pending).
+- New contribution entries require member confirmation. No formal training, held-out evaluation, peer review or assessed report writing claimed.
+
+### E3 B3A verification — 2026-12-05 UTC
+- Amandi confirmed the B1/B2 contribution entries accurately reflect her actual work.
+- Amandi (integration / validation): applied the provenance helper/test update, checked protected files and historical snapshot hash, executed the B3 Colab notebook and exported deterministic verification evidence. Recorded 63 passing tests, 12 synthetic fits and six passing repeat pairs. Evidence: `validation/Exercise_3_B3_Determinism_Check.ipynb`, `validation/evidence/E3_B3/` (commit pending). New entry requires member confirmation. No formal training, official test evaluation, peer review or assessed report writing claimed.
+
+### E3 B3B verification — 2026-12-06 UTC
+- Amandi confirmed the B3A contribution entry accurately reflects her actual work.
+- Amandi (validation / reproducibility): executed local provenance export, preserved failed attempt, checked Git configuration and retried with temporary line-ending settings; executed independent Colab provenance notebook and exported verification evidence. Evidence: `validation/Exercise_3_B3B_Provenance_Check.ipynb`, `validation/evidence/E3_B3B/`. Recorded 248 verified files and six rejection checks. New entry requires member confirmation. No formal training, official evaluation, peer review or assessed writing claimed.
+
+### E3 B4.1 verification — 2026-12-06 UTC
+- Amandi confirmed her B3B contribution entry accurately reflects her actual work.
+- Amandi (validation / reproducibility): checked feature branch and committed archive digest, executed B4.1 GPU environment notebook in Colab, recorded package inventory and dependency issue, and exported synthetic CUDA compatibility evidence. Evidence: `validation/Exercise_3_B4_1_GPU_Environment_Check.ipynb`, `validation/evidence/E3_B4_1/`. New entry requires member confirmation. No formal training, official evaluation, peer review or assessed writing claimed.
+
+### E3 B4.2 verification — 2026-12-06 UTC
+- Amandi confirmed her B4.1 contribution entry accurately reflects her actual work.
+- Amandi (validation / reproducibility): verified feature branch and committed source archive digest, executed the B4.2 Colab training-only dataset preparation notebook and exported dataset inventory and verification evidence. Evidence: `validation/Exercise_3_B4_2_Data_Preparation_Check.ipynb`, `validation/evidence/E3_B4_2/`. New entry requires member confirmation. No formal training, official evaluation, peer review or assessed report writing claimed.
+
+### E3 B4.3 verification — 2026-12-06 UTC
+- Amandi confirmed her B4.2 contribution entry accurately reflects her actual work.
+- Amandi (validation / reproducibility): checked feature branch and source snapshot digest, executed preprocessing verification in Colab, reported the initial Cell 3 assertion failure, executed the corrected notebook and exported evidence. Evidence: `validation/Exercise_3_B4_3_Preprocessing_Check.ipynb`, `validation/evidence/E3_B4_3/`. New entry requires member confirmation. No formal training, official evaluation, peer review or assessed report writing claimed.
+
+### E3 B4.4 verification — 2026-12-06 UTC
+- Amandi confirmed her B4.3 contribution entry accurately reflects her actual work.
+- Amandi (validation / reproducibility): checked feature branch and committed snapshot digest, executed B4.4 real-data GPU smoke notebook in Colab, and exported optimisation, evaluation, checkpoint and dependency evidence. Evidence: `validation/Exercise_3_B4_4_GPU_Smoke_Check.ipynb`, `validation/evidence/E3_B4_4/`. New entry requires member confirmation. No formal training, official evaluation, peer review or assessed report writing claimed.
+
+### E3 B4.5 verification — 2026-12-06 UTC
+- Amandi confirmed her B4.4 contribution entry accurately reflects her actual work.
+- Amandi (validation / reproducibility): reported the Drive authentication failure and repeated the isolated authentication check; executed revised local-storage write notebook, downloaded the payload and receipt, verified both SHA-256 values on Windows, executed recovery notebook and exported compact recovery evidence. Evidence: `validation/Exercise_3_B4_5_Storage_Write_Check.ipynb`, `validation/Exercise_3_B4_5_Storage_Recovery_Check.ipynb`, `validation/evidence/E3_B4_5/`. New entry requires member confirmation. No formal training, official test evaluation, peer review or assessed report writing claimed.
+
+### E3 B5.1 preparation — 2026-12-06 UTC
+- Amandi confirmed her B4.5 contribution entry accurately reflects her actual work.
+- B5.1 contribution entry pending actual member execution and confirmation; no new implementation, training, evaluation or peer-review contribution attributed here.
+
+### E3 B5.1 verification — 2026-12-06 UTC
+- Amandi (integration / validation): integrated the candidate package on her feature branch, checked file inventory and Git attributes, committed and pushed the candidate, executed the Windows provenance exporter and checksum commands, reported the Colab upload filename mismatch, and executed the successful Colab audit and exported its evidence. Evidence: commit `688b52d`, `validation/Exercise_3_B5_1_Provenance_Audit.ipynb`, `validation/evidence/E3_B5_1/`. Entry requires member confirmation. No formal training, official evaluation, assessed writing or peer review claimed.
+
+### E3 B5.2 preparation — 2026-12-06 UTC
+- Amandi confirmed her B5.1 contribution entry accurately reflects her actual work.
+- B5.2 member contribution pending actual integration and execution; no new member implementation, verification or formal training contribution attributed here.
+
+### E3 B5.2 verification — 2026-12-06 UTC
+- Amandi (integration / validation): integrated the B5.2 candidate, checked Git inventory and attributes, committed and pushed it, exported committed provenance and checked Windows digests, executed the synthetic write notebook and verified the downloaded run ZIP and receipt on Windows. Reported the recovery Cell 2 syntax failure, applied the summary-writing correction, executed the successful recovery notebook and exported compact evidence. Evidence: candidate `0144514`, `validation/Exercise_3_B5_2_Durable_Write_Check.ipynb`, `validation/Exercise_3_B5_2_Durable_Recovery_Check.ipynb`, `validation/evidence/E3_B5_2/`. Entry requires member confirmation. No formal training, official evaluation, assessed writing or peer review claimed.
+
+### E3 B5.3 preparation — 2026-12-06 UTC
+- Amandi confirmed her B5.2 contribution entry accurately reflects her actual work.
+- B5.3 member integration and execution contributions remain pending; no new training, evaluation or peer-review contribution attributed.
+
+### E3 B5.3 verification — 2026-12-06 UTC
+- Amandi (integration / validation): integrated and committed the candidate, checked Git attributes and inventory, exported provenance and checked Windows digests, issued the synthetic permit, verified duplicate and premature reservation rejection, executed Colab regression and synthetic export/recovery, checked Windows download hashes, acknowledged seed 42 and verified next seed 123 reservation. Evidence: candidate `96b1954`, `validation/Exercise_3_B5_3_Safeguards_Check.ipynb`, `validation/evidence/E3_B5_3/`. Entry requires member confirmation. No formal training, official evaluation, assessed writing or peer review claimed.
+
+### E3 B5.4 preparation
+- Amandi confirmed her B5.3 contribution entry accurately reflects her actual work. B5.4 execution and verification contributions remain pending.
+
+### E3 B5.4 readiness verification — 2026-12-06 UTC
+- Amandi integrated and committed the readiness candidate, exported provenance, checked Windows digests, executed the three-cell T4 readiness notebook, saved the executed notebook and verified the downloaded evidence checksum. Entry requires member confirmation. No formal training, official evaluation or peer review claimed.
+
+### E3 formal experiments and correction work — 2026-12-06
+
+| Member | Category | Recorded activity | Evidence / confirmation |
+|---|---|---|---|
+| Amandi | Experiments / integration | Executed six formal training runs in Colab, exported evidence and acknowledged Windows ledger; training archive snapshot supplied | Six original ZIPs, receipts, permits and acknowledgements under `results/training/E3_REGULARISATION/formal_campaign/`; archive integrity verified |
+| Amandi | Evaluation / evidence preservation | Executed six selected-model official test evaluations, preserved original export and recovered executed notebook | `Exercise_3_test_evaluation.ipynb`, `E3_TEST_RESULTS_wv3tzaex.zip`; formal group release not verified, acceptance pending |
+| Amandi | Validation | Reported independent restoration and matching rounded clean-training and validation accuracies | Colab output and reported values; full metric verification ZIP pending |
+| Amandi | Analysis / integration | Coordinating comparative validation analysis, portable notebook and draft PR #36 | Prepared aggregate, figures and notebook available; member to confirm actual review, integration and understanding before attributing final writing or verification |
+
+Historical B5.4 contribution confirmed by Amandi as recorded in conversation; newer entries require member confirmation for final declaration. No unsupported personal authorship, completed report integration, peer review or post-test decision certification claimed. No further formal training or repeated official evaluation authorised.
 - 2026-12-06 — Juraiz executed approved original-checkpoint E1 official test evaluation in matched T4 Colab, saved eight-cell execution and result ZIP; independently verified export and numeric checks recorded in `results/test/E1_MLP/20261203T191855404613Z/VERIFICATION.md`. Confirm actual contribution statement before submission.
 
 - 2026-12-06 — Shamha executed the authorised original CNN checkpoint official evaluation, saved execution and exported evidence; PR #41 merged, audit documented in `docs/EXERCISE_2_OFFICIAL_RESULTS_HANDOVER.md`. Member confirmation required.

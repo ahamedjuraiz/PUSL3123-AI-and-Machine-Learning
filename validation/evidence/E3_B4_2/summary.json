@@ -1,0 +1,28 @@
+{
+  "mode": "training_data_preparation_only",
+  "completed": true,
+  "checks": {
+    "source_archive": true,
+    "frozen_config": true,
+    "official_archive_checksum": true,
+    "training_only_inventory": true,
+    "training_dataset": true,
+    "sample_tensor": true,
+    "source_unchanged": true
+  },
+  "required_checks": [
+    "frozen_config",
+    "official_archive_checksum",
+    "sample_tensor",
+    "source_archive",
+    "source_unchanged",
+    "training_dataset",
+    "training_only_inventory"
+  ],
+  "formal_training": false,
+  "official_test_access": false,
+  "official_test_extracted": false,
+  "official_test_deserialised": false,
+  "split_preprocessing_verified": false,
+  "utc": "2026-12-06T02:43:50.438048+00:00"
+}

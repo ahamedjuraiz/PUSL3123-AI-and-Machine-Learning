@@ -1,0 +1,16 @@
+{
+  "condition": "E3-DROPOUT",
+  "seed": 2026,
+  "selected_epoch": 1,
+  "train_loss": 2.6979641914367676,
+  "validation_loss": 2.4571139017740884,
+  "validation_accuracy": 16.666666666666664,
+  "clean_train_loss": 2.247356335322062,
+  "clean_train_accuracy": 25.0,
+  "test_accuracy": null,
+  "test_loss": null,
+  "generalisation_gap_pp": null,
+  "trainable_parameters": 60362,
+  "training_seconds": 0.13789236999991772,
+  "checkpoint_sha256": "633a0072179facd0fb8bcf21769609ed84fded23194629cc974392372942c992"
+}

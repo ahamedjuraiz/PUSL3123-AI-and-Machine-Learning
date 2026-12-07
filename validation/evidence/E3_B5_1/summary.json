@@ -1,0 +1,11 @@
+{
+  "completed": true,
+  "source_commit": "688b52d7f75906969a4f62df1f43fb54d18ac6fa",
+  "manifest_sha256": "5f7ec2f0a16d846690b2a0b61d1a6b7369b2a471285ec3c937805fb7289bd741",
+  "source_files": 315,
+  "frozen_files": 14,
+  "regression_returncode": 0,
+  "formal_training": false,
+  "official_test_access": false,
+  "completed_utc": "2026-12-06T06:14:17.655061+00:00"
+}

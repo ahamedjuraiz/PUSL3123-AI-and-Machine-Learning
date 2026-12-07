@@ -6,6 +6,8 @@
 | Individual contributions | All | Excluded | Evidence recorded — member confirmation and final prose pending |
 | Introduction | All | 100 | Provisional draft in `docs/JURAIZ_REPORT_HANDOVER.md` — group review pending |
 | E1 MLP | Juraiz | 700 | Development draft reviewed; original results independently rechecked; portable notebook results/preflight merged; actual held-out paragraph pending release |
+| E2 CNN | Shamha | 550 | Draft — development comparison, figures and regeneration verified; evaluation-only verification passed; actual test results, final word count and review pending |
+| E3 regularisation | Amandi | 900 | In progress — formal training and validation comparison verified; notebook discussion prepared; final test comparison, group acceptance and report integration pending |
 | E2 CNN | Shamha | 550 | Draft — verified matched E1/E2 official comparison available; default replay and synthetic preflight passed; final prose, word count, citations and review pending |
 | E3 regularisation | Amandi | 900 | Planned — conditions frozen; implementation and results pending |
 | E4 width | Juraiz | 300 | Reviewed and integrated into combined E4 draft; verified table and matched figures available; group approval pending |
@@ -67,6 +69,21 @@ E2 original MLP/CNN comparison reproduced (250 cells checked); original results 
 ### Corrective audit — 2026-12-04
 E1/E2/E4 original formal numerical checks (292 across 24 runs and 240 epochs) passed. E2 draft 511 inclusive tokens against 550 provisional words (working placeholders included, separate notes excluded). E1 705/700, combined E4 596/600 by same provisional counting convention. Reduce duplicated shared settings and figures during integration; retain room for verified test interpretation and actual captions. No new findings or references claimed. E3 and released test data remain pending.
 
+### E3 report preparation — 2026-12-05
+- Development record: `docs/EXERCISE_3_DEVELOPMENT.md`. Frozen conditions and synthetic checks support method preparation only. Formal execution details must be reconciled with actual run evidence before finalising methods.
+- Provisional 900 words: method 250, results 250, critical discussion 400. Compare unchanged E2 baseline with independent dropout and augmentation. Use selected-checkpoint clean training and released test accuracy (mean ± sample SD, n=3), train–test gap in percentage points, paired seed changes and matched learning curves. Explain limited benefits or reduced training accuracy where supported; do not infer statistical significance from three seeds.
+- Formal E3 results and figures are not yet available. Do not use synthetic metrics, substitute validation for test accuracy, or draft empirical conclusions in advance. Existing E3-S01/E3-S02 literature ledger entries retained; broader claims and bibliographic details require source verification during report research.
+- Shared Google Docs report access reported unavailable by Amandi. Group to confirm document location and edit permissions. Do not create a competing report. Existing owner drafts and word allocations retained. No assessed E3 draft or completed report integration claimed.
+
+## E3 current report evidence — 2026-12-06
+
+| Condition | Clean training mean (%) | Validation mean (%) | Train–validation gap (pp) | Validation loss |
+|---|---:|---:|---:|---:|
+| Baseline CNN | 83.38 | 71.68 | 11.70 | 0.8586 |
+| Dropout | 79.17 | 73.14 | 6.03 | 0.7825 |
+| Augmentation | 74.01 | 71.93 | 2.07 | 0.8001 |
+
+Three seeds per condition; all 60,362 trainable parameters. Use `results/analysis/E3_REGULARISATION/validation_comparison/` (prepared, remote placement unverified) and the updated notebook figures. Report mean and sample SD, distinguish clean training from online training and validation from test. Dropout validation gain +1.46 pp; augmentation +0.25 pp. Smaller gap alone does not prove better generalisation; fixed training budget is a plausible limitation, not established causation. Official test comparison remains pending group acceptance of the preserved E3 evaluation and actual E2 test results. Do not publish pending test values as approved findings. Amandi to finalise 900-word section, confirm shared report access, check citations, captions and word count, and obtain group review.
 ### 2026-12-06 — held-out results dependencies
 Group approval for remaining original E1/E2 test evaluations reported by Juraiz; integration and execution pending. E3 formal six-run training completed according to PR #36 verification; E3 test export preserved but original release check failed, and final acceptance awaits full-precision restoration evidence and no-test-driven-change confirmation. Shamha supplies verified original E2 per-seed/aggregate test accuracy and clean train–test gaps to Amandi; Juraiz supplies E1. No hypothetical or substituted test results.
 
