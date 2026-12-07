@@ -1,0 +1,22 @@
+Safe extraction, wrong archive hash and modified file rejection PASS
+Unsafe ZIP traversal rejection PASS
+E3-style nested manifests and tamper rejection PASS
+Safe mode configuration, source-array normalisation and guard checks PASS
+Numerical parity, tamper and duplicate-row rejection PASS
+Retained V4 actual output evidence: six statuses, 139 hashes PASS
+Actual original E2 ZIP and 25 member hashes PASS
+Standard isolated IPython kernel smoke (poisoned profile) PASS
+{
+  "passed": 8,
+  "checks": [
+    "Safe extraction, wrong archive hash and modified file rejection",
+    "Unsafe ZIP traversal rejection",
+    "E3-style nested manifests and tamper rejection",
+    "Safe mode configuration, source-array normalisation and guard checks",
+    "Numerical parity, tamper and duplicate-row rejection",
+    "Retained V4 actual output evidence: six statuses, 139 hashes",
+    "Actual original E2 ZIP and 25 member hashes",
+    "Standard isolated IPython kernel smoke (poisoned profile)"
+  ],
+  "scope": "runner fixtures + prior real evidence + kernel smoke; final extracted candidate NOT CHECKED"
+}
