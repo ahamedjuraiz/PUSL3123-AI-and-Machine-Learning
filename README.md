@@ -1,124 +1,70 @@
-# PUSL3123 ML Coursework
+# PUSL3123 — AI and Machine Learning
 
-The shared framework prepares CIFAR-10 development data, trains a supplied
-PyTorch classifier and records validation-selected checkpoints. The settings in
-`configs/baseline.yaml` follow the frozen common baseline [experimental protocol](EXPERIMENT_PROTOCOL.md). E3/E4 condition-specific configurations and the held-out release remain separate. Do not change the approved training budget without group agreement.
+University of Plymouth / NSBM Green University · Group coursework · 2026–27
 
-## Setup and tests
+A reproducible investigation of CIFAR-10 image classification using PyTorch. The experiments compare multilayer perceptrons and convolutional neural networks, evaluate dropout and data augmentation independently, and investigate the effects of network width and depth on accuracy, generalisation and complexity.
 
-The original development requirements and observed GPU environment are historical records. Use the candidate common CPU setup below for portable notebook checks; exact installed versions have passed local regression execution, but final clean installation and extracted ZIP remain pending. For a candidate fresh CPU installation use the isolated [clean-install preflight](validation/ML-009_Clean_Install_Preflight.ipynb); its isolated installation passed at command-exit level; the logging-enhanced revision and final ZIP verification remain to be executed. The recorded GPU package versions are in `requirements-colab-observed.txt`. See [observed environments and clean reproduction gates](docs/REPRODUCTION_ENVIRONMENT.md). Test installation before the submission freeze. Use a Python version supported by the chosen package pair. For CUDA, install the matching PyTorch and torchvision
-builds for your CUDA platform using the official PyTorch wheel index, then install
-the remaining requirements.
+## Experiments
+
+| Exercise | Submission notebook | Investigation |
+| --- | --- | --- |
+| 1 | [MLP](notebooks/Exercise_1_MLP_Submission.ipynb) | Three trainable linear layers |
+| 2 | [CNN](notebooks/Exercise_2_CNN_Portable.ipynb) | Three trainable layers; comparison with the MLP |
+| 3 | [Regularisation](notebooks/Exercise_3_Regularisation.ipynb) | Independent dropout and augmentation |
+| 4 | [Width and depth](notebooks/Exercise_4_Width_and_Depth.ipynb) | Three widths and three depths |
+
+All experiments use the same saved CIFAR-10 development split (45,000 training and 5,000 validation images), training-only normalisation, Adam, ten epochs and three seeds (42, 123 and 2026). The official 10,000-image test partition is reserved for held-out evaluation; Exercise 4 uses validation results only.
+
+## Selected results
+
+Mean accuracy ± sample standard deviation across three seeds.
+
+| Condition | Validation accuracy (%) | Test accuracy (%) | Trainable parameters |
+| --- | ---: | ---: | ---: |
+| MLP | 52.83 ± 0.48 | 52.47 ± 0.31 | 1,707,274 |
+| Baseline CNN | 71.68 ± 0.72 | 71.33 ± 0.48 | 60,362 |
+| Dropout CNN | 73.14 ± 0.75 | 72.98 ± 0.19 | 60,362 |
+| Augmented CNN | 71.93 ± 0.23 | 72.38 ± 0.51 | 60,362 |
+| Widest CNN (W64) | 72.80 ± 0.14 | Not evaluated | 157,578 |
+| Deepest CNN (D4) | 74.83 ± 0.31 | Not evaluated | 134,218 |
+
+See the [experimental results register](experiment_results.csv) and [experimental protocol](EXPERIMENT_PROTOCOL.md) for the complete conditions, metrics and historical evaluation decisions. The original Exercise 3 held-out evaluation occurred before verification of the release; its evidence was preserved and later accepted for reporting as documented in the [acceptance record](docs/E3_EXISTING_TEST_ACCEPTANCE_2026-12-07.md).
+
+## Run the submission notebooks
+
+Use the complete, extracted `PUSL3123_Source_Code.zip` for coursework reproduction, rather than downloading the four notebook files alone. The package contains their supporting modules, configuration, split indices, dependencies, original checkpoints and results. Its README provides the exact reproduction instructions.
+
+For CPU verification, use Python 3.13:
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate
+# Linux/macOS: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.10.0+cpu torchvision==0.25.0+cpu
-python -m pip install -r requirements-e2-portable-cpu.txt
+python -m pip install -r requirements-portable-cpu.txt
 python -m pip check
+python -m ipykernel install --user --name pusl3123-cpu --display-name "PUSL3123 CPU"
 python -m pytest -q
 ```
 
-The automated tests use synthetic data and temporary files. Keep downloaded data,
-checkpoints and per-run histories outside the checkout. In Google Colab, use a writable data and run directory outside the repository checkout.
+Run the four submission notebooks in the order above, using a separate fresh kernel for each. The default `reproduce_results` mode reproduces the recorded tables and figures; `preflight` exercises training and evaluation on synthetic inputs. Optional real-data training uses the matched GPU environment and the original dataset; see the packaged README and [recorded GPU dependencies](requirements-colab-observed.txt). Do not overwrite historical evidence or repeat official test inference simply to reproduce the report.
 
-## Examiner-facing candidates and historical evidence
+## Repository structure
 
-Use `notebooks/Exercise_1_MLP_Submission.ipynb`, `notebooks/Exercise_2_CNN_Portable.ipynb`, `notebooks/Exercise_3_Regularisation.ipynb` and `notebooks/Exercise_4_Width_and_Depth.ipynb`. Default results reproduction and synthetic preflight use fresh kernels without private Drive or test data. Historical training, pilot and evaluation-only notebooks are retained as evidence; do not execute their older `final`/evaluation pathways or package them as submission notebooks. Use the updated portable baseline evaluators only after the documented group release. See `docs/SUBMISSION_CLOSURE_CHECKLIST.md` and `docs/HELD_OUT_EVALUATION_PLAN.md`.
+- `notebooks/`: four designated submission notebooks (linked above) and retained historical development notebooks.
+- `src/`: shared dataset, model, training and evaluation implementations.
+- `configs/`: experimental settings, persisted split and evaluation decision records.
+- `results/`: recorded training, evaluation and comparative analysis.
+- `tests/`: automated regression and reproducibility checks.
+- `provenance/`: frozen historical source records.
+- `scripts/`: package preparation and verification utilities.
+- `validation/`: retained validation notebooks and execution evidence.
+- `docs/`: technical documentation, reproduction notes and release record.
 
-## Integrate a model
+The development notebooks and historical evidence are retained to support traceability; they are not additional coursework deliverables.
 
-Supply a callable that takes the options under `model` and returns an
-`nn.Module`. For CIFAR-10 it receives float image batches shaped
-`[batch, 3, 32, 32]` and returns raw class logits shaped `[batch, 10]`.
-Targets are integer class indices. Cross-entropy computes log-softmax internally.
+## Final release verification
 
-Call the function below from the repository root or a notebook whose working
-directory is the repository root. Pass a chosen pilot budget as `epochs` or set
-`training.epochs` in the configuration. Use a separate `run_dir` for each
-run and reuse the same `split_path` across conditions with the matching split
-configuration. To reproduce a model run, seed before building the model and
-loaders, and repeat on the same software and hardware.
+The original submission candidate passed fresh CPU dependency installation, 69 automated tests, all eight default/preflight notebook runs (118 executable cell executions), 333 output-hash checks and 378 numerical comparisons. The final source-code archive contains identical executable and experimental payloads. Administrative status and manifest metadata were updated after the group review and approval reported on 7 December 2026.
 
-```python
-from pathlib import Path
-
-from src.dataset import make_loader, prepare_cifar10
-from src.evaluation import evaluate_clean_training, experiment_metrics
-from src.training import fit, load_checkpoint, make_optimizer
-from src.utils import load_config, seed_everything, select_device
-
-
-def run_development(model_factory, data_root, split_path, run_dir, *,
-                    epochs=None, seed=None, download=False, augmentation=None):
-    config = load_config("configs/baseline.yaml")
-    training = config["training"]
-    epochs = training["epochs"] if epochs is None else epochs
-    if type(epochs) is not int or epochs <= 0:
-        raise ValueError("Set a positive pilot epoch budget")
-    seed = training["run_seeds"][0] if seed is None else seed
-    seed_everything(seed, deterministic=training["deterministic"])
-    device = select_device(training["device"])
-
-    dataset_options = config["dataset"].copy()
-    use_augmentation = dataset_options.pop("augmentation")
-    if use_augmentation and augmentation is None:
-        raise ValueError("Supply an augmentation callable")
-    data = prepare_cifar10(data_root, split_path, download=download,
-                           augmentation=augmentation if use_augmentation else None,
-                           **dataset_options)
-    loader_options = {**config["loader"], "seed": seed}
-    train = make_loader(data.train, shuffle=True, **loader_options)
-    validation = make_loader(data.validation, **loader_options)
-
-    model = model_factory(**config["model"]).to(device)
-    optimizer = make_optimizer(model, **training["optimizer"])
-    run_dir = Path(run_dir)
-    checkpoint_path = run_dir / "best.pt"
-    history_path = run_dir / "history.json"
-    metadata = {"seed": seed, "split_id": data.split.split_id,
-                "mean": list(data.mean), "std": list(data.std),
-                "config": config, "epochs": epochs, "device": str(device)}
-    run = fit(model, train, validation, optimizer, device, epochs=epochs,
-              checkpoint_path=checkpoint_path, history_path=history_path, metadata=metadata)
-
-    load_checkpoint(checkpoint_path, model, map_location=device)
-    clean_train = evaluate_clean_training(model, data, device, **loader_options)
-    metrics = experiment_metrics(run, clean_train=clean_train)
-    row_fields = {**metrics, "split_id": data.split.split_id, "seed": seed,
-                  "history_path": str(history_path), "checkpoint_path": str(checkpoint_path)}
-    return model, data, run, row_fields
-```
-
-For a first run with no local data, pass `download=True`. Torchvision's checked
-archive contains both official partitions. The development loader checks and
-reads the training batches and metadata. Persisted split indices and
-their SHA-256 ID identify the exact train/validation partition. Normalisation
-uses pixels from the training subset. For a configured augmentation condition,
-pass a callable that accepts and returns a PIL image.
-
-## Public interfaces
-
-| API | Contract |
-| --- | --- |
-| `utils.load_config(path)` | Loads a YAML mapping. |
-| `utils.seed_everything(seed, deterministic=True)`, `select_device(device="auto")` | Seed Python, NumPy and PyTorch, and resolve the device. Strict deterministic mode can raise for unsupported operations. |
-| `dataset.make_split(size, ...)`, `load_or_create_split(path, size, ...)` | Return ordered training and validation indices with a stable `split_id`. The persisted variant verifies exact coverage, sizes, seed and identifier on reuse. |
-| `dataset.prepare_cifar10(root, split_path, ...)` | Returns `train`, `validation` and `clean_train` datasets with their split and fitted channel `mean` and `std`. |
-| `dataset.channel_statistics(subset)`, `make_transforms(mean, std, augmentation=None)` | Fit pixel-weighted statistics from a tensor dataset and build training and deterministic evaluation transforms. |
-| `dataset.make_loader(dataset, ...)` | Returns a seeded PyTorch loader that retains the final partial batch. |
-| `training.make_optimizer(model, ...)` | Configures Adam, AdamW or SGD. Call after moving the model to its device. |
-| `training.train_one_epoch(model, loader, optimizer, device)`, `validate_one_epoch(model, loader, device)` | Return sample-weighted mean cross-entropy, accuracy as a fraction, and sample count. |
-| `training.fit(model, train_loader, validation_loader, optimizer, device, ...)` | Returns a `TrainingRun` with epoch history, selected epoch, parameter count and elapsed seconds. The checkpoint contains the highest validation accuracy model, with the earliest epoch selected on ties. Reload that checkpoint to evaluate the selected model. |
-| `training.save_checkpoint(path, model, optimizer, ...)`, `load_checkpoint(path, model, ...)` | Store model and optimiser state plus selection metadata, and restore model state with optional optimiser restoration. |
-| `utils.count_trainable_parameters(model)` | Counts scalar parameters with gradients enabled. |
-| `evaluation.evaluate_classifier(model, loader, device)` | Evaluates a supplied loader in inference mode. |
-| `evaluation.evaluate_validation(model, data, device, ...)`, `evaluate_clean_training(model, data, device, ...)` | Evaluate the deterministic validation and clean training views. |
-| `evaluation.evaluate_held_out_test(model, root, data, device, ...)` | Explicitly loads the official test partition and applies the development data's fitted channel statistics. Use this only after freezing the model and protocol. |
-| `evaluation.experiment_metrics(run, ...)`, `generalisation_gap_pp(clean_train, held_out_test)` | Produce CSV-ready metric fields with accuracies in percent and gaps in percentage points. |
-
-For final evaluation, use the recorded group release and [checkpoint-only baseline procedure](docs/REPRODUCTION_ENVIRONMENT.md). Do not call `evaluate_held_out_test` until condition choices and the release are recorded. Reload the selected checkpoint and calculate clean training metrics separately. Pass both outputs to
-`experiment_metrics`. Training and validation losses come from the selected
-epoch. Add run identifiers, the actual commit and configuration, artifact paths
-and environment evidence to match the remaining columns in
-[experiment_results.csv](experiment_results.csv).
+See [final submission release](docs/FINAL_SUBMISSION_RELEASE.md) for the exact archive checksum, scope and audit provenance. No additional formal GPU training or held-out inference was performed during finalisation.
