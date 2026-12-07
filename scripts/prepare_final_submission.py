@@ -179,7 +179,8 @@ def build(root, output, trusted, e1_bundle, e2_bundle, source_ref):
     paths.update(FROZEN_PROTOCOL if p == 'EXPERIMENT_PROTOCOL.md' else Path(p) for p in frozen_hashes(root))
     paths.add(CAMPAIGN / 'campaign.json')
     paths.update(CAMPAIGN / str(i) / n for i in range(6) for n in ('ack.json','permit.json','receipt.json','run.zip'))
-    paths.update(AGGREGATED / n for n in ('aggregate_metrics.csv','epoch_metrics.csv','selected_metrics.csv','combined_selection_manifest.json','sha256_manifest.json'))
+    paths.update(AGGREGATED / n for n in read(safe_file(root, AGGREGATED / 'sha256_manifest.json')))
+    paths.add(AGGREGATED / 'sha256_manifest.json')
     for folder in ('results/training/E1_MLP/'+E1,'results/training/E2_CNN/'+E2,'results/training/E4_DEPTH/20261204T062554392727Z-e69f8cb3','results/training/E4_WIDTH/20261204T053754745235Z','results/test/E1_MLP/'+E1,'results/test/E2_CNN/'+E2,'results/analysis/E3_REGULARISATION/final_comparison'):
         require((root / folder).is_dir(), f'Missing evidence folder: {folder}')
         paths.update(p.relative_to(root) for p in (root / folder).rglob('*') if p.is_file() and p.suffix in {'.csv','.json','.md','.png','.svg'})
