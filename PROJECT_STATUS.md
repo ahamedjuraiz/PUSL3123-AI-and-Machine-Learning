@@ -225,3 +225,6 @@ Exact main E1 notebook passed fresh default and synthetic preflight CPU kernels 
 
 ### 2026-12-07 — E3 group decision reported
 Juraiz reports confirmation from the group to accept existing E3 test results for final reporting, acknowledging the recorded early-evaluation deviation and without repeating evaluation. [Decision record](https://github.com/ahamedjuraiz/PUSL3123-ML-Coursework/pull/36#issuecomment-7471691903). Restoration audit PASS (PR #48). Separate explicit Amandi no-test-driven-change confirmation remains outstanding; final evidence acceptance is conditional. No release, registry or experimental changes.
+
+### 2026-12-07 — E3 existing held-out results accepted
+Juraiz reports the unanimous group decision and Amandi's explicit no-test-driven-change confirmation. All recorded acceptance prerequisites satisfied; original early-evaluation deviation retained. Independent restoration audit and original test ZIP identity/numerical checks PASS. Six E3 registry rows now contain the original held-out accuracy and paired gap; 24 other rows unchanged. See `docs/E3_EXISTING_TEST_ACCEPTANCE_2026-12-07.md`. No further inference. E3 consolidated executable notebook, historical protocol identity reconciliation, final report and extracted ZIP audit remain open.

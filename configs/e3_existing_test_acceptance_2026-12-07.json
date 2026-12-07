@@ -1,0 +1,19 @@
+{
+  "status": "ACCEPTED_EXISTING_E3_TEST_RESULTS",
+  "approved_by": [
+    "Juraiz",
+    "Shamha",
+    "Amandi"
+  ],
+  "decision_reference": "docs/E3_EXISTING_TEST_ACCEPTANCE_2026-12-07.md",
+  "decision_date": "2026-12-07",
+  "approval_basis": "Unanimous group acceptance and Amandi's explicit no-test-driven-change attestation reported by Juraiz in the shared project conversation; individual replies not independently obtained.",
+  "confirmation_reference": "https://github.com/ahamedjuraiz/PUSL3123-ML-Coursework/pull/36#issuecomment-7471756400",
+  "release_sha256": "4bf717d4e57638f4a1e17ecc27538aee0766e1fcd7028ba7d013a33b31054851",
+  "selection_sha256": "c3326355960e891302f5b612be414f5f6077d21ec7ec6e8b28d4a4fabdb62be0",
+  "test_zip_sha256": "34ab66ead82541b996ba6c04778feaf3c29b504a69d2efa8e3ed648ba4249683",
+  "restoration_audit_sha256": "ed02d9f403ca890c9709d8a2f5a3da32fa7841362c8db0d6046efab73a696121",
+  "original_group_approval_verified": false,
+  "no_test_driven_changes_confirmed": true,
+  "repeat_evaluation_authorised": false
+}
