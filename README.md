@@ -24,7 +24,7 @@ checkpoints and per-run histories outside the checkout. In Google Colab, use a w
 
 ## Examiner-facing candidates and historical evidence
 
-Use `notebooks/Exercise_1_MLP_Submission.ipynb`, `notebooks/Exercise_2_CNN_Portable.ipynb` and `notebooks/Exercise_4_Width_and_Depth.ipynb`; E3 remains pending. Default results reproduction and synthetic preflight use fresh kernels without private Drive or test data. Historical training, pilot and evaluation-only notebooks are retained as evidence; do not execute their older `final`/evaluation pathways or package them as submission notebooks. Use the updated portable baseline evaluators only after the documented group release. See `docs/SUBMISSION_CLOSURE_CHECKLIST.md` and `docs/HELD_OUT_EVALUATION_PLAN.md`.
+Use `notebooks/Exercise_1_MLP_Submission.ipynb`, `notebooks/Exercise_2_CNN_Portable.ipynb`, `notebooks/Exercise_3_Regularisation.ipynb` and `notebooks/Exercise_4_Width_and_Depth.ipynb`. Default results reproduction and synthetic preflight use fresh kernels without private Drive or test data. Historical training, pilot and evaluation-only notebooks are retained as evidence; do not execute their older `final`/evaluation pathways or package them as submission notebooks. Use the updated portable baseline evaluators only after the documented group release. See `docs/SUBMISSION_CLOSURE_CHECKLIST.md` and `docs/HELD_OUT_EVALUATION_PLAN.md`.
 
 ## Integrate a model
 
