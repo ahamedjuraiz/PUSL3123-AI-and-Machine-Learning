@@ -98,3 +98,6 @@ PR #43 reproduces the verified E1/E2 official CSV evidence: test accuracy 52.47 
 
 ### 2026-12-07 — E3 integration status
 PR #36 merged source and evidence, not approval of the original early E3 test evaluation. E3 comparative tables and graphs are available in the repository, but E3 held-out register fields remain blank. Keep master report E3 test findings pending until the documented acceptance and restoration review are complete. Final report and ZIP approval remain open.
+
+### Master report integration — 6 December 2026
+The native [group master draft](https://docs.google.com/document/d/1WyW9oKHVKKb38NLxEsfi2-CPtN8g7ii0Reey0j7s6iU/edit) is created in Juraiz's personal Drive project folder. Integrated verified E1/E2 test results and E4 development analyses, E3 verified development results only (original test evidence awaits acceptance). Three native tables and three data-derived figures (matched E1/E2 loss curves, E3 development generalisation gaps, E4 accuracy–parameter trade-off). Readback and draft PDF render checked. Amandi owns E3 completion and final integration; all members confirm contribution statements; final citation style, word count, page flow, and PDF/ZIP audit remain pending. No sharing permissions changed. Do not create competing master reports.
