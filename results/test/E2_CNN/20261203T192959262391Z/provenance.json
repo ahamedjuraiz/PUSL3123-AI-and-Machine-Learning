@@ -1,0 +1,37 @@
+{
+  "training_source": "e0aba309c0e2a5e5810b4a2482bda7c1f295e1e7",
+  "evaluation_revision": "fd235c3f61646b79b86f41941f059293da9ca400",
+  "split_id": "6fd889f2901d0ca1d45469f1aab24ea01030a95213bbf77fcffde299f9573f2f",
+  "source_blobs": {
+    "src/__init__.py": "13c2d1aefb27d88e4e05ff8f14562a84d2b08a0a",
+    "src/dataset.py": "c3280fc0018fc4ce1072758b40cf4fac4e96e84c",
+    "src/training.py": "456f5333c67d4f751dcb4832dc527048c2665585",
+    "src/evaluation.py": "2a2617abfbd52c251e2af57f4f67a985fb5e5f71",
+    "src/utils.py": "ce5fb387b17f4063f247d752d7d3e3db2f66c044",
+    "src/mlp.py": "bc3ac793f341e3c1fd99182c000d4f82e53d68ef",
+    "src/models/__init__.py": "ab0cca147b6b1823d0a72e95b98ffcfd537c8ff8",
+    "src/models/cnn.py": "11df0bde04816923eb9c76684fbe1e0fd7d63509",
+    "tests/test_dataset.py": "512e2158e88e1bef489fe481aeb14647593ae510",
+    "tests/test_training.py": "78a84b075ceddccbf8085fea7c4404682640aad3",
+    "tests/test_evaluation.py": "9f6cfa68c33892fab7adc146175696bf354ffd1f",
+    "tests/test_mlp.py": "49eccc7d9d95236a4103c08ea2f6354858ffee5a",
+    "tests/test_cnn.py": "a647cd0d478f2c75901027b21a904d603963b99c",
+    "experiment_results.csv": "5737f492c4c3a68dfbc1175667fa025761513553",
+    "configs/baseline.yaml": "241198f1bf0601cb0ac9691be96b83e4add8b8a8",
+    "configs/splits/cifar10_split.json": "572a912709bbce6d83910c622ce50cc6b14ec428",
+    "requirements.txt": "41affb4beb9b2d2c760ee2ef0951abbf9329ef17",
+    "src/heldout_baseline.py": "7d5370d481098390191eb3ab6fcbe15025ff943b",
+    "tests/test_heldout_baseline.py": "e910499b97a8374c67ef52d05e2e1f45c6870d8a"
+  },
+  "evidence_blobs": {
+    "scripts/compare_baselines.py": "5b08dddf9daeeda450c02109a15180f5f2c70853",
+    "results/training/E1_MLP/20261203T191855404613Z/selected_metrics.csv": "995f857988f8a71309dbef74ab5ca981aa0cc706",
+    "results/training/E1_MLP/20261203T191855404613Z/epoch_metrics.csv": "351cdf01d8f7b6ee32498a1768fbf3cd722269dc",
+    "results/training/E2_CNN/20261203T192959262391Z/selected_metrics.csv": "7ec9e986c81c7ab38b8a9c59a09bbcfaea9d4e93",
+    "results/training/E2_CNN/20261203T192959262391Z/epoch_metrics.csv": "2cdd8b798535be9a4c7c58f9eca29a127cd6d07e",
+    "results/comparison/E1_E2/selected_comparison.csv": "251d259df2c04596cc9d68ae736978d7117b57ef",
+    "results/comparison/E1_E2/epoch_comparison.csv": "d840388ae2bfd3744b2eb9de071ad9739f72ca77"
+  },
+  "original_cnn_selection": "639f4d398bc859c8609351d238e6338473a03b6d60ff8e38bb3ee3fa149e8af6",
+  "original_mlp_selection": "7f46804645b74de5970e4fb4254e6c705dbbafc09417f0dfd5fac31aa6cb9f82"
+}

@@ -1,0 +1,14 @@
+{
+  "selected_epoch": 10,
+  "train_loss": 0.5187880726602342,
+  "validation_loss": 0.8490378269195556,
+  "validation_accuracy": 72.39999999999999,
+  "clean_train_accuracy": 85.5,
+  "test_accuracy": 71.72,
+  "generalisation_gap_pp": 13.780000000000001,
+  "trainable_parameters": 60362,
+  "training_seconds": 136.78577349900002,
+  "clean_train_loss": 0.4395463791847229,
+  "seed": 123,
+  "test_loss": 0.8788669172286987
+}

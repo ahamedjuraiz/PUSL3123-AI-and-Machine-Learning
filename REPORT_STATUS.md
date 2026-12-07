@@ -8,6 +8,8 @@
 | E1 MLP | Juraiz | 700 | Development draft reviewed; original results independently rechecked; portable notebook results/preflight merged; actual held-out paragraph pending release |
 | E2 CNN | Shamha | 550 | Draft — development comparison, figures and regeneration verified; evaluation-only verification passed; actual test results, final word count and review pending |
 | E3 regularisation | Amandi | 900 | In progress — formal training and validation comparison verified; notebook discussion prepared; final test comparison, group acceptance and report integration pending |
+| E2 CNN | Shamha | 550 | Draft — verified matched E1/E2 official comparison available; default replay and synthetic preflight passed; final prose, word count, citations and review pending |
+| E3 regularisation | Amandi | 900 | Planned — conditions frozen; implementation and results pending |
 | E4 width | Juraiz | 300 | Reviewed and integrated into combined E4 draft; verified table and matched figures available; group approval pending |
 | E4 depth | Shamha | 300 | Verified and included in combined E4 draft for owner/group review; matched figures available |
 | Conclusion | All | 150 | Planned |
@@ -82,3 +84,14 @@ E1/E2/E4 original formal numerical checks (292 across 24 runs and 240 epochs) pa
 | Augmentation | 74.01 | 71.93 | 2.07 | 0.8001 |
 
 Three seeds per condition; all 60,362 trainable parameters. Use `results/analysis/E3_REGULARISATION/validation_comparison/` (prepared, remote placement unverified) and the updated notebook figures. Report mean and sample SD, distinguish clean training from online training and validation from test. Dropout validation gain +1.46 pp; augmentation +0.25 pp. Smaller gap alone does not prove better generalisation; fixed training budget is a plausible limitation, not established causation. Official test comparison remains pending group acceptance of the preserved E3 evaluation and actual E2 test results. Do not publish pending test values as approved findings. Amandi to finalise 900-word section, confirm shared report access, check citations, captions and word count, and obtain group review.
+### 2026-12-06 — held-out results dependencies
+Group approval for remaining original E1/E2 test evaluations reported by Juraiz; integration and execution pending. E3 formal six-run training completed according to PR #36 verification; E3 test export preserved but original release check failed, and final acceptance awaits full-precision restoration evidence and no-test-driven-change confirmation. Shamha supplies verified original E2 per-seed/aggregate test accuracy and clean train–test gaps to Amandi; Juraiz supplies E1. No hypothetical or substituted test results.
+
+### E2 official-results update — 2026-12-06
+E2 mean test accuracy 71.33 ± 0.48%, clean train–test gap 12.05 ± 2.45 pp and test loss 0.8821 ± 0.0096 verified; report draft updated with actual CNN results. Amandi reuses the per-seed results in E3. E1 official metrics and E3 separate acceptance remain pending; no final comparison or conclusion claimed. See `docs/EXERCISE_2_OFFICIAL_RESULTS_HANDOVER.md`.
+
+### 2026-12-06 — E1 report finalised
+`docs/EXERCISE_1_REPORT_DRAFT.md` now contains verified training 73.46 ± 3.84%, validation 52.83 ± 0.48%, test 52.47 ± 0.31%, test loss 1.518 ± 0.074 and paired train–test gap 21.00 ± 4.10 pp. Approximately 591 whitespace-delimited words inclusive of table and headings, plus caption (~622 total by this provisional convention). Ready for Amandi's integration; references and final PDF word count/layout remain to be audited. Do not repeat test inference.
+
+### 2026-12-07 — E2 matched official comparison ready
+PR #43 reproduces the verified E1/E2 official CSV evidence: test accuracy 52.47 ± 0.31% versus 71.33 ± 0.48%, paired CNN advantage 18.87 ± 0.19 pp; clean train–test gaps 21.00 ± 4.10 versus 12.05 ± 2.45 pp. All ± sample SD, n=3. Use original full-precision CSVs and paired results, not synthetic outputs. E4 depth report evidence unchanged; owner review and final PDF remain pending.
