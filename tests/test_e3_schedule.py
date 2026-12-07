@@ -27,7 +27,7 @@ def test_coordinated_transfers(tmp_path):
     repo=tmp_path/'repo'
     shutil.copytree(ROOT/'src',repo/'src',ignore=shutil.ignore_patterns('__pycache__'))
     for name in [*e3.FROZEN_SOURCE_HASHES,'experiment_results.csv','notebooks/Exercise_3_Regularisation.ipynb']:
-        dst=repo/name; dst.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(ROOT/name,dst)
+        dst=repo/name; dst.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(ROOT / ("provenance/e3_frozen/EXPERIMENT_PROTOCOL.md" if name == "EXPERIMENT_PROTOCOL.md" else name), dst)
     (repo/'.gitattributes').write_text('results/training/** -text\n')
     def git(*args): subprocess.run(['git','-C',str(repo),*args],check=True,capture_output=True)
     git('init');git('config','user.name','Fixture');git('config','user.email','fixture@example.invalid');git('config','core.autocrlf','false');git('add','.');git('commit','-m','fixture')
