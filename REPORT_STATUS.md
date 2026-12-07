@@ -95,3 +95,17 @@ E2 mean test accuracy 71.33 ± 0.48%, clean train–test gap 12.05 ± 2.45 pp an
 
 ### 2026-12-07 — E2 matched official comparison ready
 PR #43 reproduces the verified E1/E2 official CSV evidence: test accuracy 52.47 ± 0.31% versus 71.33 ± 0.48%, paired CNN advantage 18.87 ± 0.19 pp; clean train–test gaps 21.00 ± 4.10 versus 12.05 ± 2.45 pp. All ± sample SD, n=3. Use original full-precision CSVs and paired results, not synthetic outputs. E4 depth report evidence unchanged; owner review and final PDF remain pending.
+
+### 2026-12-07 — E3 integration status
+PR #36 merged source and evidence, not approval of the original early E3 test evaluation. E3 comparative tables and graphs are available in the repository, but E3 held-out register fields remain blank. Keep master report E3 test findings pending until the documented acceptance and restoration review are complete. Final report and ZIP approval remain open.
+
+### Master report integration — 6 December 2026
+The native [group master draft](https://docs.google.com/document/d/1WyW9oKHVKKb38NLxEsfi2-CPtN8g7ii0Reey0j7s6iU/edit) is created in Juraiz's personal Drive project folder. Integrated verified E1/E2 test results and E4 development analyses, E3 verified development results only (original test evidence awaits acceptance). Three native tables and three data-derived figures (matched E1/E2 loss curves, E3 development generalisation gaps, E4 accuracy–parameter trade-off). Readback and draft PDF render checked. Amandi owns E3 completion and final integration; all members confirm contribution statements; final citation style, word count, page flow, and PDF/ZIP audit remain pending. No sharing permissions changed. Do not create competing master reports.
+
+### 2026-12-07 — verified E1 notebook and E3 restoration
+E1 final default replay matches official report accuracy/gap/loss, no new inference. E3 recorded full-precision restoration evidence passes independent export checks; final test reporting acceptance and explicit member confirmation remain pending. See `docs/JURAIZ_FINAL_VERIFICATION_2026-12-07.md`.
+
+- 2026-12-07: Group acceptance decision for existing E3 test results reported by Juraiz; restoration verification passed. Hold final E3 test integration until Amandi explicitly confirms no test-driven changes, per the existing decision. See [decision record](https://github.com/ahamedjuraiz/PUSL3123-ML-Coursework/pull/36#issuecomment-7471691903).
+
+### 2026-12-07 — E3 existing results accepted for reporting
+Group decision and Amandi's no-test-driven-change confirmation reported by Juraiz; technical evidence verified. Use `results/analysis/E3_REGULARISATION/final_comparison/` and `docs/E3_EXISTING_TEST_ACCEPTANCE_2026-12-07.md` for the accepted comparison. Baseline/dropout/augmentation test accuracy 71.33 ± 0.48 / 72.98 ± 0.19 / 72.38 ± 0.51%; paired gaps 12.05 ± 2.45 / 6.19 ± 0.19 / 1.63 ± 0.59 pp. Explicitly disclose original deviation, not retrospective approval. Amandi finalises E3 prose/figures and group report; final audit pending.
