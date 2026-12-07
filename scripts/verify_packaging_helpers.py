@@ -32,9 +32,9 @@ class Checks(unittest.TestCase):
         with self.assertRaises(ValueError): m.build(self.root,self.root/'x.zip',None,None,None,'0'*40)
         self.assertFalse((self.root/'x.zip').exists())
     def test_acceptance(self):
-        release=self.root/m.RELEASE;release.parent.mkdir();release.write_text('{}');self.addCleanup(setattr,m,'RELEASE_SHA',m.RELEASE_SHA);m.RELEASE_SHA=m.digest(release);decision=self.root/'docs/decision.md';decision.parent.mkdir();decision.write_text('synthetic fixture only');a=self.root/m.ACCEPTANCE;a.write_text(json.dumps({'status':'ACCEPTED_EXISTING_E3_TEST_RESULTS','approved_by':list(m.MEMBERS),'no_test_driven_changes':True,'historical_release_deviation_acknowledged':True,'release_sha256':m.digest(release),'selection_sha256':m.SELECTION_SHA,'test_zip_sha256':m.TEST_SHA,'restoration_sha256':m.F1_SHA,'decision_reference':'docs/decision.md'}));self.assertEqual(m.check_acceptance(self.root,m.digest(a)),Path('docs/decision.md'))
+        release=self.root/m.RELEASE;release.parent.mkdir();release.write_text('{}');self.addCleanup(setattr,m,'RELEASE_SHA',m.RELEASE_SHA);m.RELEASE_SHA=m.digest(release);decision=self.root/'docs/decision.md';decision.parent.mkdir();decision.write_text('synthetic fixture only');a=self.root/m.ACCEPTANCE;a.write_text(json.dumps({'status':'ACCEPTED_EXISTING_E3_TEST_RESULTS','approved_by':list(m.MEMBERS),'no_test_driven_changes_confirmed':True,'original_group_approval_verified':False,'repeat_evaluation_authorised':False,'release_sha256':m.digest(release),'selection_sha256':m.SELECTION_SHA,'test_zip_sha256':m.TEST_SHA,'restoration_audit_sha256':m.F1_SHA,'decision_reference':'docs/decision.md'}));self.assertEqual(m.check_acceptance(self.root,m.digest(a)),Path('docs/decision.md'))
         with self.assertRaises(ValueError): m.check_acceptance(self.root,'0'*64)
-        x=json.loads(a.read_text());x['no_test_driven_changes']=False;a.write_text(json.dumps(x))
+        x=json.loads(a.read_text());x['no_test_driven_changes_confirmed']=False;a.write_text(json.dumps(x))
         with self.assertRaises(ValueError): m.check_acceptance(self.root,m.digest(a))
     def test_e1_repack(self):
         payload=b'original data'; expected={'a.txt':hashlib.sha256(payload).hexdigest()};bundle=self.root/'e1.zip'
