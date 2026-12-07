@@ -101,3 +101,6 @@ PR #36 merged source and evidence, not approval of the original early E3 test ev
 
 ### Master report integration — 6 December 2026
 The native [group master draft](https://docs.google.com/document/d/1WyW9oKHVKKb38NLxEsfi2-CPtN8g7ii0Reey0j7s6iU/edit) is created in Juraiz's personal Drive project folder. Integrated verified E1/E2 test results and E4 development analyses, E3 verified development results only (original test evidence awaits acceptance). Three native tables and three data-derived figures (matched E1/E2 loss curves, E3 development generalisation gaps, E4 accuracy–parameter trade-off). Readback and draft PDF render checked. Amandi owns E3 completion and final integration; all members confirm contribution statements; final citation style, word count, page flow, and PDF/ZIP audit remain pending. No sharing permissions changed. Do not create competing master reports.
+
+### 2026-12-07 — verified E1 notebook and E3 restoration
+E1 final default replay matches official report accuracy/gap/loss, no new inference. E3 recorded full-precision restoration evidence passes independent export checks; final test reporting acceptance and explicit member confirmation remain pending. See `docs/JURAIZ_FINAL_VERIFICATION_2026-12-07.md`.
