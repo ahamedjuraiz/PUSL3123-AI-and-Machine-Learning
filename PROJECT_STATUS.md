@@ -222,3 +222,6 @@ PR #36 merged at `6549dedd7ce8ae6bf6bce8a9115b4ffcb728cba2` following Juraiz's e
 
 ### 2026-12-07 — Juraiz final E1 runtime and original bundle verification
 Exact main E1 notebook passed fresh default and synthetic preflight CPU kernels (7/7 cells each, 23 tests, 13/13 and 17/17 output payload hashes). New original 23-file E1 bundle uploaded and verified; teammate access unconfirmed. E3 saved restoration export independently verified (24/24 metric matches, 126 fields); actual group decision and explicit no-test-driven-change attestation requested in PR #36, pending. See `docs/JURAIZ_FINAL_VERIFICATION_2026-12-07.md`. No new formal training or held-out inference; final extracted ZIP and dependency installation still pending.
+
+### 2026-12-07 — E3 group decision reported
+Juraiz reports confirmation from the group to accept existing E3 test results for final reporting, acknowledging the recorded early-evaluation deviation and without repeating evaluation. [Decision record](https://github.com/ahamedjuraiz/PUSL3123-ML-Coursework/pull/36#issuecomment-7471691903). Restoration audit PASS (PR #48). Separate explicit Amandi no-test-driven-change confirmation remains outstanding; final evidence acceptance is conditional. No release, registry or experimental changes.

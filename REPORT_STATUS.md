@@ -104,3 +104,5 @@ The native [group master draft](https://docs.google.com/document/d/1WyW9oKHVKKb3
 
 ### 2026-12-07 — verified E1 notebook and E3 restoration
 E1 final default replay matches official report accuracy/gap/loss, no new inference. E3 recorded full-precision restoration evidence passes independent export checks; final test reporting acceptance and explicit member confirmation remain pending. See `docs/JURAIZ_FINAL_VERIFICATION_2026-12-07.md`.
+
+- 2026-12-07: Group acceptance decision for existing E3 test results reported by Juraiz; restoration verification passed. Hold final E3 test integration until Amandi explicitly confirms no test-driven changes, per the existing decision. See [decision record](https://github.com/ahamedjuraiz/PUSL3123-ML-Coursework/pull/36#issuecomment-7471691903).
