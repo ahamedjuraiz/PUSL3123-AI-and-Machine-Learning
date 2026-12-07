@@ -1,0 +1,12 @@
+# E3 consolidated notebook audit — 7 December 2026
+
+Original combined notebook PR #47 head 2293d08bf93eea4ee2f07b80674b126626a82c36 preserved in history. Revised notebook blob 5b67a62982c2f0d4d142d6b08ad0df14da950c17 at reconciled commit 4e220904711c141f11a5b335cf2bb4a39b7f8352. Original implementation, receipt-bound recovery and comparative analysis retained; no interactive upload/download in code. Default and evaluate modes replay existing evidence only; separate synthetic preflight and gated future training. The historical protocol is archived under provenance/e3_frozen/ without changing amended root protocol. All 14 frozen input hashes checked in both modes. Accepted record SHA-256 99f667c05ef78a0ebebff866f8644e087916fc45fa0134fcb1049bc755616c47; original corrected release, test and restoration hashes pinned and verified. Original early-evaluation deviation retained.
+
+## Runtime checks
+- Exact committed files transferred with Git blob SHA-1 checks; notebook schema validated, all 31 code cells compiled.
+- Fresh CPU kernels, existing compatible Python 3.13.5, torch 2.10.0+cpu, torchvision 0.25.0+cpu, NumPy 2.3.5, pandas 2.2.3, matplotlib 3.10.8, nbclient 0.10.4. Only MODE and OUTPUT_PARENT settings differed; all other code identical.
+- Default 31/31 cells, 90/90 output hashes, original six run receipts/archives recovered, 60 epoch rows, all nine original comparison rows and 81 numerical comparisons verified; reproduced test accuracy and gap exactly. Independent restoration evidence matched 24 saved metrics. Initial test-copy run failed because the aggregate README was missing; retrieved original README and reran from a fresh kernel successfully. Packaging inventory must include every aggregate manifest member.
+- Preflight 31/31 cells, 17/17 output hashes, 15/15 internal synthetic hashes, two synthetic models and four epoch rows, test access false. No new formal training or held-out inference. Figures saved; noninteractive Agg display warnings only.
+- [Executed evidence archive](https://drive.google.com/file/d/1wSn8e0ycLnxhFPbgDCC9x0BUkGZKqtJh/view?usp=drivesdk), 5744877 bytes, SHA-256 556b662985af8eb26967c7e5d54cac9a18a5271bef7ce725c9c962b9ff6d34c4, 121 payload checks and ZIP CRC PASS; upload checksum verified. Final group extracted package and clean dependency install still NOT CHECKED. No submission approval inferred.
+
+Original separate notebooks are removed only from the coursework notebook inventory, not from Git history. Optional future training is not authorised by this audit.
